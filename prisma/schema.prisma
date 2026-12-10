@@ -46,6 +46,8 @@ model NewsArticle {
   featured      Boolean      @default(false)
   published     Boolean      @default(true)
   coverImageUrl String?
+  /** When true, list cards open externalUrl in a new tab instead of the on-site article. */
+  linkOut       Boolean      @default(false)
 
   @@index([publishedAt])
   @@index([published])

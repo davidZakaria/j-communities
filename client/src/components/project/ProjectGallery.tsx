@@ -1,17 +1,32 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollReveal } from "../../features/motion/ScrollReveal";
 import type { ProjectGallerySection } from "../../content/projects/types";
 
+function resolveImages(section: ProjectGallerySection) {
+  if (section.groups?.length) return section.groups;
+  const images = section.images ?? [];
+  return [{ label: "All", images }];
+}
+
 export function ProjectGallery({ section }: { section: ProjectGallerySection }) {
+  const groups = useMemo(() => resolveImages(section), [section]);
+  const [activeLabel, setActiveLabel] = useState(groups[0]?.label ?? "All");
+  const activeGroup = groups.find((g) => g.label === activeLabel) ?? groups[0];
+  const images = activeGroup?.images ?? [];
+
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   const close = useCallback(() => setLightbox(null), []);
   const prev = useCallback(() => {
-    setLightbox((i) => (i === null ? null : (i - 1 + section.images.length) % section.images.length));
-  }, [section.images.length]);
+    setLightbox((i) => (i === null ? null : (i - 1 + images.length) % images.length));
+  }, [images.length]);
   const next = useCallback(() => {
-    setLightbox((i) => (i === null ? null : (i + 1) % section.images.length));
-  }, [section.images.length]);
+    setLightbox((i) => (i === null ? null : (i + 1) % images.length));
+  }, [images.length]);
+
+  useEffect(() => {
+    setLightbox(null);
+  }, [activeLabel]);
 
   useEffect(() => {
     if (lightbox === null) return;
@@ -32,9 +47,30 @@ export function ProjectGallery({ section }: { section: ProjectGallerySection }) 
             {section.title}
           </h2>
         </ScrollReveal>
+
+        {groups.length > 1 ? (
+          <div className="mb-6 flex flex-wrap justify-center gap-2">
+            {groups.map((group) => (
+              <button
+                key={group.label}
+                type="button"
+                onClick={() => setActiveLabel(group.label)}
+                className={`project-body-font border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                  group.label === activeLabel
+                    ? "border-[var(--project-accent)] bg-[var(--project-accent)] text-[var(--project-surface)]"
+                    : "border-[var(--project-border)] text-[var(--project-muted)] hover:border-[var(--project-accent)]"
+                }`}
+              >
+                {group.label}
+                <span className="ml-1 opacity-70">({group.images.length})</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-          {section.images.map((img, i) => (
-            <li key={img.src}>
+          {images.map((img, i) => (
+            <li key={`${img.src}-${i}`}>
               <ScrollReveal staggerIndex={i % 6}>
                 <button type="button" className="group block w-full overflow-hidden rounded-sm" onClick={() => setLightbox(i)}>
                   <img
@@ -64,7 +100,7 @@ export function ProjectGallery({ section }: { section: ProjectGallerySection }) 
           <button type="button" className="absolute left-4 top-1/2 z-10 -translate-y-1/2 px-3 py-2 text-2xl text-white/80 hover:text-white" onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous image">
             ‹
           </button>
-          <img src={section.images[lightbox]?.src} alt={section.images[lightbox]?.alt ?? ""} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
+          <img src={images[lightbox]?.src} alt={images[lightbox]?.alt ?? ""} className="max-h-[85vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
           <button type="button" className="absolute right-4 top-1/2 z-10 -translate-y-1/2 px-3 py-2 text-2xl text-white/80 hover:text-white" onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next image">
             ›
           </button>

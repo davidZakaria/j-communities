@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import { LF_TYPE } from "../config/lookFeel";
 import type { NewsListItem } from "../features/news/types";
-import { categoryLabel, formatNewsDate, isRtl, newsCover } from "../features/news/utils";
+import { categoryLabel, formatNewsDate, isRtl, newsCover, newsOpensExternally } from "../features/news/utils";
+import { NewsStoryLink } from "./NewsStoryLink";
 
 interface NewsCardProps {
   article: NewsListItem;
@@ -19,11 +19,12 @@ function NewsCategoryBadge({ category }: { category: NewsListItem["category"] })
 export function NewsCard({ article, variant = "default" }: NewsCardProps) {
   const rtl = isRtl(article.language);
   const cover = newsCover(article);
+  const readLabel = newsOpensExternally(article) ? "Read article" : "Read story";
 
   if (variant === "teaserFeatured") {
     return (
       <article dir={rtl ? "rtl" : "ltr"} className="group flex h-full w-full min-w-0 flex-col overflow-hidden">
-        <Link to={`/news/${article.slug}`} className="block overflow-hidden text-inherit no-underline">
+        <NewsStoryLink article={article} className="block overflow-hidden text-inherit no-underline">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-j-charcoal/5">
             <img
               src={cover}
@@ -37,7 +38,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
               <NewsCategoryBadge category={article.category} />
             </div>
           </div>
-        </Link>
+        </NewsStoryLink>
 
         <div className="flex flex-1 flex-col p-6 sm:p-8">
           <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[10px] uppercase tracking-[0.14em] text-j-slate">
@@ -53,24 +54,24 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
           </div>
 
           <h3 className={`text-j-charcoal ${LF_TYPE.cardTitle}`}>
-            <Link to={`/news/${article.slug}`} className="border-b border-transparent text-inherit no-underline hover:border-jamila-blue">
+            <NewsStoryLink article={article} className="border-b border-transparent text-inherit no-underline hover:border-jamila-blue">
               {article.title}
-            </Link>
+            </NewsStoryLink>
           </h3>
 
           <p className="mt-4 line-clamp-3 flex-1 font-serif text-[15px] leading-relaxed tracking-[0.02em] text-j-slate">
             {article.excerpt}
           </p>
 
-          <Link
-            to={`/news/${article.slug}`}
+          <NewsStoryLink
+            article={article}
             className="mt-6 inline-flex items-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-jamila-blue no-underline transition-colors hover:text-j-charcoal"
           >
-            Read story
+            {readLabel}
             <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
               →
             </span>
-          </Link>
+          </NewsStoryLink>
         </div>
       </article>
     );
@@ -79,7 +80,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
   if (variant === "teaserSide") {
     return (
       <article className="group flex h-full w-full min-w-0 flex-col overflow-hidden transition-colors hover:bg-j-black/[0.02]">
-        <Link to={`/news/${article.slug}`} className="flex h-full min-w-0 flex-col text-inherit no-underline">
+        <NewsStoryLink article={article} className="flex h-full min-w-0 flex-col text-inherit no-underline">
           <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-j-charcoal/5">
             <img
               src={cover}
@@ -111,7 +112,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
               {article.title}
             </h3>
           </div>
-        </Link>
+        </NewsStoryLink>
       </article>
     );
   }
@@ -119,8 +120,8 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
   if (variant === "hero") {
     return (
       <article dir={rtl ? "rtl" : "ltr"} className="group grid overflow-hidden border border-j-charcoal/10 bg-j-offwhite lg:grid-cols-12">
-        <Link
-          to={`/news/${article.slug}`}
+        <NewsStoryLink
+          article={article}
           className="relative block overflow-hidden text-inherit no-underline lg:col-span-7"
         >
           <div className="relative aspect-[16/10] w-full lg:aspect-auto lg:min-h-[420px] lg:h-full">
@@ -136,7 +137,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
               <NewsCategoryBadge category={article.category} />
             </div>
           </div>
-        </Link>
+        </NewsStoryLink>
 
         <div className="flex flex-col justify-center border-t border-j-charcoal/10 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-s lg:p-10 xl:p-12">
           <div className="mb-4 hidden lg:block">
@@ -156,20 +157,20 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
           </div>
 
           <h2 className="font-serif text-[clamp(1.65rem,3.2vw,2.5rem)] font-medium leading-tight tracking-[0.02em] text-j-charcoal">
-            <Link to={`/news/${article.slug}`} className="border-b border-transparent text-inherit no-underline hover:border-jamila-blue">
+            <NewsStoryLink article={article} className="border-b border-transparent text-inherit no-underline hover:border-jamila-blue">
               {article.title}
-            </Link>
+            </NewsStoryLink>
           </h2>
 
           <p className="mt-4 max-w-xl font-serif text-[16px] leading-relaxed tracking-[0.02em] text-j-slate">{article.excerpt}</p>
 
-          <Link
-            to={`/news/${article.slug}`}
+          <NewsStoryLink
+            article={article}
             className="mt-8 inline-flex min-h-[44px] items-center gap-2 border border-j-charcoal/20 px-5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-j-charcoal no-underline transition-colors hover:border-jamila-blue hover:bg-jamila-blue hover:text-jamila-lemon"
           >
-            Read story
+            {readLabel}
             <span aria-hidden>→</span>
-          </Link>
+          </NewsStoryLink>
         </div>
       </article>
     );
@@ -178,7 +179,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
   if (variant === "compact") {
     return (
       <article dir={rtl ? "rtl" : "ltr"} className="group overflow-hidden border border-j-charcoal/10 bg-j-offwhite">
-        <Link to={`/news/${article.slug}`} className="grid grid-cols-[112px_1fr] text-inherit no-underline sm:grid-cols-[140px_1fr]">
+        <NewsStoryLink article={article} className="grid grid-cols-[112px_1fr] text-inherit no-underline sm:grid-cols-[140px_1fr]">
           <div className="relative h-full min-h-[112px] overflow-hidden">
             <img src={cover} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]" loading="lazy" />
           </div>
@@ -190,7 +191,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
               {article.title}
             </h3>
           </div>
-        </Link>
+        </NewsStoryLink>
       </article>
     );
   }
@@ -204,7 +205,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
         isFeatured ? "lg:flex-row" : ""
       }`}
     >
-      <Link to={`/news/${article.slug}`} className={`block overflow-hidden text-inherit no-underline ${isFeatured ? "lg:w-[52%]" : ""}`}>
+      <NewsStoryLink article={article} className={`block overflow-hidden text-inherit no-underline ${isFeatured ? "lg:w-[52%]" : ""}`}>
         <div className={`relative overflow-hidden ${isFeatured ? "h-full min-h-[240px] lg:min-h-[320px]" : "aspect-[16/10]"}`}>
           <img
             src={cover}
@@ -214,7 +215,7 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
           />
           <div className="absolute inset-x-0 top-0 h-0.5 bg-jamila-lemon opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
         </div>
-      </Link>
+      </NewsStoryLink>
 
       <div className={`flex flex-1 flex-col p-6 sm:p-7 ${isFeatured ? "lg:p-9" : ""}`}>
         <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -223,9 +224,9 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
         </div>
 
         <h3 className={`text-j-charcoal ${isFeatured ? LF_TYPE.cardTitle : "font-serif text-[clamp(1.05rem,2.2vw,1.35rem)] font-medium leading-snug tracking-[0.02em]"}`}>
-          <Link to={`/news/${article.slug}`} className="border-b border-transparent text-inherit no-underline hover:border-jamila-blue">
+          <NewsStoryLink article={article} className="border-b border-transparent text-inherit no-underline hover:border-jamila-blue">
             {article.title}
-          </Link>
+          </NewsStoryLink>
         </h3>
 
         <p className="mt-4 flex-1 font-serif text-[14px] leading-relaxed tracking-[0.02em] text-j-slate">{article.excerpt}</p>
@@ -234,12 +235,12 @@ export function NewsCard({ article, variant = "default" }: NewsCardProps) {
           <time dateTime={article.publishedAt} className="font-sans text-[10px] uppercase tracking-[0.14em] text-j-slate">
             {formatNewsDate(article.publishedAt)}
           </time>
-          <Link
-            to={`/news/${article.slug}`}
+          <NewsStoryLink
+            article={article}
             className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-jamila-blue no-underline hover:text-j-charcoal"
           >
-            Read story
-          </Link>
+            {readLabel}
+          </NewsStoryLink>
         </div>
       </div>
     </article>

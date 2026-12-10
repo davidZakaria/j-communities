@@ -80,7 +80,8 @@ export interface ProjectGallerySection {
   type: "gallery";
   id?: string;
   title: string;
-  images: { src: string; alt: string }[];
+  images?: { src: string; alt: string }[];
+  groups?: { label: string; images: { src: string; alt: string }[] }[];
 }
 
 export interface ProjectTour3DSection {
@@ -89,6 +90,19 @@ export interface ProjectTour3DSection {
   title: string;
   subtitle?: string;
   url: string;
+  videoSrc?: string;
+  videoPoster?: string;
+  jcLogoUrl?: string;
+  projectLogoUrl?: string;
+}
+
+export interface ProjectConstructionSection {
+  type: "construction";
+  id?: string;
+  title: string;
+  period: string;
+  video?: { src: string; poster?: string };
+  photos?: { src: string; alt: string }[];
 }
 
 export interface ProjectPartnersSection {
@@ -118,6 +132,7 @@ export type ProjectSection =
   | ProjectMasterplanSection
   | ProjectGallerySection
   | ProjectTour3DSection
+  | ProjectConstructionSection
   | ProjectPartnersSection
   | ProjectContactSection;
 

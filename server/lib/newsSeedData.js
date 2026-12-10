@@ -198,9 +198,115 @@ const articles = [
     category: "social",
     language: "ar",
   },
+  {
+    slug: "j-communities-jamila-phase2-propertyplus",
+    title:
+      "شركة «J Communities» تكشف عن ارتفاع الإقبال على تسكين المرحلة الثانية من مشروع «Jamila» بالساحل الشمالي - بروبرتي بلس",
+    excerpt:
+      "أقامت شركة «J Communities» فعالية لتسكين المرحلة الثانية من مشروع «Jamila» بالساحل الشمالي، بحضور عدد من قيادات الشركة وممثلي قطاع التطوير العقاري، حيث تم",
+    publishedAt: "2026-09-11",
+    source: "بروبرتي بلس",
+    externalUrl:
+      "https://propertypluseg.com/%d8%b4%d8%b1%d9%83%d8%a9-j-communities-%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d9%86-%d8%a7%d8%b1%d8%aa%d9%81%d8%a7%d8%b9-%d8%a7%d9%84%d8%a5%d9%82%d8%a8%d8%a7%d9%84-%d8%b9%d9%84%d9%89-%d8%aa%d8%b3/",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
+  {
+    slug: "girgis-cityscape-awanmasr",
+    title: "جرجس يوسف: تغير سلوك جمهور المعارض العقارية يفرض تطوير نموذج Cityscape | اوان مصر",
+    excerpt:
+      "في الوقت الذي يعيد فيه Cityscape Egypt النظر في صيغة انعقاده خلال عام 2026، تعود إلى الواجهة مجموعة من التحولات التي يشهدها سوق المعارض العقارية في مصر، والتي",
+    publishedAt: "2026-09-21",
+    source: "اوان مصر",
+    externalUrl:
+      "https://www.awanmasr.com/%d8%ac%d8%b1%d8%ac%d8%b3-%d9%8a%d9%88%d8%b3%d9%81-%d8%aa%d8%ba%d9%8a%d8%b1-%d8%b3%d9%84%d9%88%d9%83-%d8%ac%d9%85%d9%87%d9%88%d8%b1-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d8%b1%d8%b6-%d8%a7%d9%84%d8%b9%d9%82/",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
+  {
+    slug: "alamalmal-community-vision",
+    title: "متى يتحول المشروع من مجرد وجهة إلى مجتمع متكامل؟ - عالم المال",
+    excerpt: "من وجهة نظر جرجس يوسف.. متى يتحول المشروع من مجرد وجهة إلى مجتمع متكامل؟",
+    publishedAt: "2026-11-19",
+    source: "عالم المال",
+    externalUrl:
+      "https://alamalmal.net/article/943684/%D9%85%D8%AA%D9%89-%D9%8A%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%85%D9%86-%D9%85%D8%AC%D8%B1%D8%AF-%D9%88%D8%AC%D9%87%D8%A9-%D8%A5%D9%84%D9%89",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
+  {
+    slug: "masrtimes-jamila-25pct",
+    title: "من الرؤية إلى الواقع.. J Communities تتجاوز 25% في تنفيذ مشروع Jamila بالساحل الشمالي",
+    excerpt:
+      "أعلنت شركة J Communities تجاوز معدلات التنفيذ في مشروع Jamila بالساحل الشمالي نسبة 25%، في خطوة تعكس توجه الشركة نحو الإسراع",
+    publishedAt: "2026-10-07",
+    source: "مصر تايمز",
+    externalUrl: "https://www.masrtimes.com/761192",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
+  {
+    slug: "5seyasa-regional-partnerships",
+    title:
+      "جرجس يوسف رئيس مجلس إدارة J Communities يرسّخ دوره في تعزيز الشراكات الاستثمارية الإقليمية وفتح آفاق جديدة للتعاون بين مصر والإمارات انطلاقًا من العاصمة الإدارية",
+    excerpt:
+      "في إطار توجهاتها نحو تعزيز الشراكات الاستراتيجية وتوسيع آفاق التعاون الإقليمي، شارك المهندس جرجس يوسف، رئيس مجلس إدارة J Communities، في لقاء جمع المهندس خ...",
+    publishedAt: "2026-11-23",
+    source: "خمسة سياسة",
+    externalUrl: "https://www.5-seyasa.com/single/42041",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
+  {
+    slug: "awanmasr-uae-delegation-jura",
+    title: "جرجس يوسف يستقبل عضو المجلس الوطني الاتحادي بدولة الإمارات في زيارة عمل بمشروع Jura بالعين السخنة | اوان مصر",
+    excerpt:
+      "في إطار تعزيز جهود  التواصل مع مجتمع الأعمال الإقليمي، استقبل المهندس جرجس يوسف، رئيس مجلس إدارة J Communities، عضو المجلس الوطني الاتحادي بدولة الإمارات",
+    publishedAt: "2026-11-25",
+    source: "اوان مصر",
+    externalUrl:
+      "https://www.awanmasr.com/%d8%ac%d8%b1%d8%ac%d8%b3-%d9%8a%d9%88%d8%b3%d9%81-%d9%8a%d8%b3%d8%aa%d9%82%d8%a8%d9%84-%d8%b9%d8%b6%d9%88-%d8%a7%d9%84%d9%85%d8%ac%d9%84%d8%b3-%d8%a7%d9%84%d9%88%d8%b7%d9%86%d9%8a-%d8%a7%d9%84%d8%a7/",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
+  {
+    slug: "masrtimes-egypt-economic-outlook",
+    title: "«J Communities» تشارك في مؤتمر «Egypt Economic Outlook» وتعرض رؤيتها للتطوير العقاري",
+    excerpt:
+      "J Communities تشارك في مؤتمر «Egypt Economic Outlook».. والمهندس جرجس يوسف يناقش آليات تعزيز الشراكة بين القطاعين العام والخاص ودعم استدامة الاستثمار العقاري",
+    publishedAt: "2026-11-10",
+    source: "مصر تايمز",
+    externalUrl: "https://www.masrtimes.com/775739",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
+  {
+    slug: "onemsr-egypt-economic-outlook",
+    title:
+      "J Communities تشارك في مؤتمر «Egypt Economic Outlook» و جرجس يوسف يدعو لتسريع الإجراءات وتنظيم السوق العقاري - وان مصر",
+    excerpt:
+      "J Communities تشارك في مؤتمر «Egypt Economic Outlook» و جرجس يوسف يدعو لتسريع الإجراءات وتنظيم السوق العقاري",
+    publishedAt: "2026-11-10",
+    source: "وان مصر",
+    externalUrl:
+      "https://onemsr.com/post/J-Communities-%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-%C2%ABEgypt-Economic-38235",
+    category: "press",
+    language: "ar",
+    linkOut: true,
+  },
 ];
 
 function bodyFor(article) {
+  if (article.linkOut) {
+    return article.excerpt;
+  }
   if (article.category === "social") {
     return article.language === "ar"
       ? `${article.excerpt}\n\nتابع J Communities على منصات التواصل الاجتماعي للاطلاع على آخر المستجدات حول مشروع Jamila North Coast ومبادرات الشركة المجتمعية.`
@@ -229,5 +335,6 @@ export function getNewsSeedRecords() {
     featured: Boolean(article.featured),
     published: true,
     coverImageUrl: coverManifest[article.slug] || DEFAULT_COVER,
+    linkOut: Boolean(article.linkOut),
   }));
 }

@@ -1,4 +1,10 @@
-import { jamilaBrochure, jamilaGalleryImages, jamilaImages } from "../../config/projectAssets";
+import {
+  brandAssets,
+  jamilaBrochure,
+  jamilaConstructionPhotos,
+  jamilaGalleryGroups,
+  jamilaImages,
+} from "../../config/projectAssets";
 import type { ProjectPageContent } from "./types";
 
 export const jamilaContent: ProjectPageContent = {
@@ -6,7 +12,7 @@ export const jamilaContent: ProjectPageContent = {
   meta: {
     title: "Jamila North Coast",
     description:
-      "The beauty within Jamila — a breathtaking North Coast retreat with direct sea views, 700m beach front, and holistic living across 130 acres.",
+      "Set along the Mediterranean coast, Jamila North Coast is a remarkable seaside destination where natural beauty, exceptional amenities, and refined living come together, creating a place where beauty finds its destination.",
     ogImage: jamilaImages.hero,
   },
   nav: [
@@ -17,6 +23,7 @@ export const jamilaContent: ProjectPageContent = {
     { label: "Amenities", href: "#amenities" },
     { label: "Gallery", href: "#gallery" },
     { label: "3D Tour", href: "#tour3d" },
+    { label: "Construction", href: "#construction" },
     { label: "Contact", href: "#contact" },
   ],
   sections: [
@@ -24,7 +31,7 @@ export const jamilaContent: ProjectPageContent = {
       type: "hero",
       title: "The Beauty Within Jamila",
       body:
-        "Jamila North Coast — everyone stands in unity with one common certainty: the definition of beauty and its discovery within Jamila.",
+        "Set along the Mediterranean coast, Jamila North Coast is a remarkable seaside destination where natural beauty, exceptional amenities, and refined living come together, creating a place where beauty finds its destination.",
       image: jamilaImages.hero,
       ctas: [
         { label: "Download brochure", href: jamilaBrochure, primary: true },
@@ -46,7 +53,7 @@ export const jamilaContent: ProjectPageContent = {
       id: "location",
       title: "Location of Jamila",
       body:
-        "Experience a breathtaking retreat located in the North Coast of Egypt. Jamila by J-Communities Developments is distinguished by its unique building design — ensuring all units have direct sea views, combining luxurious amenities with stunning landscapes for an unparalleled experience of beauty and holistic living.",
+        "Discover an exceptional coastal destination on Egypt’s North Coast, ideally located between Ras El Hekma and Alam El Roum, in one of the region’s most promising and naturally captivating destinations. Jamila by J Communities is thoughtfully designed with a distinctive architectural layout that ensures every unit enjoys direct sea views. Blending contemporary architecture, luxurious amenities, and beautifully designed landscapes, Jamila offers an unparalleled coastal living experience where elegance meets nature.",
       align: "center",
     },
     {
@@ -85,12 +92,18 @@ export const jamilaContent: ProjectPageContent = {
       title: "360° panoramic view",
       subtitle: "Explore Jamila in immersive 3D",
       url: "https://njdegypt.com/jamila360/HQ",
+      videoSrc: jamilaImages.tour360Video,
+      videoPoster: jamilaImages.tour360Poster,
+      jcLogoUrl: brandAssets.jcLogoDark,
     },
     {
       type: "gallery",
       id: "gallery",
       title: "Gallery preview",
-      images: jamilaGalleryImages.map((item) => ({ src: item.src, alt: item.alt })),
+      groups: jamilaGalleryGroups.map((g) => ({
+        label: g.label,
+        images: [...g.images],
+      })),
     },
     {
       type: "floorPlans",
@@ -125,6 +138,17 @@ export const jamilaContent: ProjectPageContent = {
       title: "Time stops. Beauty starts.",
       body: "Check out Jamila's magnificent view — a coastal destination designed for beauty, balance, and belonging.",
       align: "center",
+    },
+    {
+      type: "construction",
+      id: "construction",
+      title: "Construction updates",
+      period: "October 2026",
+      video: {
+        src: jamilaImages.constructionVideo,
+        poster: jamilaImages.constructionPoster,
+      },
+      photos: jamilaConstructionPhotos,
     },
     {
       type: "partners",

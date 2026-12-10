@@ -21,6 +21,10 @@ export function isRtl(language: NewsLanguage): boolean {
   return language === "ar";
 }
 
+export function newsOpensExternally(article: Pick<NewsListItem, "linkOut" | "externalUrl">): boolean {
+  return Boolean(article.linkOut && article.externalUrl);
+}
+
 export function splitNewsBody(body: string): string[] {
   return body
     .split(/\n{2,}/)

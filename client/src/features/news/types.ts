@@ -13,6 +13,7 @@ export interface NewsListItem {
   language: NewsLanguage;
   featured: boolean;
   coverImageUrl: string | null;
+  linkOut: boolean;
 }
 
 export interface NewsArticle extends NewsListItem {

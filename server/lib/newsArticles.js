@@ -16,6 +16,7 @@ export function serializeNewsArticle(article) {
     featured: article.featured,
     published: article.published,
     coverImageUrl: article.coverImageUrl,
+    linkOut: Boolean(article.linkOut),
     createdAt: article.createdAt.toISOString(),
     updatedAt: article.updatedAt.toISOString(),
   };
@@ -34,6 +35,7 @@ export function serializeNewsListItem(article) {
     language: article.language,
     featured: article.featured,
     coverImageUrl: article.coverImageUrl,
+    linkOut: Boolean(article.linkOut),
   };
 }
 
