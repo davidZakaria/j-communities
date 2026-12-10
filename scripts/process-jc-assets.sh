@@ -99,22 +99,38 @@ img_crop_og() {
   "$IM" "$in" -auto-orient -resize '1200x630^' -gravity center -extent 1200x630 -quality 85 "$out"
 }
 
-img_square() {
-  local in="$1" out="$2" size="$3"
-  "$IM" "$in" -auto-orient -resize "${size}x${size}^" -gravity center -extent "${size}x${size}" "$out"
+j_tile_square_png() {
+  local in="$1" out="$2"
+  local src="$out.src.png" crop="$out.crop.png" bbox w h s bg
+  "$IM" "$in" -auto-orient "$src"
+  bbox=$("$IM" "$src" -colorspace Gray -threshold 50% \
+    -define connected-components:verbose=true \
+    -define connected-components:area-threshold=10000 \
+    -connected-components 4 null: 2>&1 \
+    | awk '/^[[:space:]]+[0-9]+:/ {
+        id = $1; sub(/:/, "", id); gsub(/^[[:space:]]+/, "", id);
+        if (id == 0) next;
+        area = $4 + 0;
+        if (area > max) { max = area; bbox = $2 }
+      }
+      END { print bbox }')
+  if [[ -z "$bbox" ]]; then
+    fail "Could not detect J tile bounds in $(basename "$in")"
+    return 1
+  fi
+  "$IM" "$src" -crop "$bbox" +repage \
+    -gravity East -chop 55x0 -gravity North -chop 0x35 +repage "$crop"
+  bg=$("$IM" "$crop" -format '%[pixel:p{0,0}]' info:)
+  w=$("$IM" -format '%w' "$crop" info:)
+  h=$("$IM" -format '%h' "$crop" info:)
+  s=$((w > h ? w : h))
+  "$IM" "$crop" -background "$bg" -gravity center -extent "${s}x${s}" -resize 512x512! "$out"
+  rm -f "$src" "$crop"
 }
 
-j_tile_from_logo() {
-  local in="$1" out="$2" size="${3:-512}"
-  local dims w h min crop x y
-  dims=$(img_dims "$in")
-  w=${dims%% *}
-  h=${dims##* }
-  min=$((w < h ? w : h))
-  crop=$((min * 55 / 100))
-  x=$(( (w - crop) / 2 ))
-  y=$(( (h - crop) / 2 ))
-  "$IM" "$in" -auto-orient -crop "${crop}x${crop}+${x}+${y}" +repage -resize "${size}x${size}" -quality 85 "$out"
+img_square_from_tile() {
+  local tile="$1" out="$2" size="$3"
+  "$IM" "$tile" -resize "${size}x${size}!" "$out"
 }
 
 write_favicon_svg() {
@@ -191,30 +207,47 @@ process_logos() {
   ljpeg=$(find "$logos" -maxdepth 1 -iname '*communities logo.jpeg' -print -quit)
 
   if [[ -n "$l01" ]]; then
-    img_resize_max_width "$l01" "$brand/logo-black.png" 1200
+    img_resize_max_width "$l01" "$brand/logo-black.png" 2800
     mark_created "$brand/logo-black.png"
   else fail "Logo-01.png not found in $logos"; fi
 
   if [[ -n "$l02" ]]; then
-    img_resize_max_width "$l02" "$brand/logo-white.png" 1200
+    img_resize_max_width "$l02" "$brand/logo-white.png" 2800
     mark_created "$brand/logo-white.png"
   else fail "Logo-02.png not found in $logos"; fi
 
   if [[ -n "$ljpeg" ]]; then
-    img_crop_og "$ljpeg" "$PUBLIC/og-image.webp"
-    mark_created "$PUBLIC/og-image.webp"
-    img_square "$ljpeg" "$PUBLIC/apple-touch-icon.png" 180
-    mark_created "$PUBLIC/apple-touch-icon.png"
-    img_square "$ljpeg" "$PUBLIC/favicon-192.png" 192
-    mark_created "$PUBLIC/favicon-192.png"
-    img_square "$ljpeg" "$PUBLIC/favicon-512.png" 512
-    mark_created "$PUBLIC/favicon-512.png"
-    j_tile_from_logo "$ljpeg" "$PUBLIC/assets/brand/j-tile.webp" 512
+  local tile_sq="$PUBLIC/assets/brand/.j-tile-square.png"
+    j_tile_square_png "$ljpeg" "$tile_sq"
+    "$IM" "$tile_sq" -quality 88 "$PUBLIC/assets/brand/j-tile.webp"
     mark_created "$PUBLIC/assets/brand/j-tile.webp"
-    "$IM" "$PUBLIC/favicon-192.png" "$PUBLIC/favicon-512.png" "$PUBLIC/favicon.ico"
+    img_square_from_tile "$tile_sq" "$PUBLIC/apple-touch-icon.png" 180
+    mark_created "$PUBLIC/apple-touch-icon.png"
+    img_square_from_tile "$tile_sq" "$PUBLIC/favicon-192.png" 192
+    mark_created "$PUBLIC/favicon-192.png"
+    img_square_from_tile "$tile_sq" "$PUBLIC/favicon-512.png" 512
+    mark_created "$PUBLIC/favicon-512.png"
+    img_square_from_tile "$tile_sq" "$PUBLIC/.fav-16.png" 16
+    img_square_from_tile "$tile_sq" "$PUBLIC/.fav-32.png" 32
+    img_square_from_tile "$tile_sq" "$PUBLIC/.fav-48.png" 48
+    img_square_from_tile "$tile_sq" "$PUBLIC/.fav-256.png" 256
+    "$IM" "$PUBLIC/.fav-16.png" "$PUBLIC/.fav-32.png" "$PUBLIC/.fav-48.png" \
+      "$PUBLIC/favicon-192.png" "$PUBLIC/.fav-256.png" "$PUBLIC/favicon.ico"
+    rm -f "$PUBLIC/.fav-"*.png "$tile_sq"
     mark_created "$PUBLIC/favicon.ico"
-    write_favicon_svg "$PUBLIC/favicon.svg"
+    local b64
+    b64=$(base64 -w0 "$PUBLIC/assets/brand/j-tile.webp")
+    cat >"$PUBLIC/favicon.svg" <<SVG
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="J Communities">
+  <image href="data:image/webp;base64,${b64}" width="512" height="512"/>
+</svg>
+SVG
     mark_created "$PUBLIC/favicon.svg"
+    local bg
+    bg=$("$IM" "$PUBLIC/assets/brand/j-tile.webp" -format '%[pixel:p{0,0}]' info:)
+    "$IM" "$PUBLIC/assets/brand/j-tile.webp" -background "$bg" -gravity center -resize 560x560 -extent 1200x630 \
+      -quality 85 "$PUBLIC/og-image.webp"
+    mark_created "$PUBLIC/og-image.webp"
   else fail "J Communities logo.jpeg not found in $logos"; fi
 }
 
