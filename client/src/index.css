@@ -735,17 +735,17 @@
 /* Hero nav lockup — explicit height; do not use `.j-logo` here (it breaks sizing). */
 .j-hero-header-logo {
   display: block;
-  height: clamp(1.625rem, 5.5vw, 2.875rem);
-  width: auto;
-  max-width: min(58vw, 11rem);
+  width: min(86vw, 17.5rem);
+  height: auto;
+  max-height: clamp(2.5rem, 12vw, 3.75rem);
   object-fit: contain;
   object-position: left center;
 }
 
 @media (min-width: 640px) {
   .j-hero-header-logo {
-    height: clamp(2.125rem, 2.8vw, 2.875rem);
-    max-width: min(46vw, 17.5rem);
+    width: min(42vw, 20rem);
+    max-height: 3.5rem;
   }
 }
 

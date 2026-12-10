@@ -9,27 +9,29 @@ export interface ChairmanInterview {
   youtubeId?: string;
 }
 
+/** Titles copied from uploads/media.json (original post / video titles). */
 export const chairmanInterviews: ChairmanInterview[] = [
   {
     id: "ig-de63",
     url: "https://www.instagram.com/reel/De63M80iNeD/",
     platform: "instagram",
     title:
-      "Masrtimes — Eng. Girgis Youssef on latest Jura Sokhna Red Sea developments",
+      "‏‎Masrtimes‎‏ على Instagram ‏: \"المهندس جرجس يوسف رئيس مجلس إدارة J Communities يكشف أحدث تطورات مشروع «Jura» بالعين السخنة ويستعرض تفاصيل المشروع وأبرز مميزاته\n\nJura Sokhna \nGirgis Youssef \n@jcommunities_ \n\n@girgisyoussef_official \n@jurasokhna\"‏",
     thumbnail: "/assets/interviews/interview-01.jpg",
   },
   {
     id: "ig-de9d",
     url: "https://www.instagram.com/reel/De9dMIPju2x/",
     platform: "instagram",
-    title: "Awan Masr — Eng. Girgis Youssef on Jura construction progress",
+    title:
+      "‏‎awanmasr‎‏ على Instagram ‏: \"نسب تنفيذ مرتفعة وتقدم في الأعمال الإنشائية.. المهندس جرجس يوسف، رئيس مجلس إدارة J Communities، يكشف أحدث تطورات مشروع «Jura» بالعين السخنة، ويستعرض تفاصيل المشروع وأبرز مميزاته @girgisyoussefofficial @jurasokhna  @jcommunities_  @reiki.beachsokhna\"‏",
     thumbnail: "/assets/interviews/interview-02.jpg",
   },
   {
     id: "yt-c4oe",
     url: "https://www.youtube.com/watch?v=c4oeZCRL6_k",
     platform: "youtube",
-    title: "CTV Egypt — Jamila North Coast handover events",
+    title: "وسط إقبال العملاء... فعاليات تسكين مشروع \"Jamila North Coast\" بالساحل الشمالي | صباح النور",
     thumbnail: "/assets/interviews/interview-03.jpg",
     youtubeId: "c4oeZCRL6_k",
   },
@@ -37,14 +39,15 @@ export const chairmanInterviews: ChairmanInterview[] = [
     id: "fb-jamila",
     url: "https://www.facebook.com/share/v/16tiLugG1c/",
     platform: "facebook",
-    title: "Masr Times — Jamila location between North Coast flagship projects",
+    title:
+      "رئيس الشركة المالكة لمشروع \"Jamila\": اختارنا موقعنا بين أكبر مشروعين في الساحل الشمالي | مصر تايمز - Masr Times",
     thumbnail: "/assets/interviews/interview-04.jpg",
   },
   {
     id: "yt-swmh",
     url: "https://www.youtube.com/watch?v=swmhEeRmCpU",
     platform: "youtube",
-    title: "El-Podcasters — Eng. Girgis Youssef with The Podcasters",
+    title: "شاليهات بـ250 مليون جنيه لمنتخب مصر؟ | المهندس جرجس يوسف مع البودكاسترز | CH185",
     thumbnail: "/assets/interviews/interview-05.jpg",
     youtubeId: "swmhEeRmCpU",
   },
@@ -52,7 +55,7 @@ export const chairmanInterviews: ChairmanInterview[] = [
     id: "yt-duyi",
     url: "https://www.youtube.com/watch?v=-duyiuXzbAk",
     platform: "youtube",
-    title: "ETHMAR — Developers on Aqar Show with Eng. Girgis Youssef",
+    title: "المطورين في عقار شو | م. جرجس يوسف | بمشاركة الفنان سامح حسين",
     thumbnail: "/assets/interviews/interview-06.jpg",
     youtubeId: "-duyiuXzbAk",
   },

@@ -51,18 +51,12 @@ const juraExteriorGallery = (galleryManifest.jura?.exterior ?? []).map((src) => 
   alt: galleryAlt("exterior render", src),
 }));
 
-const juraNightGallery = (galleryManifest.jura?.exteriorNight ?? []).map((src) => ({
-  src,
-  alt: galleryAlt("night render", src),
-}));
-
 const juraAllGallery = [...juraLegacyGallery, ...juraInteriorGallery, ...juraExteriorGallery];
 
 export const juraGalleryGroups = [
   { label: "All", images: juraAllGallery },
   { label: "Interior", images: juraInteriorGallery },
   { label: "Exterior", images: juraExteriorGallery },
-  ...(juraNightGallery.length > 0 ? [{ label: "Night", images: juraNightGallery }] : []),
 ] as const;
 
 export const juraGalleryImages = juraAllGallery;

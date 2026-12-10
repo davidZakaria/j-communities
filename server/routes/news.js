@@ -20,7 +20,7 @@ newsRouter.get("/", async (req, res) => {
 
     const articles = await prisma.newsArticle.findMany({
       where,
-      orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
+      orderBy: { publishedAt: "desc" },
       take: limit,
     });
 
@@ -48,7 +48,7 @@ newsRouter.get("/:slug", async (req, res) => {
 
     const related = await prisma.newsArticle.findMany({
       where: { published: true, slug: { not: slug } },
-      orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
+      orderBy: { publishedAt: "desc" },
       take: 4,
     });
 

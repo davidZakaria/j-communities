@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollReveal } from "../../features/motion/ScrollReveal";
 import type { ProjectGallerySection } from "../../content/projects/types";
 
+const GALLERY_INITIAL_COUNT = 12;
+
 function resolveImages(section: ProjectGallerySection) {
   if (section.groups?.length) return section.groups;
   const images = section.images ?? [];
@@ -13,6 +15,9 @@ export function ProjectGallery({ section }: { section: ProjectGallerySection }) 
   const [activeLabel, setActiveLabel] = useState(groups[0]?.label ?? "All");
   const activeGroup = groups.find((g) => g.label === activeLabel) ?? groups[0];
   const images = activeGroup?.images ?? [];
+  const [showAll, setShowAll] = useState(false);
+  const visibleImages = showAll ? images : images.slice(0, GALLERY_INITIAL_COUNT);
+  const hasMore = images.length > GALLERY_INITIAL_COUNT;
 
   const [lightbox, setLightbox] = useState<number | null>(null);
 
@@ -26,6 +31,7 @@ export function ProjectGallery({ section }: { section: ProjectGallerySection }) 
 
   useEffect(() => {
     setLightbox(null);
+    setShowAll(false);
   }, [activeLabel]);
 
   useEffect(() => {
@@ -69,7 +75,7 @@ export function ProjectGallery({ section }: { section: ProjectGallerySection }) 
         ) : null}
 
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-          {images.map((img, i) => (
+          {visibleImages.map((img, i) => (
             <li key={`${img.src}-${i}`}>
               <ScrollReveal staggerIndex={i % 6}>
                 <button type="button" className="group block w-full overflow-hidden rounded-sm" onClick={() => setLightbox(i)}>
@@ -84,6 +90,18 @@ export function ProjectGallery({ section }: { section: ProjectGallerySection }) 
             </li>
           ))}
         </ul>
+
+        {hasMore && !showAll ? (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="project-body-font border border-[var(--project-border)] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--project-text)] transition-colors hover:border-[var(--project-accent)] hover:text-[var(--project-accent)]"
+            >
+              Show more ({images.length - GALLERY_INITIAL_COUNT} more)
+            </button>
+          </div>
+        ) : null}
       </div>
 
       {lightbox !== null ? (

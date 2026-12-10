@@ -1,6 +1,5 @@
 import { chairmanInterviews, chairmanWebsiteUrl } from "../config/interviews";
 import { LF_TYPE } from "../config/lookFeel";
-import { GrowSection } from "./GrowSection";
 
 function InterviewCard({ interview }: { interview: (typeof chairmanInterviews)[number] }) {
   if (interview.platform === "youtube" && interview.youtubeId) {
@@ -54,18 +53,7 @@ export function ChairmanInterviews() {
       id="chairman-interviews"
       className="w-full scroll-mt-4 border-t border-j-charcoal/10 bg-j-offwhite px-5 py-11 text-j-charcoal sm:px-8 sm:py-12 md:px-10 lg:px-16 lg:py-16 xl:px-20"
     >
-      <GrowSection>
-        <div className="mb-10 max-w-[720px]">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-10 bg-jamila-lemon" aria-hidden />
-            <p className={`text-jamila-blue ${LF_TYPE.projectsKicker}`}>Leadership</p>
-          </div>
-          <h2 className={`text-j-charcoal ${LF_TYPE.projectsTitle}`}>Chairman &amp; CEO Interviews</h2>
-          <p className={`mt-4 max-w-[640px] ${LF_TYPE.projectsLead}`}>
-            Conversations with Eng. Girgis Youssef on J Communities&apos; vision, projects, and the future of coastal living in Egypt.
-          </p>
-        </div>
-      </GrowSection>
+      <h2 className={`mb-10 text-j-charcoal ${LF_TYPE.projectsTitle}`}>Chairman &amp; CEO Interviews</h2>
 
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {chairmanInterviews.map((interview) => (

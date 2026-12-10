@@ -84,9 +84,6 @@ export function ProjectTour3D({ section, projectName }: ProjectTour3DProps) {
             >
               <track kind="captions" />
             </video>
-            <p className="project-body-font project-text-muted px-4 py-3 text-center text-[10px] uppercase tracking-[0.14em]">
-              Updated 360° walkthrough video
-            </p>
           </div>
         ) : null}
       </div>

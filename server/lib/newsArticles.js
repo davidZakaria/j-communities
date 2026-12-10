@@ -42,18 +42,17 @@ export function serializeNewsListItem(article) {
 export async function seedNewsArticles() {
   const records = getNewsSeedRecords();
   let created = 0;
-  let updated = 0;
+  let skipped = 0;
 
   for (const record of records) {
     const existing = await prisma.newsArticle.findUnique({ where: { slug: record.slug } });
     if (existing) {
-      await prisma.newsArticle.update({ where: { slug: record.slug }, data: record });
-      updated += 1;
-    } else {
-      await prisma.newsArticle.create({ data: record });
-      created += 1;
+      skipped += 1;
+      continue;
     }
+    await prisma.newsArticle.create({ data: record });
+    created += 1;
   }
 
-  return { created, updated, total: records.length };
+  return { created, skipped, total: records.length };
 }
