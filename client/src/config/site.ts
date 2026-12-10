@@ -19,7 +19,8 @@ export const site = {
     youtube: "https://www.youtube.com/@jcommunities",
   },
   /** Used for og:image; absolute URL built at runtime in DocumentMeta. */
-  ogImagePath: "/favicon.svg",
+  ogImagePath: "/og-image.webp",
+  logoPath: "/assets/brand/j-tile.webp",
 } as const;
 
 export function absoluteUrl(pathOrUrl: string): string {

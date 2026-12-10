@@ -57,7 +57,7 @@ export function Hero() {
           <div className="flex items-center justify-between gap-3">
             <Link
               to="/"
-              className="min-w-0 max-w-[min(58vw,11rem)] shrink-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:max-w-[min(46vw,17.5rem)]"
+              className="min-w-0 shrink-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
               <Logo variant="light" heightClass={LF_TYPE.heroHeaderLogo} />
             </Link>
@@ -117,7 +117,7 @@ export function Hero() {
         >
           <Link
             to="/"
-            className="min-w-0 max-w-[min(46vw,17.5rem)] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+            className="min-w-0 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
           >
             <Logo variant="light" heightClass={LF_TYPE.heroHeaderLogo} />
           </Link>

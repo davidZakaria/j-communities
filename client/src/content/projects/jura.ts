@@ -1,12 +1,14 @@
-import { juraBrochure, juraGalleryImages, juraImages } from "../../config/projectAssets";
+import { brandAssets, juraBrochure, juraGalleryGroups, juraImages } from "../../config/projectAssets";
 import type { ProjectPageContent } from "./types";
+
+const JURA_DISPLAY = "Jura Sokhna Red Sea";
 
 export const juraContent: ProjectPageContent = {
   themeId: "jura",
   meta: {
-    title: "Jura Sokhna",
+    title: JURA_DISPLAY,
     description:
-      "Live where the sea is your horizon. Jura Sokhna — a unique seaside resort on 10 acres with 200 meters of sandy beach in Galala City, Ain Sokhna.",
+      "An exceptional beachfront destination on the Red Sea, featuring a stunning sandy beach, fully finished and furnished units, premium hotel-serviced apartments, and direct sea views from every unit, all designed to deliver an elevated coastal living experience.",
     ogImage: juraImages.hero,
   },
   nav: [
@@ -16,15 +18,16 @@ export const juraContent: ProjectPageContent = {
     { label: "Amenities", href: "#amenities" },
     { label: "Gallery", href: "#gallery" },
     { label: "3D Tour", href: "#tour3d" },
+    { label: "Construction", href: "#construction" },
     { label: "Contact", href: "#contact" },
   ],
   sections: [
     {
       type: "hero",
       title: "LIVE WHERE THE SEA IS YOUR HORIZON",
-      subtitle: "Jura Sokhna",
+      subtitle: JURA_DISPLAY,
       body:
-        "One of the most unique projects in Egypt — directly by the sea with a sandy beach. Fully finished, furnished, and air-conditioned units with hotel service and direct sea views.",
+        "An exceptional beachfront destination on the Red Sea, featuring a stunning sandy beach, fully finished and furnished units, premium hotel-serviced apartments, and direct sea views from every unit, all designed to deliver an elevated coastal living experience.",
       image: juraImages.hero,
       ctas: [
         { label: "Download brochure", href: juraBrochure, primary: true },
@@ -34,7 +37,7 @@ export const juraContent: ProjectPageContent = {
     {
       type: "text",
       id: "about",
-      kicker: "Jura Sokhna",
+      kicker: JURA_DISPLAY,
       title: "A world beyond the shoreline",
       body: [
         "Jura overlooks the Red Sea coast on 10 acres and 200 meters of beach. Just 121 km from Cairo — a 90-minute drive to one of the most beautiful spots by the seaside.",
@@ -43,10 +46,9 @@ export const juraContent: ProjectPageContent = {
     },
     {
       type: "text",
-      kicker: "About the developer",
-      title: "J-Communities Developments",
+      title: "About J Communities",
       body:
-        "J-Communities Developments has redefined real estate in Egypt by delivering high-tech smart homes that promise an elevated lifestyle. As one of the Arab world's most renowned developers, we bring world-class expertise to every project — embodying the highest standards in construction and design with Jura, an iconic destination for refined seaside living.",
+        "At J Communities, we believe that exceptional destinations are built around more than just places to live. Jura embodies this vision by bringing together residential living, hospitality, leisure, and integrated community experiences in one thoughtfully planned destination on the Red Sea. Drawing on J Communities expertise across real estate development and its diverse portfolio of services, alongside strategic local and international partnerships, Jura is designed to create a seamless living experience where every element complements the other, fostering a vibrant community and lasting value.",
     },
     {
       type: "gateway",
@@ -63,7 +65,7 @@ export const juraContent: ProjectPageContent = {
         },
         {
           title: "By Air",
-          body: "Nearby airports: Cairo International, Hurghada International, and New Egyptian Capital City Airport.",
+          body: "Nearby airports: Cairo International, Hurghada International, and New Administrative Capital Airport.",
         },
       ],
     },
@@ -132,19 +134,36 @@ export const juraContent: ProjectPageContent = {
       type: "gallery",
       id: "gallery",
       title: "Gallery preview",
-      images: juraGalleryImages.map((item) => ({ src: item.src, alt: item.alt })),
+      groups: juraGalleryGroups.map((g) => ({
+        label: g.label,
+        images: [...g.images],
+      })),
     },
     {
       type: "tour3d",
       id: "tour3d",
       title: "360° virtual tour",
-      subtitle: "Explore Jura Sokhna in immersive 3D",
+      subtitle: `Explore ${JURA_DISPLAY} in immersive 3D`,
       url: "https://logica-itech.com/JURA/index.htm",
+      videoSrc: juraImages.tour360Video,
+      videoPoster: juraImages.tour360Poster,
+      jcLogoUrl: brandAssets.jcLogoLight,
+      projectLogoUrl: brandAssets.juraLogoOnDark,
+    },
+    {
+      type: "construction",
+      id: "construction",
+      title: "Construction updates",
+      period: "October 2026",
+      video: {
+        src: juraImages.constructionVideo,
+        poster: juraImages.constructionPoster,
+      },
     },
     {
       type: "contact",
       id: "contact",
-      title: "Contact us for Jura",
+      title: `Contact us for ${JURA_DISPLAY}`,
       subtitle: "Reach out for brochures, viewings, and availability.",
       email: "info@j-communities.com",
     },

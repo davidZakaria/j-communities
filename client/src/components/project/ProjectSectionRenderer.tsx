@@ -11,6 +11,7 @@ import { ProjectPartners } from "./ProjectPartners";
 import { ProjectPropertyTypes } from "./ProjectPropertyTypes";
 import { ProjectStats } from "./ProjectStats";
 import { ProjectTextBlock } from "./ProjectTextBlock";
+import { ProjectConstructionUpdates } from "./ProjectConstructionUpdates";
 import { ProjectTour3D } from "./ProjectTour3D";
 
 interface ProjectSectionRendererProps {
@@ -44,6 +45,8 @@ export function ProjectSectionRenderer({ section, projectName, projectSlug, them
       return <ProjectGallery section={section} />;
     case "tour3d":
       return <ProjectTour3D section={section} projectName={projectName} />;
+    case "construction":
+      return <ProjectConstructionUpdates section={section} />;
     case "partners":
       return <ProjectPartners section={section} />;
     case "contact":

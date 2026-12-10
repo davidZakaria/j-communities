@@ -3,7 +3,7 @@
  */
 
 export const PILLAR_CATEGORIES = [
-  { num: "01", label: "Jura Sokhna", to: "/projects/jura-sokhna" as const },
+  { num: "01", label: "Jura Sokhna Red Sea", to: "/projects/jura-sokhna" as const },
   { num: "02", label: "Jamila North Coast", to: "/projects/jamila" as const },
   { num: "03", label: "Coastal living", to: "/#projects" as const },
 ] as const;
@@ -71,15 +71,15 @@ export const COPY = {
     ],
     photoLead:
       "Whether you are looking for your new home or a smart investment, J Communities is your trusted partner.",
-    photoCta: "Download brochure",
-    photoCtaHref: "mailto:info@j-communities.com?subject=Brochure%20request",
+    photoCta: "Download Company Profile",
+    photoCtaHref: "/downloads/j-communities-company-profile.pdf",
   },
 
   projects: {
     kicker: "Portfolio",
     title: "Our projects",
     lead:
-      "Two flagship coastal destinations — Jura Sokhna on the Red Sea and Jamila on the North Coast — each with its own character, amenities, and immersive 3D experience.",
+      "Two exceptional coastal destinations: Jura in Ain Sokhna, along the captivating Red Sea, and Jamila on the North Coast, overlooking the enchanting Mediterranean. Each offers a world of its own, where breathtaking views, elevated experiences, and exceptional living come together.",
   },
 
   news: {

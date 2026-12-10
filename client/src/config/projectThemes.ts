@@ -46,7 +46,7 @@ const jamilaWhite = JAMILA.find((c) => c.name === "White")!.hex;
 export const projectThemes: Record<ProjectThemeId, ProjectTheme> = {
   jura: {
     id: "jura",
-    label: "Jura Sokhna",
+    label: "Jura Sokhna Red Sea",
     fonts: {
       heading: "'Cabrito Serif', 'Fraunces', Georgia, serif",
       body: "'Metropolis', 'DM Sans', system-ui, sans-serif",

@@ -59,6 +59,8 @@ export function ValueProp() {
             <p className={`text-right ${LF_TYPE.valuePhotoLead}`}>{COPY.value.photoLead}</p>
             <a
               href={COPY.value.photoCtaHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`mt-8 flex items-center justify-end gap-2 border-b border-white/50 pb-px text-right ${LF_TYPE.valuePhotoCta}`}
             >
               {COPY.value.photoCta}

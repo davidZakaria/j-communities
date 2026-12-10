@@ -4,7 +4,9 @@ import { seedNewsArticles } from "../server/lib/newsArticles.js";
 
 async function main() {
   const result = await seedNewsArticles();
-  console.log(`News seed complete: ${result.created} created, ${result.updated} updated (${result.total} total).`);
+  console.log(
+    `News seed complete: ${result.created} created, ${result.skipped} skipped (existing), ${result.total} in seed catalog.`,
+  );
 }
 
 main()

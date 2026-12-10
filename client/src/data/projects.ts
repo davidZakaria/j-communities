@@ -1,4 +1,6 @@
-import { jamilaImages, juraBrochure, juraImages, jamilaBrochure } from "../config/projectAssets";
+import { companyProfilePdf, jamilaBrochure, jamilaImages, juraBrochure, juraImages } from "../config/projectAssets";
+
+export { companyProfilePdf };
 
 export type ProjectCategory = "coastal" | "residential" | "mixed-use";
 export type ProjectThemeId = "jura" | "jamila";
@@ -24,12 +26,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "jura-sokhna",
-    name: "Jura Sokhna",
+    name: "Jura Sokhna Red Sea",
     category: "coastal",
     cardTags: ["Coastal", "Construction"],
     location: "Ain Sokhna, Egypt",
     summary:
-      "A seaside resort on 10 acres with 200 meters of sandy beach — fully finished, furnished units with direct sea views in Galala City.",
+      "An exceptional beachfront destination on the Red Sea, featuring a stunning sandy beach, fully finished and furnished units, premium hotel-serviced apartments, and direct sea views from every unit, all designed to deliver an elevated coastal living experience.",
     themeId: "jura",
     tour3dUrl: "https://logica-itech.com/JURA/index.htm",
     cardImage: juraImages.card,
@@ -44,7 +46,7 @@ export const projects: Project[] = [
     cardTags: ["Coastal", "Construction"],
     location: "North Coast, Egypt",
     summary:
-      "A breathtaking coastal retreat with direct sea views, 700 meters of beach front, and holistic living across 130 acres.",
+      "Set along the Mediterranean coast, Jamila North Coast is a remarkable seaside destination where natural beauty, exceptional amenities, and refined living come together, creating a place where beauty finds its destination.",
     themeId: "jamila",
     tour3dUrl: "https://njdegypt.com/jamila360/HQ",
     cardImage: jamilaImages.card,

@@ -55,6 +55,7 @@ export function DocumentMeta() {
       "@type": "Organization",
       name: site.name,
       url: site.origin,
+      logo: absoluteUrl(site.logoPath),
       sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin, site.social.youtube],
     });
   }, []);

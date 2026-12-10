@@ -3,7 +3,7 @@ import { getProjectBySlug, projects, projectsByCategory } from "./projects";
 
 describe("projects", () => {
   it("finds by slug", () => {
-    expect(getProjectBySlug("jura-sokhna")?.name).toBe("Jura Sokhna");
+    expect(getProjectBySlug("jura-sokhna")?.name).toBe("Jura Sokhna Red Sea");
     expect(getProjectBySlug("jamila")?.name).toBe("Jamila North Coast");
     expect(getProjectBySlug("missing")).toBeUndefined();
     expect(getProjectBySlug(undefined)).toBeUndefined();
