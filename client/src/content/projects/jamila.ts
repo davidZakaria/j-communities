@@ -83,18 +83,6 @@ export const jamilaContent: ProjectPageContent = {
           brochureUrl: jamilaBuildingBrochures.H,
         },
         {
-          id: "I",
-          title: "Building I",
-          body: "Ground and five floor building. See brochure for details.",
-          brochureUrl: jamilaBuildingBrochures.I,
-        },
-        {
-          id: "J",
-          title: "Building J",
-          body: "Ground and five floor building. See brochure for details.",
-          brochureUrl: jamilaBuildingBrochures.J,
-        },
-        {
           id: "K",
           title: "Building K",
           body: "Ground and five floor building. See brochure for details.",
@@ -105,6 +93,18 @@ export const jamilaContent: ProjectPageContent = {
           title: "Building L",
           body: "Ground and four floor building. See brochure for details.",
           brochureUrl: jamilaBuildingBrochures.L,
+        },
+        {
+          id: "I",
+          title: "Building I",
+          body: "Ground and five floor building. See brochure for details.",
+          brochureUrl: jamilaBuildingBrochures.I,
+        },
+        {
+          id: "J",
+          title: "Building J",
+          body: "Ground and five floor building. See brochure for details.",
+          brochureUrl: jamilaBuildingBrochures.J,
         },
       ],
     },

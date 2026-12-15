@@ -77,7 +77,7 @@ export function Footer() {
                   {COMPANY_CONTACT.locations.map((loc) => (
                     <li key={loc.label}>
                       <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-j-slate">{loc.label}</p>
-                      <p className="mt-1 normal-case tracking-[0.06em]">{loc.line}</p>
+                      <p className="mt-1 break-words normal-case tracking-[0.06em]">{loc.line}</p>
                     </li>
                   ))}
                 </ul>
