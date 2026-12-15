@@ -38,10 +38,10 @@ export function IntroSection() {
 
         <div
           id="about-eye"
-          className="relative col-span-12 aspect-[4/3] min-h-[min(220px,52vw)] overflow-hidden bg-j-footer md:col-span-5 md:aspect-auto md:min-h-[662px]"
+          className="relative col-span-12 w-full min-w-0 aspect-[4/3] overflow-hidden bg-j-footer md:col-span-5 md:aspect-auto md:min-h-[662px]"
         >
           <LookFeelPhoto which="intro" alt="J Communities — introduction" />
-          <div className="absolute bottom-10 left-10 z-10 flex h-16 w-16 items-center justify-center bg-j-black font-serif text-2xl font-semibold tracking-tight text-white shadow-lg">
+          <div className="absolute bottom-6 left-6 z-10 flex h-16 w-16 items-center justify-center bg-j-black font-serif text-2xl font-semibold tracking-tight text-white shadow-lg md:bottom-10 md:left-10">
             J
           </div>
         </div>

@@ -37,6 +37,23 @@
   object-position: var(--lf-img-object-narrow);
 }
 
+@media (max-width: 767px) {
+  #about-eye .j-photo-grain,
+  #about-eye .lf-photo-img {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    transform: none;
+  }
+
+  #about-eye .lf-photo-img {
+    object-fit: cover;
+    object-position: 12% center;
+  }
+}
+
 /* Mobile nav — hamburger + full-screen overlay */
 .j-mobile-nav-trigger {
   min-height: 2.75rem;
