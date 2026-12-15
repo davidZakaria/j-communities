@@ -62,6 +62,7 @@ export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = 
  */
 export const imageObjectPositionNarrow: Partial<Record<keyof typeof lookFeelImages, string>> = {
   hero: "62% 56%",
+  intro: "48% 50%",
   silhouette: "58% center",
 };
 
