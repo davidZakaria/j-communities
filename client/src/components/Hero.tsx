@@ -40,8 +40,14 @@ export function Hero() {
       poster={<LookFeelPhoto which="hero" alt="J Communities — hero" />}
       overlay={
         <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
-          <div className="absolute inset-y-0 left-0 w-[min(52%,640px)] bg-gradient-to-br from-white/32 via-white/10 to-transparent" />
-          <div className="absolute bottom-0 left-0 hidden h-[min(52%,480px)] w-[min(64%,760px)] bg-[linear-gradient(to_top_right,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.72)_32%,rgba(255,255,255,0.38)_58%,transparent_84%)] xl:block" />
+          <div className="absolute inset-y-0 left-0 w-[min(52%,640px)] bg-gradient-to-br from-white/32 via-white/10 to-transparent xl:hidden" />
+          <div
+            className="absolute inset-0 hidden xl:block"
+            style={{
+              background:
+                "radial-gradient(ellipse 90% 75% at 0% 0%, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.1) 34%, transparent 58%)",
+            }}
+          />
         </div>
       }
     >
@@ -161,15 +167,9 @@ export function Hero() {
           }}
         >
           <div className="relative">
-            <div
-              className="pointer-events-none absolute -bottom-6 -left-6 -right-[18%] -top-16 bg-[linear-gradient(to_top_right,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.78)_36%,rgba(255,255,255,0.28)_72%,transparent_94%)]"
-              aria-hidden
-            />
-            <GrowSection>
-              <h1 className={`relative whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
-                {COPY.hero.headline}
-              </h1>
-            </GrowSection>
+            <h1 className={`j-hero-headline-haze whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
+              {COPY.hero.headline}
+            </h1>
           </div>
         </div>
       </div>
