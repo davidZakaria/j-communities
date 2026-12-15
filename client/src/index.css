@@ -816,6 +816,33 @@
   @apply text-[0.625rem] font-medium uppercase tracking-[0.4em] text-j-slate;
 }
 
+/* Footer grids: allow columns to shrink below intrinsic content width on narrow viewports */
+.j-footer-main-grid,
+.j-footer-cols-grid {
+  min-width: 0;
+}
+
+.j-footer-main-grid > *,
+.j-footer-cols-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.j-footer-cols-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+  .j-footer-cols-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.j-footer-cols-grid p {
+  overflow-wrap: anywhere;
+}
+
 /* Mobile-safe footer headline: ensures wrapping and reduces tracking on narrow viewports */
 .j-footer-headline-mobile {
   word-wrap: break-word;
