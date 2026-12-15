@@ -23,7 +23,7 @@ interface LookFeelPhotoProps {
 function photoDims(which: Key): { w: number; h: number } {
   if (which === "hero" || which === "lifestyle") return { w: 1920, h: which === "lifestyle" ? 648 : 1080 };
   if (which === "pillarsSky") return { w: 1920, h: 920 };
-  if (which === "intro") return { w: 1200, h: 920 };
+  if (which === "intro") return { w: 1306, h: 1130 };
   return { w: 960, h: 1000 };
 }
 
