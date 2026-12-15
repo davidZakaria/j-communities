@@ -14,15 +14,15 @@ export function Footer() {
       id="footer-contact"
       className="w-full border-t border-j-charcoal/10 bg-j-footer px-6 py-12 text-j-charcoal sm:px-8 md:px-12 lg:px-16 xl:pb-12 xl:pl-20 xl:pr-20 xl:pt-[4.5rem]"
     >
-      <div className="mb-10 grid w-full grid-cols-12 gap-10 lg:mb-12 lg:gap-12">
-        <div className="col-span-12 lg:col-span-4">
-          <GrowSection>
+      <div className="j-footer-main-grid mb-10 grid w-full min-w-0 grid-cols-1 gap-10 lg:mb-12 lg:grid-cols-12 lg:gap-12">
+        <div className="min-w-0 lg:col-span-4">
+          <GrowSection className="min-w-0">
             <p className={`${LF_TYPE.footerJourney} j-footer-headline-mobile`}>{f.journey}</p>
           </GrowSection>
         </div>
-        <div className="col-span-12 grid grid-cols-1 gap-10 sm:grid-cols-3 lg:col-span-8">
-          <GrowSection>
-            <div>
+        <div className="j-footer-cols-grid grid min-w-0 gap-10 lg:col-span-8">
+          <GrowSection className="min-w-0">
+            <div className="min-w-0">
               <h3 className={`mb-5 text-j-slate ${LF_TYPE.footerColTitle}`}>{f.quickLinks}</h3>
               <ul className={`space-y-3 ${LF_TYPE.footerLink}`}>
                 {f.quickItems.map((item) => (
@@ -35,8 +35,8 @@ export function Footer() {
               </ul>
             </div>
           </GrowSection>
-          <GrowSection>
-            <div>
+          <GrowSection className="min-w-0">
+            <div className="min-w-0">
               <h3 className={`mb-5 text-j-slate ${LF_TYPE.footerColTitle}`}>{f.social}</h3>
               <ul className={`space-y-3 ${LF_TYPE.footerLink}`}>
                 {f.socialItems.map((item) => (
@@ -54,13 +54,13 @@ export function Footer() {
               </ul>
             </div>
           </GrowSection>
-          <GrowSection>
-            <div>
+          <GrowSection className="min-w-0">
+            <div className="min-w-0">
               <h3 className={`mb-5 text-j-slate ${LF_TYPE.footerColTitle}`}>{f.contact}</h3>
-              <div className={`space-y-4 ${LF_TYPE.footerLink}`}>
+              <div className={`min-w-0 space-y-4 break-words ${LF_TYPE.footerLink}`}>
                 <a
                   href={`mailto:${COMPANY_CONTACT.email}`}
-                  className="inline-block border-b border-transparent hover:border-j-charcoal"
+                  className="inline-block max-w-full break-words border-b border-transparent hover:border-j-charcoal"
                 >
                   {COMPANY_CONTACT.email.toUpperCase()}
                 </a>
