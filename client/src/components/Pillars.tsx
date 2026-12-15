@@ -3,7 +3,7 @@ import { PILLAR_CATEGORIES, COPY } from "../content/siteCopy";
 import { LF, LF_TYPE } from "../config/lookFeel";
 import { GrowSection } from "./GrowSection";
 import { CtaArrow } from "./CtaArrow";
-import { ProjectRouteLink } from "./ProjectLink";
+import { LookFeelPhoto } from "./LookFeelPhoto";
 
 export function Pillars() {
   const { heightPx, padX, padY } = LF.pillars;
@@ -12,11 +12,15 @@ export function Pillars() {
 
   return (
     <section
-      className="relative flex w-full min-h-0 flex-col bg-j-sky text-j-charcoal lg:min-h-[920px] lg:h-[var(--pillars-h)]"
+      className="relative flex w-full min-h-0 flex-col text-white lg:min-h-[920px] lg:h-[var(--pillars-h)]"
       style={{ ['--pillars-h' as string]: `${heightPx}px` }}
     >
+      <LookFeelPhoto which="pillarsSky" alt="" extraClass="j-img-pillars-sky" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-white/[0.12]" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/10 via-white/5 to-black/10" aria-hidden />
+
       <div
-        className="grid w-full shrink-0 grid-cols-1 border-b border-j-charcoal/15 lg:grid-cols-3"
+        className="relative z-10 grid w-full shrink-0 grid-cols-1 border-b border-white/25 lg:grid-cols-3"
         style={{ paddingLeft: padXClamped, paddingRight: padXClamped, paddingTop: padYClamped, paddingBottom: padYClamped }}
       >
         {PILLAR_CATEGORIES.map((item, idx) => {
@@ -29,37 +33,26 @@ export function Pillars() {
           return (
             <div
               key={item.label}
-              className={`flex border-b border-j-charcoal/15 py-3 last:border-b-0 lg:border-b-0 lg:py-0 ${align}`}
+              className={`flex border-b border-white/20 py-3 last:border-b-0 lg:border-b-0 lg:py-0 ${align}`}
             >
-              {item.to.startsWith("/projects/") ? (
-                <ProjectRouteLink
-                  to={item.to}
-                  className={`inline-flex min-h-[44px] items-center gap-2 py-2 text-j-charcoal transition-opacity hover:opacity-80 lg:items-baseline lg:min-h-0 lg:py-0 ${LF_TYPE.pillarsCategory}`}
-                >
-                  <span className="text-j-slate">{item.num}.</span>
-                  <span className="font-semibold uppercase">{item.label}</span>
-                  <CtaArrow />
-                </ProjectRouteLink>
-              ) : (
-                <Link
-                  to={item.to}
-                  className={`inline-flex min-h-[44px] items-center gap-2 py-2 text-j-charcoal transition-opacity hover:opacity-80 lg:items-baseline lg:min-h-0 lg:py-0 ${LF_TYPE.pillarsCategory}`}
-                >
-                  <span className="text-j-slate">{item.num}.</span>
-                  <span className="font-semibold uppercase">{item.label}</span>
-                  <CtaArrow />
-                </Link>
-              )}
+              <Link
+                to={item.to}
+                className={`inline-flex min-h-[44px] items-center gap-2 py-2 text-white transition-opacity hover:opacity-85 lg:items-baseline lg:min-h-0 lg:py-0 ${LF_TYPE.pillarsCategory}`}
+              >
+                <span className="text-white/75">{item.num}.</span>
+                <span className="font-semibold uppercase">{item.label}</span>
+                <CtaArrow />
+              </Link>
             </div>
           );
         })}
       </div>
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-6 py-10 text-center sm:px-8 lg:px-14 lg:py-12">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center px-6 py-10 text-center sm:px-8 lg:px-14 lg:py-12">
         <GrowSection>
           <p className={`mx-auto max-w-[56ch] ${LF_TYPE.pillarsCenter}`}>{COPY.pillars.headline}</p>
           <Link
             to="/#projects"
-            className={`mt-12 inline-flex items-center gap-2 border-b border-j-charcoal/40 pb-px text-j-charcoal hover:border-j-charcoal ${LF_TYPE.pillarsCta}`}
+            className={`mt-12 inline-flex items-center gap-2 border-b border-white/50 pb-px text-white hover:border-white ${LF_TYPE.pillarsCta}`}
           >
             {COPY.pillars.cta}
             <CtaArrow />

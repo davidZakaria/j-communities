@@ -18,6 +18,7 @@ interface LookFeelPhotoProps {
 
 function photoDims(which: Key): { w: number; h: number } {
   if (which === "hero" || which === "lifestyle") return { w: 1920, h: which === "lifestyle" ? 648 : 1080 };
+  if (which === "pillarsSky") return { w: 1920, h: 920 };
   if (which === "intro") return { w: 1200, h: 920 };
   return { w: 960, h: 1000 };
 }
@@ -29,7 +30,12 @@ export function LookFeelPhoto(props: LookFeelPhotoProps) {
   const wrap = applyPhotoGrainOverlay
     ? "j-photo-grain pointer-events-none absolute inset-0 overflow-hidden"
     : "pointer-events-none absolute inset-0 overflow-hidden";
-  const editorial = applyEditorialImageCss ? "j-img-editorial" : "";
+  const editorial =
+    applyEditorialImageCss && which !== "hero" && which !== "pillarsSky"
+      ? "j-img-editorial"
+      : which === "hero"
+        ? "j-img-hero-deck"
+        : "";
   const { w, h } = photoDims(which);
   const narrowPos = imageObjectPositionNarrow[which];
   const focusVars: CSSProperties | undefined = narrowPos

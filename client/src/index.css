@@ -368,6 +368,14 @@
   @apply grayscale contrast-[1.15] brightness-[0.92] saturate-0;
 }
 
+.j-img-hero-deck {
+  @apply contrast-[1.02] brightness-[1.08] saturate-[0.12];
+}
+
+.j-img-pillars-sky {
+  @apply brightness-[1.06] contrast-[1.03];
+}
+
 /* Global page grain */
 .j-grain {
   pointer-events: none;

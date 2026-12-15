@@ -4,6 +4,24 @@ import { LF_TYPE } from "../config/lookFeel";
 const CHAIRMAN_WEBSITE = "https://girgisyoussef.com";
 const PORTRAIT_SRC = "/assets/leadership/girgis-youssef.webp";
 
+function LeadershipPortrait({ className }: { className?: string }) {
+  return (
+    <div
+      className={`relative overflow-hidden bg-j-offwhite ${className ?? ""}`}
+      style={{ minHeight: "clamp(320px, 52vw, 520px)" }}
+    >
+      <img
+        src={PORTRAIT_SRC}
+        alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
+        className="absolute bottom-0 left-1/2 h-[108%] w-auto min-w-full max-w-none -translate-x-1/2 object-cover object-[42%_100%]"
+        loading="lazy"
+        width={960}
+        height={960}
+      />
+    </div>
+  );
+}
+
 export function LeadershipSection() {
   return (
     <section
@@ -11,28 +29,17 @@ export function LeadershipSection() {
       className="w-full scroll-mt-4 border-t border-j-charcoal/10 bg-j-offwhite px-5 py-11 text-j-charcoal sm:px-8 sm:py-12 md:px-10 lg:px-16 lg:py-16 xl:px-20"
     >
       <GrowSection>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 lg:items-stretch">
           <div className="lg:col-span-5">
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-10 bg-j-charcoal/25" aria-hidden />
               <p className={`text-j-slate ${LF_TYPE.projectsKicker}`}>Leadership</p>
             </div>
-            <h2
-              className={`font-serif text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-[1.2] tracking-[0.04em] text-j-charcoal`}
-            >
+            <h2 className="font-serif text-[clamp(1.75rem,2.8vw,2.5rem)] font-normal leading-[1.22] tracking-[0.12em] text-j-slate">
               Guided by Vision. Driven by Leadership.
             </h2>
-            <div className="mt-8 overflow-hidden rounded-sm border border-j-charcoal/10 bg-j-charcoal/5 lg:hidden">
-              <img
-                src={PORTRAIT_SRC}
-                alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
-                className="mx-auto max-h-[420px] w-full object-contain object-center"
-                loading="lazy"
-                width={960}
-                height={1200}
-              />
-            </div>
-            <p className="mt-6 font-serif text-[15px] font-medium tracking-[0.02em] text-j-charcoal">
+            <LeadershipPortrait className="mt-8 lg:hidden" />
+            <p className="mt-6 font-serif text-[15px] font-normal tracking-[0.04em] text-j-slate">
               Eng. Girgis Youssef
             </p>
             <p className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-j-slate">
@@ -55,17 +62,8 @@ export function LeadershipSection() {
               Visit the Chairman&apos;s Website ↗
             </a>
           </div>
-          <div className="hidden lg:col-span-7 lg:block">
-            <div className="overflow-hidden rounded-sm border border-j-charcoal/10 bg-j-charcoal/[0.04]">
-              <img
-                src={PORTRAIT_SRC}
-                alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
-                className="mx-auto max-h-[min(72vh,640px)] w-full object-contain object-center"
-                loading="lazy"
-                width={960}
-                height={1200}
-              />
-            </div>
+          <div className="hidden lg:col-span-7 lg:flex lg:flex-col lg:justify-end">
+            <LeadershipPortrait className="w-full flex-1" />
           </div>
         </div>
       </GrowSection>

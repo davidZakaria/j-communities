@@ -20,6 +20,7 @@ export const lookFeelBasenames = {
   hero: "hero",
   intro: "section-2",
   lifestyle: "section-3",
+  pillarsSky: "pillars-sky",
   silhouette: "section-5",
 } as const;
 
@@ -29,6 +30,7 @@ export const lookFeelImages = {
   hero: lf(lookFeelBasenames.hero),
   lifestyle: lf(lookFeelBasenames.lifestyle),
   intro: lf(lookFeelBasenames.intro),
+  pillarsSky: lf(lookFeelBasenames.pillarsSky),
   silhouette: lf(lookFeelBasenames.silhouette),
 } as const;
 
@@ -47,9 +49,10 @@ export const LF = {
 } as const;
 
 export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = {
-  hero: "center 28%",
+  hero: "center 22%",
   lifestyle: "50% 45%",
   intro: "center center",
+  pillarsSky: "center 35%",
   silhouette: "70% center",
 };
 
@@ -66,28 +69,28 @@ export const LF_TYPE = {
   heroNav: "font-sans text-[10px] font-medium uppercase tracking-[0.22em]",
   /** Hero header lockup — sized via `.j-hero-header-logo` (see index.css). */
   heroHeaderLogo: "j-hero-header-logo",
-  heroLabels: "font-sans text-[10px] font-medium uppercase tracking-[0.32em]",
+  heroLabels: "font-sans text-[10px] font-medium uppercase tracking-[0.32em] text-j-slate",
   heroCenter:
-    "font-serif text-[13px] font-normal uppercase leading-[1.75] tracking-[0.14em] text-white/95 sm:text-[14px]",
+    "font-serif text-[13px] font-normal uppercase leading-[1.85] tracking-[0.18em] text-j-slate sm:text-[14px]",
   heroHeadline:
-    "font-serif text-[clamp(1.5rem,2.4vw,2.35rem)] font-medium uppercase leading-[1.25] tracking-[0.12em] text-white",
-  heroCta: "font-sans text-[11px] font-medium uppercase tracking-[0.34em]",
+    "font-serif text-[clamp(1.5rem,2.4vw,2.35rem)] font-normal uppercase leading-[1.28] tracking-[0.16em] text-j-slate",
+  heroCta: "font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-j-slate",
   introVertical:
     "font-sans text-[10px] font-medium uppercase tracking-[0.28em] [writing-mode:vertical-rl] rotate-180 text-j-charcoal",
   introBody:
     "font-serif text-[17px] font-normal uppercase leading-[1.7] tracking-[0.06em] text-j-charcoal max-w-[38ch]",
   introMicro: "font-sans text-[9px] font-medium uppercase tracking-[0.26em] text-j-slate",
   introHeadline:
-    "font-serif text-[clamp(1.75rem,2.5vw,2.35rem)] font-medium uppercase leading-[1.2] tracking-[0.1em] text-j-charcoal",
+    "font-serif text-[clamp(1.75rem,2.5vw,2.35rem)] font-normal uppercase leading-[1.22] tracking-[0.14em] text-j-slate",
   lifestyleVertical: "font-sans text-[10px] font-medium uppercase tracking-[0.3em] text-j-offwhite/85",
   lifestyleBanner:
     "font-serif text-[clamp(2rem,3.2vw,2.75rem)] font-medium uppercase leading-[1.1] tracking-[0.12em] text-j-offwhite",
-  pillarsCategory: "font-sans text-[10px] font-semibold uppercase tracking-[0.22em]",
+  pillarsCategory: "font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-white",
   pillarsCenter:
-    "font-serif text-[clamp(1rem,2vw,1.65rem)] font-medium uppercase leading-[1.5] tracking-[0.08em] text-j-charcoal",
-  pillarsCta: "font-sans text-[11px] font-medium uppercase tracking-[0.3em]",
+    "font-serif text-[clamp(1rem,2vw,1.65rem)] font-normal uppercase leading-[1.55] tracking-[0.12em] text-white",
+  pillarsCta: "font-sans text-[11px] font-medium uppercase tracking-[0.32em] text-white",
   valueHeading:
-    "font-serif text-[clamp(1.85rem,2.5vw,2.5rem)] font-medium uppercase leading-[1.15] tracking-[0.06em] text-j-charcoal",
+    "font-serif text-[clamp(1.85rem,2.5vw,2.5rem)] font-normal uppercase leading-[1.18] tracking-[0.12em] text-j-slate",
   valueNum: "font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-j-slate",
   valueItemTitle:
     "font-serif text-[15px] font-medium uppercase leading-[1.35] tracking-[0.07em] text-j-charcoal lg:text-[16px]",
@@ -99,7 +102,7 @@ export const LF_TYPE = {
     "font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]",
   projectsKicker: "font-sans text-[10px] font-medium uppercase tracking-[0.36em]",
   projectsTitle:
-    "font-serif text-[clamp(2rem,3vw,2.625rem)] font-medium uppercase leading-[1.1] tracking-[0.05em] text-j-charcoal",
+    "font-serif text-[clamp(2rem,3vw,2.625rem)] font-normal uppercase leading-[1.12] tracking-[0.1em] text-j-slate",
   projectsLead: "font-serif text-[16px] font-normal leading-[1.65] tracking-[0.03em] text-j-slate",
   cardTitle:
     "font-serif text-[21px] font-medium leading-[1.3] tracking-[0.02em] text-j-charcoal lg:text-[22px]",
