@@ -369,7 +369,7 @@
 }
 
 .j-img-hero-deck {
-  @apply contrast-[1.12] saturate-[0.45];
+  @apply contrast-[1.2] saturate-[0.55] brightness-[0.97];
 }
 
 .j-img-lifestyle-deck {

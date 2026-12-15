@@ -42,7 +42,7 @@ export function ValueProp() {
       <div className="relative min-h-[min(560px,85vw)] bg-j-offwhite lg:min-h-0 lg:h-full">
         <LookFeelPhoto which="silhouette" alt="J Communities — why us" />
         <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/50 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/28 via-transparent to-transparent"
           aria-hidden
         />
         <div

@@ -40,8 +40,7 @@ export function Hero() {
       poster={<LookFeelPhoto which="hero" alt="J Communities — hero" />}
       overlay={
         <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
-          <div className="absolute inset-y-0 left-0 w-[min(58%,720px)] bg-gradient-to-br from-white/55 via-white/18 to-transparent" />
-          <div className="absolute inset-y-0 right-0 w-[48%] bg-gradient-to-l from-transparent via-transparent to-black/[0.06]" />
+          <div className="absolute inset-y-0 left-0 w-[min(52%,640px)] bg-gradient-to-br from-white/32 via-white/10 to-transparent" />
         </div>
       }
     >

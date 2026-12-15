@@ -4,17 +4,17 @@ import { LF_TYPE } from "../config/lookFeel";
 const CHAIRMAN_WEBSITE = "https://girgisyoussef.com";
 const PORTRAIT_SRC = "/assets/leadership/girgis-youssef.webp";
 
-function LeadershipPortrait({ className }: { className?: string }) {
+function LeadershipPortrait({ className, tall }: { className?: string; tall?: boolean }) {
   return (
     <div
       className={`relative overflow-hidden bg-j-offwhite ${className ?? ""}`}
-      style={{ height: "clamp(400px, 52vh, 560px)" }}
+      style={{ height: tall ? "100%" : "clamp(400px, 52vh, 560px)", minHeight: tall ? "clamp(420px, 48vh, 580px)" : undefined }}
     >
       <img
         src={PORTRAIT_SRC}
         alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
-        className="absolute left-1/2 top-0 max-h-none w-auto min-w-[88%] max-w-[min(100%,440px)] -translate-x-1/2 object-contain object-top pt-4"
-        style={{ height: "calc(100% + 4.5rem)" }}
+        className="absolute left-1/2 top-4 w-[min(92%,420px)]"
+        style={{ transform: "translateX(-50%) scale(1.24)", transformOrigin: "top center" }}
         loading="eager"
         width={960}
         height={960}
@@ -27,7 +27,7 @@ export function LeadershipSection() {
   return (
     <section
       id="leadership"
-      className="w-full scroll-mt-4 border-t border-j-charcoal/10 bg-j-offwhite px-5 py-11 text-j-charcoal sm:px-8 sm:py-12 md:px-10 lg:px-16 lg:py-16 xl:px-20"
+      className="w-full overflow-hidden scroll-mt-4 border-t border-j-charcoal/10 bg-j-offwhite px-5 py-11 text-j-charcoal sm:px-8 sm:py-12 md:px-10 lg:px-16 lg:py-16 xl:px-20"
     >
       <GrowSection>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 lg:items-stretch">
@@ -63,8 +63,8 @@ export function LeadershipSection() {
               Visit the Chairman&apos;s Website ↗
             </a>
           </div>
-          <div className="hidden lg:col-span-7 lg:block">
-            <LeadershipPortrait className="h-full min-h-[clamp(400px,52vh,560px)]" />
+          <div className="hidden lg:col-span-7 lg:flex lg:min-h-0 lg:items-stretch">
+            <LeadershipPortrait className="w-full flex-1" tall />
           </div>
         </div>
       </GrowSection>

@@ -11,7 +11,7 @@ import {
 type Key = keyof typeof lookFeelImages;
 
 const EAGER_KEYS = new Set<Key>(["hero", "pillarsSky", "intro", "lifestyle", "silhouette"]);
-const NO_EDITORIAL = new Set<Key>(["hero", "pillarsSky", "lifestyle", "silhouette"]);
+const NO_EDITORIAL = new Set<Key>(["hero", "pillarsSky", "lifestyle", "silhouette", "intro"]);
 const NO_GRAIN = new Set<Key>(["pillarsSky", "lifestyle"]);
 
 interface LookFeelPhotoProps {
