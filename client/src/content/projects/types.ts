@@ -73,13 +73,15 @@ export interface ProjectMasterplanSection {
   id?: string;
   title: string;
   image: string;
-  buildings?: { id: string; title: string; body: string }[];
+  buildings?: { id: string; title: string; body: string; brochureUrl?: string }[];
 }
 
 export interface ProjectGallerySection {
   type: "gallery";
   id?: string;
   title: string;
+  /** `carousel` (default) — full-frame swipeable slider; `grid` — legacy grid */
+  layout?: "carousel" | "grid";
   images?: { src: string; alt: string }[];
   groups?: { label: string; images: { src: string; alt: string }[] }[];
 }

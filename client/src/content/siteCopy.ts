@@ -3,9 +3,9 @@
  */
 
 export const PILLAR_CATEGORIES = [
-  { num: "01", label: "Jura Sokhna Red Sea", to: "/projects/jura-sokhna" as const },
-  { num: "02", label: "Jamila North Coast", to: "/projects/jamila" as const },
-  { num: "03", label: "Coastal living", to: "/#projects" as const },
+  { num: "01", label: "Residential Communities", to: "/#projects" as const },
+  { num: "02", label: "Coastal Developments", to: "/#projects" as const },
+  { num: "03", label: "Mixed-Use Destinations", to: "/#projects" as const },
 ] as const;
 
 export const COPY = {
@@ -18,9 +18,9 @@ export const COPY = {
       { label: "News", to: "/news" as const },
       { label: "Contact", to: "/#footer-contact" as const },
     ],
-    labelsLeft: ["It starts with J", "Purpose into everything", "UK"],
+    labelsLeft: ["It starts with J", "It grows into everything", "/26"],
     center:
-      "At J Communities, we design destinations where lifestyle, architecture, and community come together in a new way.",
+      "At J Communities, we design destinations where lifestyle, architecture, and community come together seamlessly.",
     headline: "BUILDING MORE THAN HOMES.\nCREATING LIVING EXPERIENCES.",
     ctaExplore: "Explore our projects",
   },
@@ -30,18 +30,18 @@ export const COPY = {
     body:
       "J Communities is a forward-thinking real estate developer committed to making vibrant, sustainable communities.",
     cta: "More about us",
-    microLabels: ["Purpose, building, philosophy, design", "Prime locations and purposeful spaces", "UK"],
+    microLabels: ["Purpose. Blending thoughtful design.", "Prime locations, and elevated living standards.", "/26"],
     headline: "Building better communities",
   },
 
   lifestyle: {
     headline: "Spaces designed for every lifestyle",
-    labelsRight: ["UK", "Purpose into everything", "It starts with J"],
+    labelsRight: ["/26", "It grows into everything", "It starts with J"],
   },
 
   pillars: {
     headline:
-      "From luxury residences to innovative commercial spaces, we are dedicated to delivering excellence.",
+      "From coastal escapes to urban destinations, our developments are designed to match every lifestyle.",
     cta: "View all projects",
   },
 

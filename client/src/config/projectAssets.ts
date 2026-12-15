@@ -51,12 +51,14 @@ const juraExteriorGallery = (galleryManifest.jura?.exterior ?? []).map((src) => 
   alt: galleryAlt("exterior render", src),
 }));
 
-const juraAllGallery = [...juraLegacyGallery, ...juraInteriorGallery, ...juraExteriorGallery];
+/** Exterior set first (client deck), then remaining renders. */
+const juraAllGallery = [...juraExteriorGallery, ...juraLegacyGallery, ...juraInteriorGallery];
 
 export const juraGalleryGroups = [
   { label: "All", images: juraAllGallery },
-  { label: "Interior", images: juraInteriorGallery },
   { label: "Exterior", images: juraExteriorGallery },
+  { label: "Interior", images: juraInteriorGallery },
+  { label: "Earlier", images: [...juraLegacyGallery] },
 ] as const;
 
 export const juraGalleryImages = juraAllGallery;
@@ -91,11 +93,21 @@ const jamilaNewRenders = (galleryManifest.jamila?.galleryNew ?? []).map((src) =>
   alt: jamilaAlt(src),
 }));
 
+const jamilaAllGallery = [...jamilaNewRenders, ...jamilaLegacyGallery];
+
 export const jamilaGalleryGroups = [
-  { label: "All", images: [...jamilaLegacyGallery, ...jamilaNewRenders] },
+  { label: "All", images: jamilaAllGallery },
   { label: "Latest renders", images: jamilaNewRenders },
   { label: "Earlier", images: [...jamilaLegacyGallery] },
 ] as const;
+
+export const jamilaBuildingBrochures: Record<string, string> = {
+  H: "/downloads/jamila-building-h-brochure.pdf",
+  I: "/downloads/jamila-building-i-brochure.pdf",
+  J: "/downloads/jamila-building-j-brochure.pdf",
+  K: "/downloads/jamila-building-k-brochure.pdf",
+  L: "/downloads/jamila-building-l-brochure.pdf",
+};
 
 export const jamilaGalleryImages = [...jamilaLegacyGallery, ...jamilaNewRenders];
 

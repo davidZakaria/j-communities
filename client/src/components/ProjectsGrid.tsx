@@ -39,11 +39,11 @@ export function ProjectsGrid() {
           const card = (
             <>
               {p.cardImage ? (
-                <div className="mb-5 overflow-hidden rounded-sm">
+                <div className="mb-5 flex min-h-[200px] items-center justify-center overflow-hidden rounded-sm bg-j-charcoal/[0.04] sm:min-h-[240px]">
                   <img
                     src={p.cardImage}
                     alt=""
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="max-h-[280px] w-full object-contain transition-transform duration-500 group-hover:scale-[1.01]"
                     loading="lazy"
                   />
                 </div>

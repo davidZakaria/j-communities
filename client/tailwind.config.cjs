@@ -11,8 +11,8 @@ module.exports = {
       colors: {
         j: {
           black: "#000000",
-          offwhite: "#F2F2F2",
-          sky: "#BBD9EA",
+          offwhite: "#EEF1F3",
+          sky: "#D4E8F4",
           muted: "#8A9399",
           slate: "#4A5560",
           charcoal: "#1A1F24",
@@ -26,7 +26,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', "Georgia", "Times New Roman", "serif"],
+        serif: ['"Bodoni Moda"', '"Playfair Display"', "Georgia", "Times New Roman", "serif"],
         sans: ['"Montserrat"', "system-ui", "Segoe UI", "sans-serif"],
       },
       fontSize: {

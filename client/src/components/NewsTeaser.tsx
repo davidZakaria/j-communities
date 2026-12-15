@@ -5,6 +5,7 @@ import { LF_TYPE } from "../config/lookFeel";
 import { fetchPublicNews } from "../features/news/api";
 import type { NewsListItem } from "../features/news/types";
 import { GrowSection } from "./GrowSection";
+import { InterviewsRow } from "./InterviewsRow";
 import { NewsCard } from "./NewsCard";
 
 export function NewsTeaser() {
@@ -92,6 +93,8 @@ export function NewsTeaser() {
           </div>
         </div>
       )}
+
+      <InterviewsRow />
     </section>
   );
 }

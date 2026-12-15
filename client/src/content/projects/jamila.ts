@@ -1,7 +1,6 @@
 import {
-  brandAssets,
   jamilaBrochure,
-  jamilaConstructionPhotos,
+  jamilaBuildingBrochures,
   jamilaGalleryGroups,
   jamilaImages,
 } from "../../config/projectAssets";
@@ -22,14 +21,13 @@ export const jamilaContent: ProjectPageContent = {
     { label: "Floor plans", href: "#floorplans" },
     { label: "Amenities", href: "#amenities" },
     { label: "Gallery", href: "#gallery" },
-    { label: "3D Tour", href: "#tour3d" },
     { label: "Construction", href: "#construction" },
     { label: "Contact", href: "#contact" },
   ],
   sections: [
     {
       type: "hero",
-      title: "The Beauty Within Jamila",
+      title: "Where Beauty Finds Its Destination",
       body:
         "Set along the Mediterranean coast, Jamila North Coast is a remarkable seaside destination where natural beauty, exceptional amenities, and refined living come together, creating a place where beauty finds its destination.",
       image: jamilaImages.hero,
@@ -75,31 +73,46 @@ export const jamilaContent: ProjectPageContent = {
     {
       type: "masterplan",
       id: "masterplan",
-      title: "Master plan — phase one",
+      title: "Master plan",
       image: jamilaImages.masterplan,
       buildings: [
-        { id: "H", title: "Building H", body: "Ground and five floor building. See brochure for details." },
-        { id: "I", title: "Building I", body: "Ground and five floor building. See brochure for details." },
-        { id: "J", title: "Building J", body: "Ground and five floor building. See brochure for details." },
-        { id: "K", title: "Building K", body: "Ground and five floor building. See brochure for details." },
-        { id: "L", title: "Building L", body: "Ground and four floor building. See brochure for details." },
-        { id: "M", title: "Building M", body: "Ground and four floor building. See brochure for details." },
+        {
+          id: "H",
+          title: "Building H",
+          body: "Ground and five floor building. See brochure for details.",
+          brochureUrl: jamilaBuildingBrochures.H,
+        },
+        {
+          id: "I",
+          title: "Building I",
+          body: "Ground and five floor building. See brochure for details.",
+          brochureUrl: jamilaBuildingBrochures.I,
+        },
+        {
+          id: "J",
+          title: "Building J",
+          body: "Ground and five floor building. See brochure for details.",
+          brochureUrl: jamilaBuildingBrochures.J,
+        },
+        {
+          id: "K",
+          title: "Building K",
+          body: "Ground and five floor building. See brochure for details.",
+          brochureUrl: jamilaBuildingBrochures.K,
+        },
+        {
+          id: "L",
+          title: "Building L",
+          body: "Ground and four floor building. See brochure for details.",
+          brochureUrl: jamilaBuildingBrochures.L,
+        },
       ],
-    },
-    {
-      type: "tour3d",
-      id: "tour3d",
-      title: "360° panoramic view",
-      subtitle: "Explore Jamila in immersive 3D",
-      url: "https://njdegypt.com/jamila360/HQ",
-      videoSrc: jamilaImages.tour360Video,
-      videoPoster: jamilaImages.tour360Poster,
-      jcLogoUrl: brandAssets.jcLogoDark,
     },
     {
       type: "gallery",
       id: "gallery",
       title: "Gallery preview",
+      layout: "carousel",
       groups: jamilaGalleryGroups.map((g) => ({
         label: g.label,
         images: [...g.images],
@@ -148,7 +161,6 @@ export const jamilaContent: ProjectPageContent = {
         src: jamilaImages.constructionVideo,
         poster: jamilaImages.constructionPoster,
       },
-      photos: jamilaConstructionPhotos,
     },
     {
       type: "partners",
