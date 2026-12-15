@@ -41,6 +41,7 @@ export function Hero() {
       overlay={
         <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
           <div className="absolute inset-y-0 left-0 w-[min(52%,640px)] bg-gradient-to-br from-white/32 via-white/10 to-transparent" />
+          <div className="absolute bottom-0 left-0 hidden h-[min(52%,480px)] w-[min(64%,760px)] bg-[linear-gradient(to_top_right,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.72)_32%,rgba(255,255,255,0.38)_58%,transparent_84%)] xl:block" />
         </div>
       }
     >
@@ -77,22 +78,30 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="shrink-0 space-y-7 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-2 sm:px-6">
-          <div className="space-y-2.5 border-t border-j-slate/25 pt-7">
-            {COPY.hero.labelsLeft.map((line) => (
-              <p key={line} className={LF_TYPE.heroLabels}>
-                {line}
-              </p>
-            ))}
+        <div className="relative shrink-0 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-2 sm:px-6">
+          <div
+            className="pointer-events-none absolute -left-4 bottom-[-0.5rem] top-[-40%] right-0 bg-[linear-gradient(to_top_right,rgba(255,255,255,0.94)_0%,rgba(255,255,255,0.84)_42%,rgba(255,255,255,0.42)_74%,transparent_96%)]"
+            aria-hidden
+          />
+          <div className="relative z-10 space-y-7">
+            <div className="space-y-2.5 border-t border-j-charcoal/20 pt-7">
+              {COPY.hero.labelsLeft.map((line) => (
+                <p key={line} className={`${LF_TYPE.heroLabels} text-j-charcoal`}>
+                  {line}
+                </p>
+              ))}
+            </div>
+            <Link
+              to="/#projects"
+              className={`inline-flex min-h-[44px] items-center gap-2 border-b border-j-charcoal/45 pb-1 ${LF_TYPE.heroCta} text-j-charcoal`}
+            >
+              {COPY.hero.ctaExplore}
+              <CtaArrow />
+            </Link>
+            <h1 className={`whitespace-pre-line text-balance ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
+              {COPY.hero.headline}
+            </h1>
           </div>
-          <Link
-            to="/#projects"
-            className={`inline-flex min-h-[44px] items-center gap-2 border-b border-j-slate/50 pb-1 ${LF_TYPE.heroCta}`}
-          >
-            {COPY.hero.ctaExplore}
-            <CtaArrow />
-          </Link>
-          <h1 className={`whitespace-pre-line text-balance ${LF_TYPE.heroHeadline}`}>{COPY.hero.headline}</h1>
         </div>
       </div>
 
@@ -144,16 +153,24 @@ export function Hero() {
         </div>
 
         <div
-          className="absolute bottom-0 left-0 z-10 max-w-[min(560px,90%)] md:max-w-[min(560px,90vw)]"
+          className="absolute bottom-0 left-0 z-10 max-w-[min(620px,92%)] md:max-w-[min(620px,92vw)]"
           style={{
             paddingBottom: `max(clamp(16px, 3.5vw, ${pad.b}px), env(safe-area-inset-bottom, 0px))`,
             paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
             paddingRight: `max(clamp(16px, 3vw, ${pad.r}px), env(safe-area-inset-right, 0px))`,
           }}
         >
-          <GrowSection>
-            <h1 className={`whitespace-pre-line ${LF_TYPE.heroHeadline}`}>{COPY.hero.headline}</h1>
-          </GrowSection>
+          <div className="relative">
+            <div
+              className="pointer-events-none absolute -bottom-6 -left-6 -right-[18%] -top-16 bg-[linear-gradient(to_top_right,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.78)_36%,rgba(255,255,255,0.28)_72%,transparent_94%)]"
+              aria-hidden
+            />
+            <GrowSection>
+              <h1 className={`relative whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
+                {COPY.hero.headline}
+              </h1>
+            </GrowSection>
+          </div>
         </div>
       </div>
     </HeroExperienceShell>

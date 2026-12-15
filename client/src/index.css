@@ -380,6 +380,11 @@
   @apply brightness-[1.08] contrast-[1.04] saturate-[1.05];
 }
 
+/* Leadership cutout: hard asset edges sit on the panel frame */
+.j-leadership-portrait-shell {
+  @apply w-full;
+}
+
 /* Global page grain */
 .j-grain {
   pointer-events: none;

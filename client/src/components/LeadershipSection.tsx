@@ -5,20 +5,26 @@ const CHAIRMAN_WEBSITE = "https://girgisyoussef.com";
 const PORTRAIT_SRC = "/assets/leadership/girgis-youssef.webp";
 
 function LeadershipPortrait({ className, tall }: { className?: string; tall?: boolean }) {
+  const frameHeight = tall
+    ? "min-h-[clamp(440px,50vh,600px)] lg:h-full"
+    : "h-[clamp(400px,52vh,560px)]";
+
   return (
     <div
-      className={`relative overflow-hidden bg-j-offwhite ${className ?? ""}`}
-      style={{ height: tall ? "100%" : "clamp(400px, 52vh, 560px)", minHeight: tall ? "clamp(420px, 48vh, 580px)" : undefined }}
+      className={`j-leadership-portrait-shell ${tall ? "lg:ml-auto lg:h-full" : "mx-auto max-w-[min(100%,420px)]"} ${className ?? ""}`}
     >
-      <img
-        src={PORTRAIT_SRC}
-        alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
-        className="absolute left-1/2 top-4 w-[min(92%,420px)]"
-        style={{ transform: "translateX(-50%) scale(1.24)", transformOrigin: "top center" }}
-        loading="eager"
-        width={960}
-        height={960}
-      />
+      <div
+        className={`j-leadership-portrait-frame relative w-full overflow-hidden bg-[#e3e6eb] ${frameHeight}`}
+      >
+        <img
+          src={PORTRAIT_SRC}
+          alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
+          className="absolute bottom-0 left-0 right-0 block h-auto w-full max-w-none"
+          loading="eager"
+          width={766}
+          height={874}
+        />
+      </div>
     </div>
   );
 }
@@ -63,8 +69,8 @@ export function LeadershipSection() {
               Visit the Chairman&apos;s Website ↗
             </a>
           </div>
-          <div className="hidden lg:col-span-7 lg:flex lg:min-h-0 lg:items-stretch">
-            <LeadershipPortrait className="w-full flex-1" tall />
+          <div className="hidden min-h-[520px] lg:col-span-7 lg:block">
+            <LeadershipPortrait className="h-full min-h-[520px] w-full max-w-[min(100%,480px)] lg:ml-auto" tall />
           </div>
         </div>
       </GrowSection>
