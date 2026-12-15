@@ -10,6 +10,10 @@ import {
 
 type Key = keyof typeof lookFeelImages;
 
+const EAGER_KEYS = new Set<Key>(["hero", "pillarsSky", "intro", "lifestyle", "silhouette"]);
+const NO_EDITORIAL = new Set<Key>(["hero", "pillarsSky", "lifestyle", "silhouette"]);
+const NO_GRAIN = new Set<Key>(["pillarsSky", "lifestyle"]);
+
 interface LookFeelPhotoProps {
   which: Key;
   alt: string;
@@ -27,15 +31,18 @@ export function LookFeelPhoto(props: LookFeelPhotoProps) {
   const { which, alt, extraClass = "" } = props;
   const primary = lookFeelImages[which];
   const [src, setSrc] = useState(primary);
-  const wrap = applyPhotoGrainOverlay
+  const useGrain = applyPhotoGrainOverlay && !NO_GRAIN.has(which);
+  const wrap = useGrain
     ? "j-photo-grain pointer-events-none absolute inset-0 overflow-hidden"
     : "pointer-events-none absolute inset-0 overflow-hidden";
   const editorial =
-    applyEditorialImageCss && which !== "hero" && which !== "pillarsSky"
+    applyEditorialImageCss && !NO_EDITORIAL.has(which)
       ? "j-img-editorial"
       : which === "hero"
         ? "j-img-hero-deck"
-        : "";
+        : which === "lifestyle"
+          ? "j-img-lifestyle-deck"
+          : "";
   const { w, h } = photoDims(which);
   const narrowPos = imageObjectPositionNarrow[which];
   const focusVars: CSSProperties | undefined = narrowPos
@@ -55,8 +62,9 @@ export function LookFeelPhoto(props: LookFeelPhotoProps) {
         alt={alt}
         className={`lf-photo-img absolute inset-0 h-full w-full max-w-none object-cover object-center ${editorial} ${extraClass}`.trim()}
         style={narrowPos ? undefined : { objectPosition: imageObjectPosition[which] }}
-        loading={which === "hero" ? "eager" : "lazy"}
+        loading={EAGER_KEYS.has(which) ? "eager" : "lazy"}
         decoding="async"
+        fetchPriority={which === "hero" ? "high" : undefined}
         width={w}
         height={h}
         onError={() => {

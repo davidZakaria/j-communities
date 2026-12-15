@@ -369,11 +369,15 @@
 }
 
 .j-img-hero-deck {
-  @apply contrast-[1.02] brightness-[1.08] saturate-[0.12];
+  @apply contrast-[1.12] saturate-[0.45];
+}
+
+.j-img-lifestyle-deck {
+  @apply contrast-[1.08] brightness-[0.96] saturate-[0.35];
 }
 
 .j-img-pillars-sky {
-  @apply brightness-[1.06] contrast-[1.03];
+  @apply brightness-[1.08] contrast-[1.04] saturate-[1.05];
 }
 
 /* Global page grain */

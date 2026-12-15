@@ -13,6 +13,8 @@ interface AnimatedMobileMenuProps {
   items: MobileNavItem[];
   variant: "hero" | "project";
   className?: string;
+  /** Extra classes on the hamburger trigger (e.g. `text-j-charcoal` on light heroes). */
+  triggerClassName?: string;
   ariaLabel?: string;
   /** Portal overlay to document.body (recommended on hero / overflow-hidden sections). */
   usePortal?: boolean;
@@ -94,6 +96,7 @@ export function AnimatedMobileMenu({
   items,
   variant,
   className = "",
+  triggerClassName = "",
   ariaLabel = "Mobile navigation",
   usePortal = false,
 }: AnimatedMobileMenuProps) {
@@ -132,10 +135,15 @@ export function AnimatedMobileMenu({
     />
   );
 
-  const triggerClass =
+  const triggerClass = [
+    "j-mobile-nav-trigger",
     variant === "hero"
-      ? "j-mobile-nav-trigger j-mobile-nav-trigger--hero text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]"
-      : "j-mobile-nav-trigger j-mobile-nav-trigger--project text-[var(--project-text)]";
+      ? "j-mobile-nav-trigger--hero text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.95)]"
+      : "j-mobile-nav-trigger--project text-[var(--project-text)]",
+    triggerClassName,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className={`relative shrink-0 ${className}`.trim()}>

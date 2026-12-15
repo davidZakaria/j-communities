@@ -39,10 +39,10 @@ export function Hero() {
       enableScene3D={false}
       poster={<LookFeelPhoto which="hero" alt="J Communities — hero" />}
       overlay={
-        <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/55 via-white/25 to-white/40"
-          aria-hidden
-        />
+        <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
+          <div className="absolute inset-y-0 left-0 w-[min(58%,720px)] bg-gradient-to-br from-white/55 via-white/18 to-transparent" />
+          <div className="absolute inset-y-0 right-0 w-[48%] bg-gradient-to-l from-transparent via-transparent to-black/[0.06]" />
+        </div>
       }
     >
       <div
@@ -60,6 +60,7 @@ export function Hero() {
             <AnimatedMobileMenu
               className="md:hidden"
               variant="project"
+              triggerClassName="!text-j-charcoal"
               usePortal
               ariaLabel="Primary"
               items={COPY.hero.nav.map((item) => ({ label: item.label, to: item.to }))}

@@ -49,10 +49,10 @@ export const LF = {
 } as const;
 
 export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = {
-  hero: "center 22%",
+  hero: "72% 38%",
   lifestyle: "50% 45%",
-  intro: "center center",
-  pillarsSky: "center 35%",
+  intro: "50% 42%",
+  pillarsSky: "center 30%",
   silhouette: "70% center",
 };
 

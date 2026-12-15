@@ -8,13 +8,14 @@ function LeadershipPortrait({ className }: { className?: string }) {
   return (
     <div
       className={`relative overflow-hidden bg-j-offwhite ${className ?? ""}`}
-      style={{ minHeight: "clamp(320px, 52vw, 520px)" }}
+      style={{ height: "clamp(400px, 52vh, 560px)" }}
     >
       <img
         src={PORTRAIT_SRC}
         alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
-        className="absolute bottom-0 left-1/2 h-[108%] w-auto min-w-full max-w-none -translate-x-1/2 object-cover object-[42%_100%]"
-        loading="lazy"
+        className="absolute left-1/2 top-0 max-h-none w-auto min-w-[88%] max-w-[min(100%,440px)] -translate-x-1/2 object-contain object-top pt-4"
+        style={{ height: "calc(100% + 4.5rem)" }}
+        loading="eager"
         width={960}
         height={960}
       />
@@ -62,8 +63,8 @@ export function LeadershipSection() {
               Visit the Chairman&apos;s Website ↗
             </a>
           </div>
-          <div className="hidden lg:col-span-7 lg:flex lg:flex-col lg:justify-end">
-            <LeadershipPortrait className="w-full flex-1" />
+          <div className="hidden lg:col-span-7 lg:block">
+            <LeadershipPortrait className="h-full min-h-[clamp(400px,52vh,560px)]" />
           </div>
         </div>
       </GrowSection>

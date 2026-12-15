@@ -12,12 +12,12 @@ export function Pillars() {
 
   return (
     <section
+      id="pillars-sky"
       className="relative flex w-full min-h-0 flex-col text-white lg:min-h-[920px] lg:h-[var(--pillars-h)]"
       style={{ ['--pillars-h' as string]: `${heightPx}px` }}
     >
       <LookFeelPhoto which="pillarsSky" alt="" extraClass="j-img-pillars-sky" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-white/[0.12]" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/10 via-white/5 to-black/10" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-white/[0.14]" aria-hidden />
 
       <div
         className="relative z-10 grid w-full shrink-0 grid-cols-1 border-b border-white/25 lg:grid-cols-3"
