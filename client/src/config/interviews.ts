@@ -9,14 +9,13 @@ export interface ChairmanInterview {
   youtubeId?: string;
 }
 
-/** Titles copied from uploads/media.json (original post / video titles). */
 export const chairmanInterviews: ChairmanInterview[] = [
   {
     id: "ig-de63",
     url: "https://www.instagram.com/reel/De63M80iNeD/",
     platform: "instagram",
     title:
-      "‏‎Masrtimes‎‏ على Instagram ‏: \"المهندس جرجس يوسف رئيس مجلس إدارة J Communities يكشف أحدث تطورات مشروع «Jura» بالعين السخنة ويستعرض تفاصيل المشروع وأبرز مميزاته\n\nJura Sokhna \nGirgis Youssef \n@jcommunities_ \n\n@girgisyoussef_official \n@jurasokhna\"‏",
+      "Eng. Girgis Youssef, Chairman of J Communities, on the latest Jura Sokhna developments and project highlights (Masr Times)",
     thumbnail: "/assets/interviews/interview-01.jpg",
   },
   {
@@ -24,14 +23,15 @@ export const chairmanInterviews: ChairmanInterview[] = [
     url: "https://www.instagram.com/reel/De9dMIPju2x/",
     platform: "instagram",
     title:
-      "‏‎awanmasr‎‏ على Instagram ‏: \"نسب تنفيذ مرتفعة وتقدم في الأعمال الإنشائية.. المهندس جرجس يوسف، رئيس مجلس إدارة J Communities، يكشف أحدث تطورات مشروع «Jura» بالعين السخنة، ويستعرض تفاصيل المشروع وأبرز مميزاته @girgisyoussefofficial @jurasokhna  @jcommunities_  @reiki.beachsokhna\"‏",
+      "High construction progress at Jura Sokhna: Eng. Girgis Youssef outlines milestones and key amenities (Awan Masr)",
     thumbnail: "/assets/interviews/interview-02.jpg",
   },
   {
     id: "yt-c4oe",
     url: "https://www.youtube.com/watch?v=c4oeZCRL6_k",
     platform: "youtube",
-    title: "وسط إقبال العملاء... فعاليات تسكين مشروع \"Jamila North Coast\" بالساحل الشمالي | صباح النور",
+    title:
+      "Amid strong client demand — Jamila North Coast allocation events on the North Coast | Sabah El Nour (CTV Egypt)",
     thumbnail: "/assets/interviews/interview-03.jpg",
     youtubeId: "c4oeZCRL6_k",
   },
@@ -40,14 +40,15 @@ export const chairmanInterviews: ChairmanInterview[] = [
     url: "https://www.facebook.com/share/v/16tiLugG1c/",
     platform: "facebook",
     title:
-      "رئيس الشركة المالكة لمشروع \"Jamila\": اختارنا موقعنا بين أكبر مشروعين في الساحل الشمالي | مصر تايمز - Masr Times",
+      'Jamila chairman on choosing a site between the North Coast’s largest developments | Masr Times',
     thumbnail: "/assets/interviews/interview-04.jpg",
   },
   {
     id: "yt-swmh",
     url: "https://www.youtube.com/watch?v=swmhEeRmCpU",
     platform: "youtube",
-    title: "شاليهات بـ250 مليون جنيه لمنتخب مصر؟ | المهندس جرجس يوسف مع البودكاسترز | CH185",
+    title:
+      "EGP 250 million in chalets for Egypt’s national team? Eng. Girgis Youssef with El-Podcasters | CH185",
     thumbnail: "/assets/interviews/interview-05.jpg",
     youtubeId: "swmhEeRmCpU",
   },
@@ -55,7 +56,7 @@ export const chairmanInterviews: ChairmanInterview[] = [
     id: "yt-duyi",
     url: "https://www.youtube.com/watch?v=-duyiuXzbAk",
     platform: "youtube",
-    title: "المطورين في عقار شو | م. جرجس يوسف | بمشاركة الفنان سامح حسين",
+    title: "Developers on Aqar Show — Eng. Girgis Youssef with actor Sameh Hussein | ETHMAR",
     thumbnail: "/assets/interviews/interview-06.jpg",
     youtubeId: "-duyiuXzbAk",
   },

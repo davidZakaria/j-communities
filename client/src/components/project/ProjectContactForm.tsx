@@ -6,6 +6,7 @@ import { isTurnstileEnabled, TURNSTILE_ACTIONS } from "../../config/turnstile";
 import { LeadFormHoneypots } from "./LeadFormHoneypots";
 import { LeadTurnstile, type LeadTurnstileHandle } from "./LeadTurnstile";
 import type { ProjectThemeId } from "../../data/projects";
+import { COMPANY_CONTACT } from "../../config/contactAddresses";
 import type { ProjectContactSection } from "../../content/projects/types";
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
@@ -148,11 +149,30 @@ export function ProjectContactForm({ section, projectName, projectSlug, themeId 
           </p>
         ) : null}
 
-        <p className="mt-6 text-center">
-          <a href={`mailto:${section.email}`} className="project-body-font text-[11px] uppercase tracking-[0.14em] text-[var(--project-accent)] hover:underline">
-            {section.email}
-          </a>
-        </p>
+        <div className="project-body-font mt-8 space-y-4 border-t border-[var(--project-border)] pt-8 text-center text-[11px] uppercase tracking-[0.12em] text-[var(--project-muted)]">
+          <p>
+            <a href={`mailto:${section.email}`} className="text-[var(--project-accent)] hover:underline">
+              {section.email}
+            </a>
+          </p>
+          <ul className="space-y-1">
+            {COMPANY_CONTACT.phones.map((phone) => (
+              <li key={phone}>
+                <a href={`tel:${phone.replace(/\s/g, "")}`} className="hover:text-[var(--project-text)]">
+                  {phone}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="mx-auto max-w-md space-y-3 pt-2 normal-case">
+            {COMPANY_CONTACT.locations.map((loc) => (
+              <li key={loc.label}>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em]">{loc.label}</p>
+                <p className="mt-1 text-[11px] leading-relaxed tracking-[0.04em]">{loc.line}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

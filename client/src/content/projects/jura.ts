@@ -1,4 +1,4 @@
-import { brandAssets, juraBrochure, juraGalleryGroups, juraImages } from "../../config/projectAssets";
+import { juraBrochure, juraGalleryGroups, juraImages } from "../../config/projectAssets";
 import type { ProjectPageContent } from "./types";
 
 const JURA_DISPLAY = "Jura Sokhna Red Sea";
@@ -17,7 +17,6 @@ export const juraContent: ProjectPageContent = {
     { label: "Units", href: "#units" },
     { label: "Amenities", href: "#amenities" },
     { label: "Gallery", href: "#gallery" },
-    { label: "3D Tour", href: "#tour3d" },
     { label: "Construction", href: "#construction" },
     { label: "Contact", href: "#contact" },
   ],
@@ -33,6 +32,16 @@ export const juraContent: ProjectPageContent = {
         { label: "Download brochure", href: juraBrochure, primary: true },
         { label: "Contact us", href: "#contact" },
       ],
+    },
+    {
+      type: "gallery",
+      id: "gallery",
+      title: "Gallery preview",
+      layout: "carousel",
+      groups: juraGalleryGroups.map((g) => ({
+        label: g.label,
+        images: [...g.images],
+      })),
     },
     {
       type: "text",
@@ -129,26 +138,6 @@ export const juraContent: ProjectPageContent = {
       type: "masterplan",
       title: "Master plan",
       image: juraImages.masterplan,
-    },
-    {
-      type: "gallery",
-      id: "gallery",
-      title: "Gallery preview",
-      groups: juraGalleryGroups.map((g) => ({
-        label: g.label,
-        images: [...g.images],
-      })),
-    },
-    {
-      type: "tour3d",
-      id: "tour3d",
-      title: "360° virtual tour",
-      subtitle: `Explore ${JURA_DISPLAY} in immersive 3D`,
-      url: "https://logica-itech.com/JURA/index.htm",
-      videoSrc: juraImages.tour360Video,
-      videoPoster: juraImages.tour360Poster,
-      jcLogoUrl: brandAssets.jcLogoLight,
-      projectLogoUrl: brandAssets.juraLogoOnDark,
     },
     {
       type: "construction",

@@ -36,12 +36,11 @@ export function IntroSection() {
           </GrowSection>
         </div>
 
-        <div className="relative col-span-12 min-h-[min(520px,70vw)] bg-j-black md:col-span-5">
-          <LookFeelPhoto which="intro" alt="J Communities — introduction" />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black/15"
-            aria-hidden
-          />
+        <div
+          id="about-eye"
+          className="relative col-span-12 min-h-[min(520px,70vw)] overflow-hidden bg-j-footer md:col-span-5 md:min-h-[662px]"
+        >
+          <LookFeelPhoto which="intro" alt="J Communities — introduction" extraClass="!object-cover" />
           <div className="absolute bottom-10 left-10 z-10 flex h-16 w-16 items-center justify-center bg-j-black font-serif text-2xl font-semibold tracking-tight text-white shadow-lg">
             J
           </div>

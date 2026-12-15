@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { COMPANY_CONTACT } from "../config/contactAddresses";
 import { COPY } from "../content/siteCopy";
 import { LF, LF_TYPE } from "../config/lookFeel";
 import { GrowSection } from "./GrowSection";
@@ -56,13 +57,30 @@ export function Footer() {
           <GrowSection>
             <div>
               <h3 className={`mb-5 text-j-slate ${LF_TYPE.footerColTitle}`}>{f.contact}</h3>
-              <div className={LF_TYPE.footerLink}>
+              <div className={`space-y-4 ${LF_TYPE.footerLink}`}>
                 <a
-                  href={`mailto:${f.email}`}
+                  href={`mailto:${COMPANY_CONTACT.email}`}
                   className="inline-block border-b border-transparent hover:border-j-charcoal"
                 >
-                  {f.email.toUpperCase()}
+                  {COMPANY_CONTACT.email.toUpperCase()}
                 </a>
+                <ul className="space-y-2">
+                  {COMPANY_CONTACT.phones.map((phone) => (
+                    <li key={phone}>
+                      <a href={`tel:${phone.replace(/\s/g, "")}`} className="border-b border-transparent hover:border-j-charcoal">
+                        {phone}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <ul className="space-y-4 pt-2">
+                  {COMPANY_CONTACT.locations.map((loc) => (
+                    <li key={loc.label}>
+                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-j-slate">{loc.label}</p>
+                      <p className="mt-1 break-words normal-case tracking-[0.06em]">{loc.line}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </GrowSection>
@@ -70,8 +88,8 @@ export function Footer() {
       </div>
 
       <div className="w-full leading-none" style={{ paddingTop: wordmarkPadT }}>
-        <GrowSection className="j-footer-wordmark-grow w-full">
-          <Logo variant="dark" centered heightClass={LF_TYPE.footerWordmarkLogo} />
+        <GrowSection className="j-footer-wordmark-grow">
+          <Logo variant="dark" heightClass={LF_TYPE.footerWordmarkLogo} />
         </GrowSection>
       </div>
 
@@ -83,7 +101,7 @@ export function Footer() {
             {f.terms}
           </a>
           <span aria-hidden className="text-j-slate/60">
-            |
+            ·
           </span>
           <a href="#" className="border-b border-transparent hover:border-j-slate">
             {f.privacy}

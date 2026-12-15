@@ -462,8 +462,9 @@ coverImageUrl
 | `npm start` | Production server (requires build first) |
 | `npm test` / `npm run test:run` | Vitest unit tests |
 | `npm run db:migrate` | Apply Prisma migrations |
-| `npm run deploy:vps` | Migrate + generate + seed news + build |
-| `npm run db:seed-news` | Seed/update news articles |
+| `npm run deploy:vps` | Migrate + generate + seed news + English news patch + build |
+| `npm run db:seed-news` | Create-only seed for news articles (skips existing slugs) |
+| `npm run db:update-news-english` | Idempotent English text update for known Arabic seed slugs |
 | `npm run db:fetch-news-covers` | Fetch cover images from press URLs |
 | `npm run admin:hash-password -- <pw>` | Generate bcrypt hash |
 | `npm run admin:set-password -- <pw>` | Set admin password in `.env` |

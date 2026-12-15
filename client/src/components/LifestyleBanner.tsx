@@ -12,7 +12,7 @@ export function LifestyleBanner() {
     >
       <LookFeelPhoto which="lifestyle" alt="J Communities — lifestyle" />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-j-black/75 via-j-black/35 to-black/25 xl:from-j-black/65 xl:via-j-black/15 xl:to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/55 via-black/15 to-transparent"
         aria-hidden
       />
       <div className="relative flex min-h-[40svh] w-full xl:min-h-0 xl:h-full">

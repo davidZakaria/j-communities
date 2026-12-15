@@ -1,0 +1,22 @@
+/** Slugs whose copy was Arabic in production — safe to overwrite to English on deploy. */
+export const NEWS_ENGLISH_MIGRATION_SLUGS = new Set([
+  "tadawul-news-ar-jamila-handover",
+  "akhbarelyom-jamila-handover",
+  "ppregypt-jamila-handover",
+  "sada-elarab-jamila-handover",
+  "tawasul24-jamila-handover",
+  "alnafezah-jamila-handover",
+  "elamwal-jamila-handover",
+  "investoregy-jamila-handover",
+  "nabd-investoregy-jamila-handover",
+  "businessmaser-jamila-handover-ar",
+  "facebook-cairo24-jamila-handover",
+  "j-communities-jamila-phase2-propertyplus",
+  "girgis-cityscape-awanmasr",
+  "alamalmal-community-vision",
+  "masrtimes-jamila-25pct",
+  "5seyasa-regional-partnerships",
+  "awanmasr-uae-delegation-jura",
+  "masrtimes-egypt-economic-outlook",
+  "onemsr-egypt-economic-outlook",
+]);

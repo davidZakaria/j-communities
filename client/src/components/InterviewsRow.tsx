@@ -1,4 +1,4 @@
-import { chairmanInterviews, chairmanWebsiteUrl } from "../config/interviews";
+import { chairmanInterviews } from "../config/interviews";
 import { LF_TYPE } from "../config/lookFeel";
 
 function InterviewCard({ interview }: { interview: (typeof chairmanInterviews)[number] }) {
@@ -47,14 +47,10 @@ function InterviewCard({ interview }: { interview: (typeof chairmanInterviews)[n
   );
 }
 
-export function ChairmanInterviews() {
+export function InterviewsRow() {
   return (
-    <section
-      id="chairman-interviews"
-      className="w-full scroll-mt-4 border-t border-j-charcoal/10 bg-j-offwhite px-5 py-11 text-j-charcoal sm:px-8 sm:py-12 md:px-10 lg:px-16 lg:py-16 xl:px-20"
-    >
-      <h2 className={`mb-10 text-j-charcoal ${LF_TYPE.projectsTitle}`}>Chairman &amp; CEO Interviews</h2>
-
+    <div className="mt-14 border-t border-j-charcoal/10 pt-12">
+      <h3 className={`mb-8 text-j-charcoal ${LF_TYPE.projectsTitle}`}>Interviews</h3>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {chairmanInterviews.map((interview) => (
           <li key={interview.id} className="min-w-0">
@@ -62,17 +58,6 @@ export function ChairmanInterviews() {
           </li>
         ))}
       </ul>
-
-      <div className="mt-10 flex justify-center sm:justify-start">
-        <a
-          href={chairmanWebsiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center border border-j-charcoal px-8 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-j-charcoal no-underline transition-colors hover:bg-j-charcoal hover:text-j-offwhite"
-        >
-          Visit Chairman&apos;s Website ↗
-        </a>
-      </div>
-    </section>
+    </div>
   );
 }
