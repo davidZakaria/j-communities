@@ -4,15 +4,19 @@ import { GrowSection } from "./GrowSection";
 import { LookFeelPhoto } from "./LookFeelPhoto";
 import { CtaArrow } from "./CtaArrow";
 
+/** Matches `section-5.webp` paper edge (Look & Feel PDF img-006). */
+const SILHOUETTE_PAPER = "#f5f2ec";
+
 export function ValueProp() {
   const { heightPx, pad } = LF.value;
   const points = COPY.value.points;
+  const padX = `clamp(1.25rem, 4vw, ${pad.l}px)`;
 
   return (
     <section
       id="why-j-communities"
       className="grid w-full grid-cols-1 overflow-hidden bg-white lg:h-[var(--value-h)] lg:grid-cols-2"
-      style={{ ['--value-h' as string]: `${heightPx}px` }}
+      style={{ ["--value-h" as string]: `${heightPx}px` }}
     >
       <div
         className="relative z-10 flex flex-col justify-between bg-white py-10 text-j-charcoal sm:py-12 lg:h-full lg:py-0"
@@ -39,31 +43,36 @@ export function ValueProp() {
           </ul>
         </GrowSection>
       </div>
-      <div className="relative min-h-[min(560px,85vw)] bg-j-offwhite lg:min-h-0 lg:h-full">
-        <LookFeelPhoto which="silhouette" alt="J Communities — why us" />
+
+      <div
+        className="flex flex-col lg:relative lg:min-h-0 lg:h-full"
+        style={{ backgroundColor: SILHOUETTE_PAPER }}
+      >
         <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/28 via-transparent to-transparent"
-          aria-hidden
-        />
-        <div
-          className="absolute bottom-0 right-0 z-10 max-w-[min(420px,92%)] px-4 py-4 sm:max-w-[min(420px,88%)] sm:px-5 sm:py-5 lg:px-8 lg:py-6"
-          style={{
-            marginRight: `clamp(1rem, 4vw, ${Math.max(pad.r, 56)}px)`,
-            marginBottom: `max(clamp(1rem, 4vw, ${pad.b}px), env(safe-area-inset-bottom, 0px))`,
-          }}
+          className="shrink-0 px-5 pb-6 pt-8 sm:px-8 lg:pointer-events-none lg:absolute lg:left-0 lg:top-[46%] lg:z-10 lg:max-w-[min(420px,42%)] lg:-translate-y-1/2 lg:px-8 lg:pb-0 lg:pt-0 xl:pl-10"
+          style={{ paddingLeft: padX }}
         >
           <GrowSection>
-            <p className={`text-right ${LF_TYPE.valuePhotoLead}`}>{COPY.value.photoLead}</p>
+            <p className={`text-left !text-j-black ${LF_TYPE.valuePhotoLead}`}>{COPY.value.photoLead}</p>
             <a
               href={COPY.value.photoCtaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={`mt-8 flex items-center justify-end gap-2 border-b border-white/50 pb-px text-right ${LF_TYPE.valuePhotoCta}`}
+              className={`mt-8 inline-flex items-center gap-2 border-b border-j-charcoal/45 pb-px text-left !text-j-black ${LF_TYPE.valuePhotoCta}`}
             >
               {COPY.value.photoCta}
               <CtaArrow />
             </a>
           </GrowSection>
+        </div>
+
+        <div className="relative min-h-[min(52vw,420px)] w-full flex-1 sm:min-h-[min(48vw,480px)] lg:absolute lg:inset-0 lg:min-h-0">
+          <LookFeelPhoto
+            which="silhouette"
+            alt="J Communities — why us"
+            objectFit="contain"
+            extraClass="j-img-silhouette-deck"
+          />
         </div>
       </div>
     </section>

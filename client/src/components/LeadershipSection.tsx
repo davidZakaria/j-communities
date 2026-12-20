@@ -19,7 +19,7 @@ function LeadershipPortrait({ className, tall }: { className?: string; tall?: bo
         <img
           src={PORTRAIT_SRC}
           alt="Eng. Girgis Youssef, Chairman and CEO of J Communities"
-          className="absolute bottom-0 right-0 top-16 block h-auto w-full max-w-none object-contain object-right-bottom lg:top-12"
+          className="absolute bottom-0 right-0 top-16 block h-auto w-full max-w-none object-contain object-right-bottom grayscale lg:top-12"
           loading="eager"
           width={766}
           height={874}
