@@ -11,7 +11,7 @@ export const jamilaContent: ProjectPageContent = {
   meta: {
     title: "Jamila North Coast",
     description:
-      "Set along the Mediterranean coast, Jamila North Coast is a remarkable seaside destination where natural beauty, exceptional amenities, and refined living come together, creating a place where beauty finds its destination.",
+      "Set along the Mediterranean coast, Jamila North Coast is a seaside destination where natural beauty, exceptional amenities, and refined living come together.",
     ogImage: jamilaImages.hero,
   },
   nav: [

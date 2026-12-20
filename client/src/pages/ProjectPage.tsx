@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { getProjectContent } from "../content/projects";
-import { absoluteUrl, site } from "../config/site";
+import { absoluteUrl, pageTitle, site } from "../config/site";
 import { getProjectBySlug } from "../data/projects";
 import { ProjectLayout } from "../components/project/ProjectLayout";
 import { ProjectSectionRenderer } from "../components/project/ProjectSectionRenderer";
@@ -32,7 +32,7 @@ export function ProjectPage() {
   useEffect(() => {
     if (!project) return;
     const content = getProjectContent(project.themeId);
-    const title = `${content.meta.title} · ${site.defaultTitle}`;
+    const title = pageTitle(content.meta.title);
     document.title = title;
 
     const desc = content.meta.description;
@@ -53,7 +53,7 @@ export function ProjectPage() {
     setMeta("name", "twitter:image", ogImage);
 
     return () => {
-      document.title = site.defaultTitle;
+      document.title = site.homeTitle;
     };
   }, [project]);
 

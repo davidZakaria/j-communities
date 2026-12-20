@@ -41,6 +41,6 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: [path.join(__dirname, "src", "test", "setup.ts")],
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    include: ["src/**/*.{test,spec}.{ts,tsx}", "../server/**/*.test.js"],
   },
 });

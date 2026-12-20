@@ -3,12 +3,21 @@ import helmet from "helmet";
 import session from "express-session";
 import path from "path";
 import { config } from "./config.js";
+import { prisma } from "./db.js";
 import { adminRouter } from "./routes/admin.js";
 import { adminNewsRouter } from "./routes/adminNews.js";
 import { adminUsersRouter } from "./routes/adminUsers.js";
 import { leadsRouter } from "./routes/leads.js";
 import { newsRouter } from "./routes/news.js";
 import { apiSecurityHeaders, noStoreApi } from "./middleware/security.js";
+import {
+  buildLlmsTxt,
+  buildRobotsTxt,
+  buildSitemapXml,
+  injectSeoIntoHtml,
+  loadHtmlTemplate,
+  resolveRouteMeta,
+} from "./seo/index.js";
 
 export function createApp() {
   const app = express();
@@ -49,6 +58,26 @@ export function createApp() {
   app.use("/api/leads", noStoreApi, leadsRouter);
   app.use("/api/news", newsRouter);
 
+  app.get("/robots.txt", (_req, res) => {
+    res.type("text/plain; charset=utf-8");
+    res.send(buildRobotsTxt());
+  });
+
+  app.get("/llms.txt", (_req, res) => {
+    res.type("text/plain; charset=utf-8");
+    res.send(buildLlmsTxt());
+  });
+
+  app.get("/sitemap.xml", async (_req, res, next) => {
+    try {
+      const xml = await buildSitemapXml({ prisma });
+      res.type("application/xml; charset=utf-8");
+      res.send(xml);
+    } catch (err) {
+      next(err);
+    }
+  });
+
   app.use(
     config.uploadsNewsPublicPath,
     express.static(config.uploadsNewsDir, {
@@ -70,11 +99,19 @@ export function createApp() {
     }),
   );
 
-  app.get("*", (req, res, next) => {
+  app.get("*", async (req, res, next) => {
     if (req.path.startsWith("/api/")) return next();
     if (req.path.includes(".")) return next();
-    res.setHeader("Cache-Control", "no-store");
-    res.sendFile(path.join(config.distDir, "index.html"));
+    try {
+      const meta = await resolveRouteMeta(req.path, { prisma });
+      const template = loadHtmlTemplate(config.distDir);
+      const html = injectSeoIntoHtml(template, meta);
+      res.setHeader("Cache-Control", "no-store");
+      res.type("html");
+      res.send(html);
+    } catch (err) {
+      next(err);
+    }
   });
 
   app.use((req, res) => {

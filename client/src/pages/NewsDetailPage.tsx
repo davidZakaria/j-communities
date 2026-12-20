@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { absoluteUrl, site } from "../config/site";
+import { absoluteUrl, pageTitle, site } from "../config/site";
 import { LF_TYPE } from "../config/lookFeel";
 import { fetchPublicNewsArticle } from "../features/news/api";
 import type { NewsArticle, NewsListItem } from "../features/news/types";
@@ -57,7 +57,7 @@ export function NewsDetailPage() {
   useEffect(() => {
     if (!article) return;
 
-    const title = `${article.title} · ${site.defaultTitle}`;
+    const title = pageTitle(article.title);
     document.title = title;
 
     const desc = article.excerpt;
@@ -83,7 +83,7 @@ export function NewsDetailPage() {
     link.href = canonical;
 
     return () => {
-      document.title = site.defaultTitle;
+      document.title = site.homeTitle;
     };
   }, [article]);
 
