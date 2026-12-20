@@ -39,7 +39,8 @@ export const applyPhotoGrainOverlay = true;
 export const applyEditorialImageCss = true;
 
 export const LF = {
-  hero: { heightPx: 1080, pad: { t: 44, r: 56, b: 64, l: 72 } },
+  /** Desktop hero fits one viewport: `100svh` capped at heightPx (see Hero.tsx). */
+  hero: { heightPx: 1080, pad: { t: 40, r: 56, b: 48, l: 72 } },
   intro: { heightPx: 920, pad: { t: 72, r: 72, b: 72, l: 72 } },
   lifestyle: { heightPx: 648, copyPadLeft: 80, copyPadBottom: 56, copyPadRight: 80 },
   pillars: { heightPx: 920, padX: 56, padY: 40 },

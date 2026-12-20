@@ -35,19 +35,12 @@ export function Hero() {
   return (
     <HeroExperienceShell
       scene="home"
-      className="min-h-[100svh] bg-j-offwhite xl:h-[1080px] xl:min-h-0"
+      className="min-h-[100svh] bg-j-offwhite xl:h-[100svh] xl:min-h-[700px] xl:max-h-[1080px]"
       enableScene3D={false}
       poster={<LookFeelPhoto which="hero" alt="J Communities — hero" />}
       overlay={
         <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
-          <div className="absolute inset-y-0 left-0 w-[min(52%,640px)] bg-gradient-to-br from-white/32 via-white/10 to-transparent xl:hidden" />
-          <div
-            className="absolute inset-0 hidden xl:block"
-            style={{
-              background:
-                "radial-gradient(ellipse 90% 75% at 0% 0%, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.1) 34%, transparent 58%)",
-            }}
-          />
+          <div className="absolute inset-y-0 left-0 w-[min(48%,520px)] bg-gradient-to-br from-j-offwhite/18 via-transparent to-transparent xl:hidden" />
         </div>
       }
     >
@@ -86,7 +79,7 @@ export function Hero() {
 
         <div className="relative shrink-0 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-2 sm:px-6">
           <div
-            className="pointer-events-none absolute -left-4 bottom-[-0.5rem] top-[-40%] right-0 bg-[linear-gradient(to_top_right,rgba(255,255,255,0.94)_0%,rgba(255,255,255,0.84)_42%,rgba(255,255,255,0.42)_74%,transparent_96%)]"
+            className="pointer-events-none absolute -left-4 bottom-[-0.5rem] top-[-28%] right-0 bg-[linear-gradient(to_top_right,rgba(225,230,234,0.42)_0%,rgba(225,230,234,0.18)_45%,transparent_88%)]"
             aria-hidden
           />
           <div className="relative z-10 space-y-7">
@@ -134,7 +127,10 @@ export function Hero() {
 
         <div
           className="absolute left-0 z-10 max-w-[min(220px,42%)] space-y-3 text-j-slate xl:max-w-[220px]"
-          style={{ top: "38%", paddingLeft: `clamp(16px, 3.8vw, ${pad.l}px)` }}
+          style={{
+            top: "clamp(30%, 34vh, 38%)",
+            paddingLeft: `clamp(16px, 3.8vw, ${pad.l}px)`,
+          }}
         >
           <GrowSection>
             {COPY.hero.labelsLeft.map((line) => (
@@ -161,13 +157,15 @@ export function Hero() {
         <div
           className="absolute bottom-0 left-0 z-10 max-w-[min(620px,92%)] md:max-w-[min(620px,92vw)]"
           style={{
-            paddingBottom: `max(clamp(16px, 3.5vw, ${pad.b}px), env(safe-area-inset-bottom, 0px))`,
+            paddingBottom: `max(clamp(12px, 2.8vh, ${pad.b}px), env(safe-area-inset-bottom, 0px))`,
             paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
             paddingRight: `max(clamp(16px, 3vw, ${pad.r}px), env(safe-area-inset-right, 0px))`,
           }}
         >
           <div className="relative">
-            <h1 className={`j-hero-headline-haze whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
+            <h1
+              className={`j-hero-headline-readability whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}
+            >
               {COPY.hero.headline}
             </h1>
           </div>

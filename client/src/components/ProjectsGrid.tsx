@@ -88,11 +88,9 @@ export function ProjectsGrid() {
           );
 
           return (
-            <GrowSection key={p.slug}>
-              <li className="bg-j-offwhite" style={{ minHeight: rowMinH }}>
-                {shell}
-              </li>
-            </GrowSection>
+            <li key={p.slug} className="h-full bg-j-offwhite" style={{ minHeight: rowMinH }}>
+              <GrowSection className="h-full">{shell}</GrowSection>
+            </li>
           );
         })}
       </ul>
