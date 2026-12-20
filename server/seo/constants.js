@@ -36,7 +36,7 @@ export const SITE = {
 export const NEWS_INDEX = {
   title: "News & Press | J Communities",
   description:
-    "Press coverage and social updates on our projects, initiatives, and community milestones across Egypt — from J Communities developments.",
+    "Press coverage and social updates on our projects, initiatives, and community milestones across Egypt, including Jamila North Coast, Jura Sokhna, and New Capital.",
 };
 
 /** @type {Record<string, { title: string; description: string; ogImage?: string; breadcrumbName: string }>} */
