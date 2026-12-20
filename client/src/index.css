@@ -390,11 +390,52 @@
   @apply contrast-[1.03] saturate-[0.48] brightness-[0.93];
 }
 
-/* Subtle lift for bottom headline on busy rocks — no white spotlight */
+/* Matte overcast mist behind bottom headline — not pure white */
+.j-hero-headline-block {
+  position: relative;
+  isolation: isolate;
+}
+
+.j-hero-headline-block::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -42%;
+  right: -18%;
+  top: -52%;
+  bottom: -42%;
+  background: radial-gradient(
+    ellipse 78% 70% at 14% 88%,
+    rgba(216, 220, 223, 0.78) 0%,
+    rgba(216, 220, 223, 0.48) 32%,
+    rgba(216, 220, 223, 0.22) 52%,
+    rgba(216, 220, 223, 0.06) 68%,
+    transparent 82%
+  );
+  filter: blur(10px);
+}
+
+@media (max-width: 1279px) {
+  .j-hero-headline-block::before {
+    left: -58%;
+    right: -8%;
+    top: -38%;
+    bottom: -55%;
+    background: radial-gradient(
+      ellipse 88% 78% at 10% 94%,
+      rgba(216, 220, 223, 0.82) 0%,
+      rgba(216, 220, 223, 0.55) 28%,
+      rgba(216, 220, 223, 0.28) 48%,
+      rgba(216, 220, 223, 0.08) 66%,
+      transparent 84%
+    );
+    filter: blur(8px);
+  }
+}
+
 .j-hero-headline-readability {
-  text-shadow:
-    0 1px 18px rgba(225, 230, 234, 0.55),
-    0 0 1px rgba(225, 230, 234, 0.35);
+  text-shadow: 0 0 1px rgba(47, 53, 57, 0.12);
 }
 
 .j-img-lifestyle-deck {

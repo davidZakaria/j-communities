@@ -80,10 +80,6 @@ export function Hero() {
         </div>
 
         <div className="relative shrink-0 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-2 sm:px-6">
-          <div
-            className="pointer-events-none absolute -left-4 bottom-[-0.5rem] top-[-28%] right-0 bg-[linear-gradient(to_top_right,rgba(225,230,234,0.42)_0%,rgba(225,230,234,0.18)_45%,transparent_88%)]"
-            aria-hidden
-          />
           <div className="relative z-10 space-y-7">
             <div className="space-y-2.5 border-t border-j-charcoal/20 pt-7">
               {COPY.hero.labelsLeft.map((line) => (
@@ -99,7 +95,9 @@ export function Hero() {
               {COPY.hero.ctaExplore}
               <CtaArrow />
             </Link>
-            <h1 className={`whitespace-pre-line text-balance ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
+            <h1
+              className={`j-hero-headline-block j-hero-headline-readability whitespace-pre-line text-balance ${LF_TYPE.heroHeadline} !text-j-charcoal`}
+            >
               {COPY.hero.headline}
             </h1>
           </div>
@@ -182,7 +180,7 @@ export function Hero() {
             paddingRight: `max(clamp(16px, 3vw, ${pad.r}px), env(safe-area-inset-right, 0px))`,
           }}
         >
-          <div className="relative">
+          <div className="j-hero-headline-block relative">
             <h1
               className={`j-hero-headline-readability whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}
             >

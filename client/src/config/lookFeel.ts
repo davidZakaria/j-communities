@@ -50,7 +50,8 @@ export const LF = {
 } as const;
 
 export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = {
-  hero: "72% 38%",
+  /** Deck page 1: light gray water behind bottom-left headline, rocks toward bottom-right. */
+  hero: "61% 37%",
   lifestyle: "50% 42%",
   intro: "50% 48%",
   pillarsSky: "50% 50%",
@@ -62,7 +63,7 @@ export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = 
  * crops differently than the 1920×1080 comp; these keep the subject in frame.
  */
 export const imageObjectPositionNarrow: Partial<Record<keyof typeof lookFeelImages, string>> = {
-  hero: "62% 56%",
+  hero: "48% 56%",
 };
 
 export const LF_TYPE = {
