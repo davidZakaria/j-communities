@@ -386,25 +386,66 @@
 }
 
 .j-img-hero-deck {
-  @apply contrast-[1.12] saturate-[0.5] brightness-[1.08];
+  /* Matte overcast editorial tone — avoid clipping sky to pure white */
+  @apply contrast-[1.03] saturate-[0.48] brightness-[0.93];
 }
 
-.j-hero-headline-haze {
+/* Matte overcast mist behind bottom headline — not pure white */
+.j-hero-headline-block {
   position: relative;
   isolation: isolate;
 }
 
-.j-hero-headline-haze::before {
+.j-hero-headline-block::before {
   content: "";
   position: absolute;
   z-index: -1;
-  left: -40%;
-  right: -50%;
-  top: -65%;
-  bottom: -45%;
-  background: radial-gradient(ellipse 58% 55% at 24% 76%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.42) 48%, transparent 76%);
-  filter: blur(20px);
   pointer-events: none;
+  left: -42%;
+  right: -18%;
+  top: -52%;
+  bottom: -42%;
+  background: radial-gradient(
+    ellipse 78% 70% at 14% 88%,
+    rgba(216, 220, 223, 0.78) 0%,
+    rgba(216, 220, 223, 0.48) 32%,
+    rgba(216, 220, 223, 0.22) 52%,
+    rgba(216, 220, 223, 0.06) 68%,
+    transparent 82%
+  );
+  filter: blur(10px);
+}
+
+.j-hero-mobile-headline-mist {
+  background: linear-gradient(
+    165deg,
+    transparent 0%,
+    rgba(216, 220, 223, 0.22) 38%,
+    rgba(216, 220, 223, 0.58) 68%,
+    rgba(216, 220, 223, 0.76) 100%
+  );
+}
+
+@media (max-width: 1279px) {
+  .j-hero-headline-block::before {
+    left: -58%;
+    right: -8%;
+    top: -38%;
+    bottom: -55%;
+    background: radial-gradient(
+      ellipse 88% 78% at 10% 94%,
+      rgba(216, 220, 223, 0.82) 0%,
+      rgba(216, 220, 223, 0.55) 28%,
+      rgba(216, 220, 223, 0.28) 48%,
+      rgba(216, 220, 223, 0.08) 66%,
+      transparent 84%
+    );
+    filter: blur(8px);
+  }
+}
+
+.j-hero-headline-readability {
+  text-shadow: 0 0 1px rgba(47, 53, 57, 0.12);
 }
 
 .j-img-lifestyle-deck {
