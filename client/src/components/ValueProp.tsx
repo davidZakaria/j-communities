@@ -5,7 +5,8 @@ import { LookFeelPhoto } from "./LookFeelPhoto";
 import { CtaArrow } from "./CtaArrow";
 
 /** Warm paper edge from silhouette asset (PDF img-006) */
-const SILHOUETTE_PAPER = "#f7f6f2";
+/** Matches `section-5.webp` paper edge (extracted from Look & Feel PDF). */
+const SILHOUETTE_PAPER = "#f5f2ec";
 
 export function ValueProp() {
   const { heightPx, pad } = LF.value;
