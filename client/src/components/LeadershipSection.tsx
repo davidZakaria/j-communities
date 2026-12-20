@@ -42,7 +42,7 @@ export function LeadershipSection() {
               <span className="h-px w-10 bg-j-charcoal/25" aria-hidden />
               <p className={`text-j-slate ${LF_TYPE.projectsKicker}`}>Leadership</p>
             </div>
-            <h2 className="font-serif text-[clamp(1.75rem,2.8vw,2.5rem)] font-normal leading-[1.22] tracking-[0.12em] text-j-slate">
+            <h2 className="font-serif text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-[1.22] tracking-[0.12em] text-j-slate">
               Guided by Vision. Driven by Leadership.
             </h2>
             <LeadershipPortrait className="mt-8 lg:hidden" />

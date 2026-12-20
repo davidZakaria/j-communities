@@ -63,7 +63,7 @@ export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = 
  * crops differently than the 1920×1080 comp; these keep the subject in frame.
  */
 export const imageObjectPositionNarrow: Partial<Record<keyof typeof lookFeelImages, string>> = {
-  hero: "62% 56%",
+  hero: "72% 56%",
 };
 
 export const LF_TYPE = {
@@ -74,7 +74,7 @@ export const LF_TYPE = {
   heroCenter:
     "font-serif text-[13px] font-normal uppercase leading-[1.85] tracking-[0.18em] text-j-slate sm:text-[14px]",
   heroHeadline:
-    'font-["Cormorant_Garamond",Georgia,serif] text-[clamp(1.5rem,2.4vw,2.35rem)] font-medium uppercase leading-[1.15] tracking-[0.06em] text-j-charcoal',
+    "font-serif text-[clamp(1.5rem,2.4vw,2.35rem)] font-medium uppercase leading-[1.15] tracking-[0.06em] text-j-charcoal",
   heroCta: "font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-j-slate",
   introCraftedStack:
     "font-sans text-[10px] font-medium uppercase leading-[1.65] tracking-[0.28em] text-j-charcoal",
@@ -82,7 +82,7 @@ export const LF_TYPE = {
     "font-serif text-[17px] font-normal uppercase leading-[1.7] tracking-[0.06em] text-j-charcoal max-w-[38ch]",
   introMicro: "font-sans text-[9px] font-medium uppercase tracking-[0.26em] text-j-slate",
   introHeadline:
-    "font-serif text-[clamp(1.75rem,2.5vw,2.35rem)] font-normal uppercase leading-[1.22] tracking-[0.14em] text-j-slate",
+    "font-serif text-[clamp(1.75rem,2.5vw,2.35rem)] font-medium uppercase leading-[1.22] tracking-[0.14em] text-j-slate",
   lifestyleVertical: "font-sans text-[10px] font-medium uppercase tracking-[0.3em] text-j-offwhite/85",
   lifestyleBanner:
     "font-serif text-[clamp(2rem,3.2vw,2.75rem)] font-medium uppercase leading-[1.1] tracking-[0.12em] text-white",
@@ -91,7 +91,7 @@ export const LF_TYPE = {
     "font-serif text-[clamp(1rem,2vw,1.65rem)] font-normal uppercase leading-[1.55] tracking-[0.12em] text-white",
   pillarsCta: "font-sans text-[11px] font-medium uppercase tracking-[0.32em] text-white",
   valueHeading:
-    "font-serif text-[clamp(1.85rem,2.5vw,2.5rem)] font-normal uppercase leading-[1.18] tracking-[0.12em] text-j-slate",
+    "font-serif text-[clamp(1.85rem,2.5vw,2.5rem)] font-medium uppercase leading-[1.18] tracking-[0.12em] text-j-slate",
   valueNum: "font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-j-slate",
   valueItemTitle:
     "font-serif text-[15px] font-medium uppercase leading-[1.35] tracking-[0.07em] text-j-charcoal lg:text-[16px]",
@@ -103,7 +103,7 @@ export const LF_TYPE = {
     "font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]",
   projectsKicker: "font-sans text-[10px] font-medium uppercase tracking-[0.36em]",
   projectsTitle:
-    "font-serif text-[clamp(2rem,3vw,2.625rem)] font-normal uppercase leading-[1.12] tracking-[0.1em] text-j-slate",
+    "font-serif text-[clamp(2rem,3vw,2.625rem)] font-medium uppercase leading-[1.12] tracking-[0.1em] text-j-slate",
   projectsLead: "font-serif text-[16px] font-normal leading-[1.65] tracking-[0.03em] text-j-slate",
   cardTitle:
     "font-serif text-[21px] font-medium leading-[1.3] tracking-[0.02em] text-j-charcoal lg:text-[22px]",
