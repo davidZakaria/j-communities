@@ -398,11 +398,15 @@
 }
 
 .j-img-lifestyle-deck {
-  @apply contrast-[1.08] brightness-[0.96] saturate-[0.35];
+  @apply contrast-[1.05] brightness-[1.12] saturate-[0.42];
 }
 
 .j-img-pillars-sky {
-  @apply brightness-[1.08] contrast-[1.04] saturate-[1.05];
+  @apply brightness-[1.04] contrast-[1.03] saturate-[1.06];
+}
+
+.j-img-silhouette-deck {
+  @apply contrast-[1.04] brightness-[1.01] saturate-[0.92];
 }
 
 /* Leadership cutout: hard asset edges sit on the panel frame */

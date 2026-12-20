@@ -51,10 +51,10 @@ export const LF = {
 
 export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = {
   hero: "72% 38%",
-  lifestyle: "50% 45%",
+  lifestyle: "50% 42%",
   intro: "50% 48%",
-  pillarsSky: "center 30%",
-  silhouette: "70% center",
+  pillarsSky: "50% 50%",
+  silhouette: "42% center",
 };
 
 /**
@@ -63,7 +63,6 @@ export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = 
  */
 export const imageObjectPositionNarrow: Partial<Record<keyof typeof lookFeelImages, string>> = {
   hero: "62% 56%",
-  silhouette: "58% center",
 };
 
 export const LF_TYPE = {
@@ -76,8 +75,8 @@ export const LF_TYPE = {
   heroHeadline:
     "font-serif text-[clamp(1.5rem,2.4vw,2.35rem)] font-normal uppercase leading-[1.28] tracking-[0.16em] text-j-slate",
   heroCta: "font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-j-slate",
-  introVertical:
-    "font-sans text-[10px] font-medium uppercase tracking-[0.28em] [writing-mode:vertical-rl] rotate-180 text-j-charcoal",
+  introCraftedStack:
+    "font-sans text-[10px] font-medium uppercase leading-[1.65] tracking-[0.28em] text-j-charcoal",
   introBody:
     "font-serif text-[17px] font-normal uppercase leading-[1.7] tracking-[0.06em] text-j-charcoal max-w-[38ch]",
   introMicro: "font-sans text-[9px] font-medium uppercase tracking-[0.26em] text-j-slate",
@@ -85,7 +84,7 @@ export const LF_TYPE = {
     "font-serif text-[clamp(1.75rem,2.5vw,2.35rem)] font-normal uppercase leading-[1.22] tracking-[0.14em] text-j-slate",
   lifestyleVertical: "font-sans text-[10px] font-medium uppercase tracking-[0.3em] text-j-offwhite/85",
   lifestyleBanner:
-    "font-serif text-[clamp(2rem,3.2vw,2.75rem)] font-medium uppercase leading-[1.1] tracking-[0.12em] text-j-offwhite",
+    "font-serif text-[clamp(2rem,3.2vw,2.75rem)] font-medium uppercase leading-[1.1] tracking-[0.12em] text-white",
   pillarsCategory: "font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-white",
   pillarsCenter:
     "font-serif text-[clamp(1rem,2vw,1.65rem)] font-normal uppercase leading-[1.55] tracking-[0.12em] text-white",
