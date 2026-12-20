@@ -26,11 +26,15 @@ export const COPY = {
   },
 
   intro: {
-    verticalLeft: "Every project is crafted with",
+    craftedLines: ["Every", "Project is", "Crafted", "With"],
     body:
       "J Communities is a forward-thinking real estate developer committed to making vibrant, sustainable communities.",
     cta: "More about us",
-    microLabels: ["Purpose. Blending thoughtful design.", "Prime locations, and elevated living standards.", "/26"],
+    microLabels: [
+      "Purpose, blending thoughtful design,",
+      "Prime locations, and elevated living standards.",
+    ],
+    microYear: "/26",
     headline: "Building better communities",
   },
 

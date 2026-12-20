@@ -45,7 +45,7 @@ export function Hero() {
             className="absolute inset-0 hidden xl:block"
             style={{
               background:
-                "radial-gradient(ellipse 90% 75% at 0% 0%, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.1) 34%, transparent 58%)",
+                "radial-gradient(ellipse 90% 75% at 0% 0%, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.1) 34%, transparent 58%), linear-gradient(to top, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.22) 28%, transparent 52%)",
             }}
           />
         </div>
@@ -104,7 +104,7 @@ export function Hero() {
               {COPY.hero.ctaExplore}
               <CtaArrow />
             </Link>
-            <h1 className={`whitespace-pre-line text-balance ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
+            <h1 className={`whitespace-pre-line text-balance ${LF_TYPE.heroHeadline} !text-j-black`}>
               {COPY.hero.headline}
             </h1>
           </div>
@@ -133,8 +133,11 @@ export function Hero() {
         </header>
 
         <div
-          className="absolute left-0 z-10 max-w-[min(220px,42%)] space-y-3 text-j-slate xl:max-w-[220px]"
-          style={{ top: "38%", paddingLeft: `clamp(16px, 3.8vw, ${pad.l}px)` }}
+          className="absolute left-0 z-10 max-w-[min(240px,38vw)] space-y-3 text-j-slate"
+          style={{
+            top: `max(calc(clamp(12px, 2.2vw, ${pad.t}px) + clamp(4.75rem, 7vw, 6.25rem)), env(safe-area-inset-top, 0px))`,
+            paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+          }}
         >
           <GrowSection>
             {COPY.hero.labelsLeft.map((line) => (
@@ -142,19 +145,37 @@ export function Hero() {
                 {line}
               </p>
             ))}
-            <Link
-              to="/#projects"
-              className={`mt-6 inline-flex items-center gap-2 border-b border-j-slate/45 pb-px ${LF_TYPE.heroCta}`}
-            >
-              {COPY.hero.ctaExplore}
-              <CtaArrow />
-            </Link>
           </GrowSection>
         </div>
 
-        <div className="absolute left-1/2 top-1/2 z-10 w-full max-w-[52ch] -translate-x-1/2 -translate-y-1/2 px-[clamp(1rem,3vw,2rem)] text-center min-[1400px]:px-12">
+        <div
+          className="absolute left-0 z-10 max-w-[min(34ch,44vw)] text-left"
+          style={{
+            top: `max(calc(clamp(12px, 2.2vw, ${pad.t}px) + clamp(10.5rem, 16vw, 13.5rem)), env(safe-area-inset-top, 0px))`,
+            paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+          }}
+        >
+          <Link
+            to="/#projects"
+            className={`inline-flex items-center gap-2 border-b border-j-slate/45 pb-px ${LF_TYPE.heroCta}`}
+          >
+            {COPY.hero.ctaExplore}
+            <CtaArrow />
+          </Link>
+        </div>
+
+        <div
+          className="absolute z-10 text-left"
+          style={{
+            left: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+            right: "56%",
+            top: "45%",
+            transform: "translateY(-50%)",
+            paddingRight: "0.75rem",
+          }}
+        >
           <GrowSection>
-            <p className={LF_TYPE.heroCenter}>{COPY.hero.center}</p>
+            <p className={`${LF_TYPE.heroCenter} !text-left`}>{COPY.hero.center}</p>
           </GrowSection>
         </div>
 
@@ -167,7 +188,7 @@ export function Hero() {
           }}
         >
           <div className="relative">
-            <h1 className={`j-hero-headline-haze whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}>
+            <h1 className={`j-hero-headline-haze whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-black`}>
               {COPY.hero.headline}
             </h1>
           </div>

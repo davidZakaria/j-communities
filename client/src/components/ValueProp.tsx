@@ -42,23 +42,18 @@ export function ValueProp() {
       <div className="relative min-h-[min(560px,85vw)] bg-j-offwhite lg:min-h-0 lg:h-full">
         <LookFeelPhoto which="silhouette" alt="J Communities — why us" />
         <div
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/28 via-transparent to-transparent"
-          aria-hidden
-        />
-        <div
-          className="absolute bottom-0 right-0 z-10 max-w-[min(420px,92%)] px-4 py-4 sm:max-w-[min(420px,88%)] sm:px-5 sm:py-5 lg:px-8 lg:py-6"
+          className="absolute left-0 top-1/2 z-10 max-w-[min(340px,78%)] -translate-y-1/2 px-4 sm:max-w-[min(380px,72%)] sm:px-6 lg:max-w-[min(400px,46%)] lg:px-10"
           style={{
-            marginRight: `clamp(1rem, 4vw, ${Math.max(pad.r, 56)}px)`,
-            marginBottom: `max(clamp(1rem, 4vw, ${pad.b}px), env(safe-area-inset-bottom, 0px))`,
+            paddingLeft: `clamp(1.25rem, 4vw, ${pad.l}px)`,
           }}
         >
           <GrowSection>
-            <p className={`text-right ${LF_TYPE.valuePhotoLead}`}>{COPY.value.photoLead}</p>
+            <p className={`text-left !text-j-black ${LF_TYPE.valuePhotoLead}`}>{COPY.value.photoLead}</p>
             <a
               href={COPY.value.photoCtaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={`mt-8 flex items-center justify-end gap-2 border-b border-white/50 pb-px text-right ${LF_TYPE.valuePhotoCta}`}
+              className={`mt-8 inline-flex items-center gap-2 border-b border-j-charcoal/45 pb-px text-left !text-j-black ${LF_TYPE.valuePhotoCta}`}
             >
               {COPY.value.photoCta}
               <CtaArrow />
