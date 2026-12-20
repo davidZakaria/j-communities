@@ -40,11 +40,7 @@ export function Hero() {
       className="min-h-[100svh] bg-j-offwhite xl:h-[100svh] xl:min-h-[700px] xl:max-h-[1080px]"
       enableScene3D={false}
       poster={<LookFeelPhoto which="hero" alt="J Communities — hero" />}
-      overlay={
-        <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
-          <div className="absolute inset-y-0 left-0 w-[min(48%,520px)] bg-gradient-to-br from-j-offwhite/18 via-transparent to-transparent xl:hidden" />
-        </div>
-      }
+      overlay={<div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden />}
     >
       <div
         className="relative flex min-h-[100svh] flex-col xl:hidden"
@@ -80,11 +76,7 @@ export function Hero() {
         </div>
 
         <div className="relative shrink-0 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-2 sm:px-6">
-          <div
-            className="j-hero-mobile-headline-mist pointer-events-none absolute inset-x-0 bottom-0 top-[38%]"
-            aria-hidden
-          />
-          <div className="relative z-10 space-y-7">
+          <div className="space-y-7">
             <div className="space-y-2.5 border-t border-j-charcoal/20 pt-7">
               {COPY.hero.labelsLeft.map((line) => (
                 <p key={line} className={`${LF_TYPE.heroLabels} text-j-charcoal`}>
@@ -99,9 +91,7 @@ export function Hero() {
               {COPY.hero.ctaExplore}
               <CtaArrow />
             </Link>
-            <h1
-              className={`j-hero-headline-block j-hero-headline-readability whitespace-pre-line text-balance ${LF_TYPE.heroHeadline} !text-j-charcoal`}
-            >
+            <h1 className={`whitespace-pre-line text-balance ${LF_TYPE.heroHeadline}`}>
               {COPY.hero.headline}
             </h1>
           </div>
@@ -184,13 +174,7 @@ export function Hero() {
             paddingRight: `max(clamp(16px, 3vw, ${pad.r}px), env(safe-area-inset-right, 0px))`,
           }}
         >
-          <div className="j-hero-headline-block relative">
-            <h1
-              className={`j-hero-headline-readability whitespace-pre-line ${LF_TYPE.heroHeadline} !text-j-charcoal`}
-            >
-              {COPY.hero.headline}
-            </h1>
-          </div>
+          <h1 className={`whitespace-pre-line ${LF_TYPE.heroHeadline}`}>{COPY.hero.headline}</h1>
         </div>
       </div>
     </HeroExperienceShell>

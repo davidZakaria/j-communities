@@ -74,7 +74,7 @@ export const LF_TYPE = {
   heroCenter:
     "font-serif text-[13px] font-normal uppercase leading-[1.85] tracking-[0.18em] text-j-slate sm:text-[14px]",
   heroHeadline:
-    "font-serif text-[clamp(1.5rem,2.4vw,2.35rem)] font-normal uppercase leading-[1.28] tracking-[0.16em] text-j-slate",
+    'font-["Cormorant_Garamond",Georgia,serif] text-[clamp(1.5rem,2.4vw,2.35rem)] font-medium uppercase leading-[1.15] tracking-[0.06em] text-j-charcoal',
   heroCta: "font-sans text-[11px] font-medium uppercase tracking-[0.34em] text-j-slate",
   introCraftedStack:
     "font-sans text-[10px] font-medium uppercase leading-[1.65] tracking-[0.28em] text-j-charcoal",

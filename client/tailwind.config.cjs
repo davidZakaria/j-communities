@@ -27,6 +27,7 @@ module.exports = {
       },
       fontFamily: {
         serif: ['"Bodoni Moda"', '"Playfair Display"', "Georgia", "Times New Roman", "serif"],
+        hero: ['"Cormorant Garamond"', "Georgia", "serif"],
         sans: ['"Montserrat"', "system-ui", "Segoe UI", "sans-serif"],
       },
       fontSize: {
