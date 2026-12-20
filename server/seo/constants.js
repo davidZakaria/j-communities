@@ -66,24 +66,10 @@ export const PROJECT_SEO = {
       "An exceptional Red Sea beachfront destination with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views.",
     ogImage: "/assets/projects/jura/hero.webp",
   },
-  "jamila-north-coast": {
-    breadcrumbName: "Jamila North Coast",
-    title: "Jamila North Coast | J Communities",
-    description:
-      "Set along the Mediterranean coast, Jamila North Coast is a seaside destination where natural beauty, exceptional amenities, and refined living come together.",
-    ogImage: "/assets/projects/jamila/hero.webp",
-  },
 };
 
-export const SITEMAP_STATIC_PATHS = [
-  "/",
-  "/projects/jamila",
-  "/projects/jamila-north-coast",
-  "/projects/jura-sokhna",
-  "/projects/green-avenue",
-  "/projects/genesis-tower",
-  "/news",
-];
+/** Indexable marketing URLs with no DB-backed lastmod. */
+export const SITEMAP_STATIC_PATHS = ["/", "/projects/jamila", "/projects/jura-sokhna", "/news"];
 
 export function absoluteUrl(origin, pathOrUrl) {
   if (pathOrUrl.startsWith("http://") || pathOrUrl.startsWith("https://")) return pathOrUrl;

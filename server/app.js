@@ -18,6 +18,7 @@ import {
   loadHtmlTemplate,
   resolveRouteMeta,
 } from "./seo/index.js";
+import { resolveProjectRedirect } from "./seo/routes.js";
 
 export function createApp() {
   const app = express();
@@ -102,12 +103,17 @@ export function createApp() {
   app.get("*", async (req, res, next) => {
     if (req.path.startsWith("/api/")) return next();
     if (req.path.includes(".")) return next();
+    const redirectTarget = resolveProjectRedirect(req.path);
+    if (redirectTarget) {
+      return res.redirect(301, redirectTarget);
+    }
     try {
       const meta = await resolveRouteMeta(req.path, { prisma });
       const template = loadHtmlTemplate(config.distDir);
       const html = injectSeoIntoHtml(template, meta);
       res.setHeader("Cache-Control", "no-store");
       res.type("html");
+      res.status(meta.statusCode ?? 200);
       res.send(html);
     } catch (err) {
       next(err);

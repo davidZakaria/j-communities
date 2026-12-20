@@ -6,14 +6,21 @@ import { buildLlmsTxt } from "./seo/llms.js";
 import { buildRobotsTxt, buildSitemapXml } from "./seo/sitemap.js";
 import { escapeHtmlAttr, safeJsonLd } from "./seo/escape.js";
 import { injectSeoIntoHtml, resolveRouteMeta, trimMetaDescription } from "./seo/meta.js";
+import { resolveProjectRedirect } from "./seo/routes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixtureHtml = `<!DOCTYPE html><html><head>
 <title>Old</title>
 <meta name="description" content="old" />
+<meta name="robots" content="index, follow" />
 <meta property="og:title" content="old" />
 <script type="application/ld+json">{"@type":"Organization"}</script>
 </head><body></body></html>`;
+
+function expectNoindex404Html(html) {
+  expect(html).toContain("<title>Page Not Found | J Communities</title>");
+  expect(html).toContain('name="robots" content="noindex, nofollow"');
+}
 
 describe("seo escape", () => {
   it("escapes HTML attribute entities", () => {
@@ -67,11 +74,13 @@ describe("resolveRouteMeta", () => {
   it("marks admin routes noindex", async () => {
     const meta = await resolveRouteMeta("/admin/news");
     expect(meta.robots).toBe("noindex, nofollow");
+    expect(meta.statusCode).toBeUndefined();
   });
 
   it("returns homepage organization JSON-LD", async () => {
     const meta = await resolveRouteMeta("/");
     expect(meta.title).toContain("Real Estate Developments in Egypt");
+    expect(meta.robots).toBe("index, follow");
     expect(meta.jsonLd.some((b) => b["@type"] === "Organization")).toBe(true);
     expect(meta.jsonLd.some((b) => b["@type"] === "WebSite")).toBe(true);
     expect(meta.jsonLd.some((b) => b["@type"] === "ItemList")).toBe(true);
@@ -80,12 +89,53 @@ describe("resolveRouteMeta", () => {
     expect(org?.member?.jobTitle).toBe("Chairman & CEO");
     const list = meta.jsonLd.find((b) => b["@type"] === "ItemList");
     expect(list?.itemListElement?.length).toBe(4);
+    const green = list?.itemListElement?.find((item) => item.name === "Green Avenue");
+    expect(green?.url).toBe("https://www.j-communities.com/#projects");
+    expect(green?.url).not.toContain("/projects/green-avenue");
   });
 
   it("returns project metadata for jamila", async () => {
     const meta = await resolveRouteMeta("/projects/jamila");
     expect(meta.title).toBe("Jamila North Coast | J Communities");
+    expect(meta.robots).toBe("index, follow");
     expect(meta.ogImage).toContain("/assets/projects/jamila/hero.webp");
+  });
+
+  it("returns 404 meta for missing projects and unknown routes", async () => {
+    for (const path of [
+      "/not-found",
+      "/projects/green-avenue",
+      "/projects/genesis-tower",
+      "/projects/does-not-exist",
+      "/totally-unknown",
+    ]) {
+      const meta = await resolveRouteMeta(path);
+      expect(meta.statusCode, path).toBe(404);
+      expect(meta.title, path).toBe("Page Not Found | J Communities");
+      expect(meta.robots, path).toBe("noindex, nofollow");
+      const html = injectSeoIntoHtml(fixtureHtml, meta);
+      expectNoindex404Html(html);
+    }
+  });
+
+  it("returns indexable news and project list routes", async () => {
+    const home = await resolveRouteMeta("/");
+    const news = await resolveRouteMeta("/news");
+    const jamila = await resolveRouteMeta("/projects/jamila");
+    const jura = await resolveRouteMeta("/projects/jura-sokhna");
+    for (const meta of [home, news, jamila, jura]) {
+      expect(meta.statusCode).toBeUndefined();
+      expect(meta.robots).toBe("index, follow");
+    }
+    expect(jamila.canonical).toBe("https://www.j-communities.com/projects/jamila");
+    expect(jura.canonical).toBe("https://www.j-communities.com/projects/jura-sokhna");
+  });
+});
+
+describe("project legacy redirects", () => {
+  it("maps jamila-north-coast to canonical jamila URL", () => {
+    expect(resolveProjectRedirect("/projects/jamila-north-coast")).toBe("/projects/jamila");
+    expect(resolveProjectRedirect("/projects/jamila")).toBeNull();
   });
 });
 
@@ -106,33 +156,48 @@ describe("robots.txt", () => {
     expect(txt).toContain("Sitemap: https://www.j-communities.com/sitemap.xml");
   });
 
-  it("allows AI crawlers sitewide but blocks admin and api", () => {
+  it("allows major search and AI crawlers sitewide but blocks admin and api", () => {
     const txt = buildRobotsTxt("https://www.j-communities.com");
-    for (const bot of ["OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot"]) {
+    for (const bot of [
+      "Googlebot",
+      "Google-Extended",
+      "Bingbot",
+      "Applebot",
+      "OAI-SearchBot",
+      "GPTBot",
+      "PerplexityBot",
+      "ClaudeBot",
+    ]) {
       expect(txt).toContain(`User-agent: ${bot}`);
     }
-    expect(txt.match(/Allow: \//g)?.length).toBeGreaterThanOrEqual(4);
+    expect(txt.match(/Allow: \//g)?.length).toBeGreaterThanOrEqual(8);
   });
 });
 
 describe("llms.txt", () => {
-  it("lists leadership, projects, and contact facts", () => {
+  it("lists leadership, projects, and contact facts without broken project URLs", () => {
     const txt = buildLlmsTxt("https://www.j-communities.com");
     expect(txt).toContain("Eng. Girgis Youssef");
     expect(txt).toContain("/projects/jamila");
-    expect(txt).toContain("/projects/green-avenue");
+    expect(txt).toContain("Green Avenue (New Administrative Capital, Egypt)");
+    expect(txt).toContain("Genesis Tower (New Administrative Capital, Egypt)");
+    expect(txt).not.toContain("/projects/green-avenue");
+    expect(txt).not.toContain("/projects/genesis-tower");
     expect(txt).toContain("16107");
     expect(txt).toContain("Concord Plaza Mall");
   });
 });
 
 describe("sitemap.xml", () => {
-  it("lists static marketing URLs without prisma", async () => {
+  it("lists only live canonical static marketing URLs without prisma", async () => {
     const xml = await buildSitemapXml({ origin: "https://www.j-communities.com" });
     expect(xml).toContain("<loc>https://www.j-communities.com/</loc>");
     expect(xml).toContain("/projects/jamila</loc>");
     expect(xml).toContain("/projects/jura-sokhna</loc>");
     expect(xml).toContain("/news</loc>");
+    expect(xml).not.toContain("/projects/green-avenue");
+    expect(xml).not.toContain("/projects/genesis-tower");
+    expect(xml).not.toContain("/projects/jamila-north-coast");
   });
 });
 

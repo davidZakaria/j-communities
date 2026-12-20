@@ -15,7 +15,11 @@ export function buildLlmsTxt(origin = SITE.origin) {
   ];
 
   for (const project of OFFICIAL_PROJECTS) {
-    lines.push(`- ${project.name} (${project.location}): ${absoluteUrl(origin, project.path)}`);
+    if (project.path) {
+      lines.push(`- ${project.name} (${project.location}): ${absoluteUrl(origin, project.path)}`);
+    } else {
+      lines.push(`- ${project.name} (${project.location})`);
+    }
   }
 
   lines.push(
