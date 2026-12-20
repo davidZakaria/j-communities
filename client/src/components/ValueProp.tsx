@@ -4,15 +4,19 @@ import { GrowSection } from "./GrowSection";
 import { LookFeelPhoto } from "./LookFeelPhoto";
 import { CtaArrow } from "./CtaArrow";
 
+/** Warm paper edge from silhouette asset (PDF img-006) */
+const SILHOUETTE_PAPER = "#f7f6f2";
+
 export function ValueProp() {
   const { heightPx, pad } = LF.value;
   const points = COPY.value.points;
+  const padX = `clamp(1.25rem, 4vw, ${pad.l}px)`;
 
   return (
     <section
       id="why-j-communities"
       className="grid w-full grid-cols-1 overflow-hidden bg-white lg:h-[var(--value-h)] lg:grid-cols-2"
-      style={{ ['--value-h' as string]: `${heightPx}px` }}
+      style={{ ["--value-h" as string]: `${heightPx}px` }}
     >
       <div
         className="relative z-10 flex flex-col justify-between bg-white py-10 text-j-charcoal sm:py-12 lg:h-full lg:py-0"
@@ -39,13 +43,14 @@ export function ValueProp() {
           </ul>
         </GrowSection>
       </div>
-      <div className="relative min-h-[min(560px,85vw)] bg-[#eceae6] lg:min-h-0 lg:h-full">
-        <LookFeelPhoto which="silhouette" alt="J Communities — why us" objectFit="contain" extraClass="j-img-silhouette-deck" />
+
+      <div
+        className="flex flex-col lg:relative lg:min-h-0 lg:h-full"
+        style={{ backgroundColor: SILHOUETTE_PAPER }}
+      >
         <div
-          className="absolute left-0 top-[46%] z-10 max-w-[min(360px,74%)] -translate-y-1/2 px-4 sm:max-w-[min(400px,68%)] sm:px-6 lg:max-w-[min(420px,42%)] lg:px-8 xl:pl-10"
-          style={{
-            paddingLeft: `clamp(1.25rem, 4vw, ${pad.l}px)`,
-          }}
+          className="shrink-0 px-5 pb-6 pt-8 sm:px-8 lg:pointer-events-none lg:absolute lg:left-0 lg:top-[46%] lg:z-10 lg:max-w-[min(420px,42%)] lg:-translate-y-1/2 lg:px-8 lg:pb-0 lg:pt-0 xl:pl-10"
+          style={{ paddingLeft: padX }}
         >
           <GrowSection>
             <p className={`text-left !text-j-black ${LF_TYPE.valuePhotoLead}`}>{COPY.value.photoLead}</p>
@@ -59,6 +64,15 @@ export function ValueProp() {
               <CtaArrow />
             </a>
           </GrowSection>
+        </div>
+
+        <div className="relative min-h-[min(52vw,420px)] w-full flex-1 sm:min-h-[min(48vw,480px)] lg:absolute lg:inset-0 lg:min-h-0">
+          <LookFeelPhoto
+            which="silhouette"
+            alt="J Communities — why us"
+            objectFit="contain"
+            extraClass="j-img-silhouette-deck"
+          />
         </div>
       </div>
     </section>
