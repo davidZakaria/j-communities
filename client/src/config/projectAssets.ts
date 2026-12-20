@@ -64,7 +64,7 @@ export const juraGalleryGroups = [
 export const juraGalleryImages = juraAllGallery;
 
 export const juraImages = {
-  card: `${JURA}/card.webp`,
+  card: `${JURA}/gallery-exterior/exterior-08.webp`,
   hero: `${JURA}/ci-extract-21.jpeg`,
   galala: `${JURA}/ci-extract-20.jpeg`,
   masterplan: `${JURA}/masterplan.webp`,
@@ -119,7 +119,7 @@ export const jamilaConstructionPhotos = (
 }));
 
 export const jamilaImages = {
-  card: `${JAMILA}/card.webp`,
+  card: `${JAMILA}/gallery-new/render-33.webp`,
   hero: `${JAMILA}/hero.webp`,
   heroAlt: `${JAMILA}/gallery-9.webp`,
   masterplan: `${JAMILA}/masterplan.webp`,

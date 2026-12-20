@@ -16,6 +16,8 @@ export interface Project {
   themeId: ProjectThemeId;
   tour3dUrl: string;
   cardImage: string;
+  /** Accessible description for the homepage portfolio card image. */
+  cardAlt: string;
   heroImage: string;
   brochureUrl?: string;
   contactEmail?: string;
@@ -35,6 +37,7 @@ export const projects: Project[] = [
     themeId: "jura",
     tour3dUrl: "https://logica-itech.com/JURA/index.htm",
     cardImage: juraImages.card,
+    cardAlt: "Jura Sokhna Red Sea — beachfront resort in Ain Sokhna, Egypt",
     heroImage: juraImages.hero,
     brochureUrl: juraBrochure,
     contactEmail: "info@j-communities.com",
@@ -50,6 +53,7 @@ export const projects: Project[] = [
     themeId: "jamila",
     tour3dUrl: "https://njdegypt.com/jamila360/HQ",
     cardImage: jamilaImages.card,
+    cardAlt: "Jamila North Coast — Mediterranean beachfront residences in North Coast, Egypt",
     heroImage: jamilaImages.hero,
     brochureUrl: jamilaBrochure,
     contactEmail: "info@j-communities.com",

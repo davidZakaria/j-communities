@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { describe, expect, it, beforeAll } from "vitest";
+import { INDEX_ROBOTS } from "./seo/constants.js";
 import { buildLlmsTxt } from "./seo/llms.js";
 import { buildRobotsTxt, buildSitemapXml } from "./seo/sitemap.js";
 import { escapeHtmlAttr, safeJsonLd } from "./seo/escape.js";
@@ -12,7 +13,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixtureHtml = `<!DOCTYPE html><html><head>
 <title>Old</title>
 <meta name="description" content="old" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:title" content="old" />
 <script type="application/ld+json">{"@type":"Organization"}</script>
 </head><body></body></html>`;
@@ -20,6 +21,16 @@ const fixtureHtml = `<!DOCTYPE html><html><head>
 function expectNoindex404Html(html) {
   expect(html).toContain("<title>Page Not Found | J Communities</title>");
   expect(html).toContain('name="robots" content="noindex, nofollow"');
+}
+
+function parseSitemapXml(xml) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xml, "application/xml");
+  const parseError = doc.querySelector("parsererror");
+  if (parseError) {
+    throw new Error(parseError.textContent || "Invalid XML");
+  }
+  return doc;
 }
 
 describe("seo escape", () => {
@@ -40,7 +51,7 @@ describe("injectSeoIntoHtml", () => {
       title: `Jamila North Coast | J Communities`,
       description: "Coastal destination on the Mediterranean.",
       canonical: "https://www.j-communities.com/projects/jamila",
-      robots: "index, follow",
+      robots: INDEX_ROBOTS,
       ogType: "website",
       ogImage: "https://www.j-communities.com/og-image.jpg",
       ogImageWidth: "1200",
@@ -50,7 +61,7 @@ describe("injectSeoIntoHtml", () => {
     });
     expect(html).toContain("<title>Jamila North Coast | J Communities</title>");
     expect(html).toContain('rel="canonical" href="https://www.j-communities.com/projects/jamila"');
-    expect(html).toContain('name="robots" content="index, follow"');
+    expect(html).toContain('name="robots" content="index, follow, max-image-preview:large"');
     expect(html).toContain('id="jsonld-ssr-0"');
     expect(html).not.toContain('{"@type":"Organization"}');
   });
@@ -60,7 +71,7 @@ describe("injectSeoIntoHtml", () => {
       title: "Test",
       description: `"><img onerror=alert(1) x="`,
       canonical: "https://www.j-communities.com/",
-      robots: "index, follow",
+      robots: INDEX_ROBOTS,
       ogType: "website",
       ogImage: "https://www.j-communities.com/og-image.jpg",
       jsonLd: [],
@@ -77,28 +88,46 @@ describe("resolveRouteMeta", () => {
     expect(meta.statusCode).toBeUndefined();
   });
 
-  it("returns homepage organization JSON-LD", async () => {
+  it("returns homepage organization JSON-LD with image array", async () => {
     const meta = await resolveRouteMeta("/");
     expect(meta.title).toContain("Real Estate Developments in Egypt");
-    expect(meta.robots).toBe("index, follow");
+    expect(meta.robots).toBe(INDEX_ROBOTS);
     expect(meta.jsonLd.some((b) => b["@type"] === "Organization")).toBe(true);
     expect(meta.jsonLd.some((b) => b["@type"] === "WebSite")).toBe(true);
     expect(meta.jsonLd.some((b) => b["@type"] === "ItemList")).toBe(true);
     const org = meta.jsonLd.find((b) => b["@type"] === "Organization");
     expect(org?.founder?.name).toBe("Eng. Girgis Youssef");
     expect(org?.member?.jobTitle).toBe("Chairman & CEO");
+    expect(org?.image).toEqual(
+      expect.arrayContaining([
+        "https://www.j-communities.com/og-image.jpg",
+        "https://www.j-communities.com/assets/projects/jura/gallery-exterior/exterior-08.webp",
+        "https://www.j-communities.com/assets/projects/jamila/gallery-new/render-33.webp",
+      ]),
+    );
     const list = meta.jsonLd.find((b) => b["@type"] === "ItemList");
     expect(list?.itemListElement?.length).toBe(4);
+    const jamila = list?.itemListElement?.find((item) => item.name === "Jamila North Coast");
+    expect(jamila?.image).toContain("/assets/projects/jamila/gallery-new/render-33.webp");
+    const jura = list?.itemListElement?.find((item) => item.name === "Jura Sokhna");
+    expect(jura?.image).toContain("/assets/projects/jura/gallery-exterior/exterior-08.webp");
     const green = list?.itemListElement?.find((item) => item.name === "Green Avenue");
     expect(green?.url).toBe("https://www.j-communities.com/#projects");
     expect(green?.url).not.toContain("/projects/green-avenue");
   });
 
-  it("returns project metadata for jamila", async () => {
+  it("returns project metadata for jamila with beachfront og image", async () => {
     const meta = await resolveRouteMeta("/projects/jamila");
     expect(meta.title).toBe("Jamila North Coast | J Communities");
-    expect(meta.robots).toBe("index, follow");
-    expect(meta.ogImage).toContain("/assets/projects/jamila/hero.webp");
+    expect(meta.robots).toBe(INDEX_ROBOTS);
+    expect(meta.ogImage).toContain("/assets/projects/jamila/gallery-new/render-33.webp");
+    expect(meta.ogImage).not.toContain("/hero.webp");
+  });
+
+  it("returns project metadata for jura-sokhna with beachfront og image", async () => {
+    const meta = await resolveRouteMeta("/projects/jura-sokhna");
+    expect(meta.ogImage).toContain("/assets/projects/jura/gallery-exterior/exterior-08.webp");
+    expect(meta.ogImage).not.toContain("/hero.webp");
   });
 
   it("returns 404 meta for missing projects and unknown routes", async () => {
@@ -118,14 +147,14 @@ describe("resolveRouteMeta", () => {
     }
   });
 
-  it("returns indexable news and project list routes", async () => {
+  it("returns indexable news and project list routes with max-image-preview", async () => {
     const home = await resolveRouteMeta("/");
     const news = await resolveRouteMeta("/news");
     const jamila = await resolveRouteMeta("/projects/jamila");
     const jura = await resolveRouteMeta("/projects/jura-sokhna");
     for (const meta of [home, news, jamila, jura]) {
       expect(meta.statusCode).toBeUndefined();
-      expect(meta.robots).toBe("index, follow");
+      expect(meta.robots).toBe(INDEX_ROBOTS);
     }
     expect(jamila.canonical).toBe("https://www.j-communities.com/projects/jamila");
     expect(jura.canonical).toBe("https://www.j-communities.com/projects/jura-sokhna");
@@ -199,6 +228,50 @@ describe("sitemap.xml", () => {
     expect(xml).not.toContain("/projects/genesis-tower");
     expect(xml).not.toContain("/projects/jamila-north-coast");
   });
+
+  it("includes Google image sitemap namespace and project images", async () => {
+    const xml = await buildSitemapXml({ origin: "https://www.j-communities.com" });
+    expect(xml).toContain('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"');
+    expect(xml).toContain("<image:image>");
+    expect(xml).toContain("<image:loc>");
+    expect(xml).toContain("https://www.j-communities.com/og-image.jpg");
+    expect(xml).toContain("/assets/projects/jamila/gallery-new/render-33.webp");
+    expect(xml).toContain("/assets/projects/jura/gallery-exterior/exterior-08.webp");
+    expect(xml).toContain("/assets/projects/jura/gallery-20.webp");
+    expect(xml).toContain("/assets/projects/jamila/gallery-6.webp");
+    parseSitemapXml(xml);
+  });
+
+  it("includes news article images when prisma provides cover URLs", async () => {
+    const xml = await buildSitemapXml({
+      origin: "https://www.j-communities.com",
+      prisma: {
+        newsArticle: {
+          findMany: async () => [
+            {
+              slug: "sample-press",
+              updatedAt: new Date("2026-06-01T12:00:00.000Z"),
+              title: `Sample "Press" & Release`,
+              coverImageUrl: "/assets/news/sample.webp",
+            },
+            {
+              slug: "no-cover",
+              updatedAt: new Date("2026-06-02T12:00:00.000Z"),
+              title: "No cover story",
+              coverImageUrl: null,
+            },
+          ],
+        },
+      },
+    });
+    expect(xml).toContain("/news/sample-press</loc>");
+    expect(xml).toContain("https://www.j-communities.com/assets/news/sample.webp");
+    expect(xml).toContain("Sample &quot;Press&quot; &amp; Release");
+    const noCoverBlock = xml.split("<url>").find((block) => block.includes("/news/no-cover</loc>"));
+    expect(noCoverBlock).toBeDefined();
+    expect(noCoverBlock).not.toContain("<image:image>");
+    parseSitemapXml(xml);
+  });
 });
 
 describe("built index.html SSR hook", () => {
@@ -216,7 +289,7 @@ describe("built index.html SSR hook", () => {
       title: "J Communities | Real Estate Developments in Egypt",
       description: "Egypt developer",
       canonical: "https://www.j-communities.com/",
-      robots: "index, follow",
+      robots: INDEX_ROBOTS,
       ogType: "website",
       ogImage: "https://www.j-communities.com/og-image.jpg",
       ogImageWidth: "1200",
@@ -224,5 +297,6 @@ describe("built index.html SSR hook", () => {
       jsonLd: [],
     });
     expect(html).toContain("og-image.jpg");
+    expect(html).toContain("max-image-preview:large");
   });
 });
