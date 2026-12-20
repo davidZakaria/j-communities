@@ -5,6 +5,11 @@ import { JBrandTile } from "./JBrandTile";
 import { LookFeelPhoto } from "./LookFeelPhoto";
 import { CtaArrow } from "./CtaArrow";
 
+const eyeFramePad = "clamp(1.25rem, 3.2vw, 2.5rem)";
+const eyeFramePadTop = "clamp(1.5rem, 3.5vw, 2.75rem)";
+const eyeFramePadRight = "clamp(1rem, 2.4vw, 2rem)";
+const eyeFramePadBottom = "clamp(2.75rem, 5.5vw, 3.75rem)";
+
 export function IntroSection() {
   const { pad } = LF.intro;
   const padX = `clamp(1rem, 4vw, ${pad.l}px)`;
@@ -40,12 +45,20 @@ export function IntroSection() {
 
         <div
           id="about-eye"
-          className="relative col-span-12 w-full min-w-0 aspect-[4/3] overflow-visible bg-j-footer md:col-span-6 md:aspect-auto md:min-h-[662px] lg:col-span-5"
+          className="relative col-span-12 flex min-h-[min(420px,78vw)] w-full min-w-0 bg-j-footer md:col-span-6 md:min-h-[662px] lg:col-span-5"
+          style={{
+            paddingTop: eyeFramePadTop,
+            paddingRight: eyeFramePadRight,
+            paddingBottom: eyeFramePadBottom,
+            paddingLeft: eyeFramePad,
+          }}
         >
-          <article className="relative h-full w-full overflow-hidden md:absolute md:inset-0">
-            <LookFeelPhoto which="intro" alt="J Communities — introduction" />
-          </article>
-          <JBrandTile className="absolute bottom-0 left-[clamp(1.25rem,4vw,2.75rem)] z-20 w-[clamp(5rem,11vw,7rem)] translate-y-[42%]" />
+          <div className="relative min-h-[min(320px,62vw)] w-full flex-1 md:min-h-0">
+            <div className="absolute inset-0 overflow-hidden">
+              <LookFeelPhoto which="intro" alt="J Communities — introduction" />
+            </div>
+            <JBrandTile className="absolute bottom-0 left-0 z-20 w-[clamp(4.75rem,10vw,7rem)] translate-y-1/2" />
+          </div>
         </div>
       </div>
 

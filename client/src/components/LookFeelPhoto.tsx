@@ -18,6 +18,8 @@ interface LookFeelPhotoProps {
   which: Key;
   alt: string;
   extraClass?: string;
+  /** Default `cover`. Use `contain` for silhouette / full-figure comps. */
+  objectFit?: "cover" | "contain";
 }
 
 function photoDims(which: Key): { w: number; h: number } {
@@ -28,7 +30,7 @@ function photoDims(which: Key): { w: number; h: number } {
 }
 
 export function LookFeelPhoto(props: LookFeelPhotoProps) {
-  const { which, alt, extraClass = "" } = props;
+  const { which, alt, extraClass = "", objectFit = "cover" } = props;
   const primary = lookFeelImages[which];
   const [src, setSrc] = useState(primary);
   const useGrain = applyPhotoGrainOverlay && !NO_GRAIN.has(which);
@@ -44,7 +46,7 @@ export function LookFeelPhoto(props: LookFeelPhotoProps) {
           ? "j-img-lifestyle-deck"
           : "";
   const { w, h } = photoDims(which);
-  const narrowPos = imageObjectPositionNarrow[which];
+  const narrowPos = objectFit === "cover" ? imageObjectPositionNarrow[which] : undefined;
   const focusVars: CSSProperties | undefined = narrowPos
     ? ({
         ["--lf-img-object-desktop"]: imageObjectPosition[which],
@@ -60,8 +62,14 @@ export function LookFeelPhoto(props: LookFeelPhotoProps) {
       <img
         src={src}
         alt={alt}
-        className={`lf-photo-img absolute inset-0 h-full w-full max-w-none object-cover object-center ${editorial} ${extraClass}`.trim()}
-        style={narrowPos ? undefined : { objectPosition: imageObjectPosition[which] }}
+        className={`lf-photo-img absolute inset-0 h-full w-full max-w-none object-center ${objectFit === "contain" ? "object-contain" : "object-cover"} ${editorial} ${extraClass}`.trim()}
+        style={
+          objectFit === "contain"
+            ? { objectPosition: "center center" }
+            : narrowPos
+              ? undefined
+              : { objectPosition: imageObjectPosition[which] }
+        }
         loading={EAGER_KEYS.has(which) ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={which === "hero" ? "high" : undefined}

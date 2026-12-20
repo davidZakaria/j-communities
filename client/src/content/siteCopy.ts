@@ -40,7 +40,7 @@ export const COPY = {
 
   lifestyle: {
     headline: "Spaces designed for every lifestyle",
-    labelsRight: ["/26", "It grows into everything", "It starts with J"],
+    labelsRight: ["It starts with J", "It grows into everything", "/26"],
   },
 
   pillars: {

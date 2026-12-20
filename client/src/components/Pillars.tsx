@@ -17,7 +17,7 @@ export function Pillars() {
       style={{ ['--pillars-h' as string]: `${heightPx}px` }}
     >
       <LookFeelPhoto which="pillarsSky" alt="" extraClass="j-img-pillars-sky" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-sky-950/[0.06]" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-sky-600/12" aria-hidden />
 
       <div
         className="relative z-10 grid w-full shrink-0 grid-cols-1 border-b border-white/25 lg:grid-cols-3"

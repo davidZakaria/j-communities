@@ -31,6 +31,8 @@ function HeroNavLinks({
 
 export function Hero() {
   const { pad } = LF.hero;
+  const heroInset = `max(calc(clamp(16px, 3.8vw, ${pad.l}px) + 0.75rem), env(safe-area-inset-left, 0px))`;
+  const heroInsetHeader = `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`;
 
   return (
     <HeroExperienceShell
@@ -116,7 +118,7 @@ export function Hero() {
           className="pointer-events-auto absolute left-0 right-0 top-0 z-30 flex items-center justify-between gap-6"
           style={{
             paddingTop: `max(clamp(12px, 2.2vw, ${pad.t}px), env(safe-area-inset-top, 0px))`,
-            paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+            paddingLeft: heroInsetHeader,
             paddingRight: `max(clamp(16px, 3vw, ${pad.r}px), env(safe-area-inset-right, 0px))`,
           }}
         >
@@ -136,7 +138,7 @@ export function Hero() {
           className="absolute left-0 z-10 max-w-[min(240px,38vw)] space-y-3 text-j-slate"
           style={{
             top: `max(calc(clamp(12px, 2.2vw, ${pad.t}px) + clamp(4.75rem, 7vw, 6.25rem)), env(safe-area-inset-top, 0px))`,
-            paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+            paddingLeft: heroInset,
           }}
         >
           <GrowSection>
@@ -152,7 +154,7 @@ export function Hero() {
           className="absolute left-0 z-10 max-w-[min(34ch,44vw)] text-left"
           style={{
             top: `max(calc(clamp(12px, 2.2vw, ${pad.t}px) + clamp(10.5rem, 16vw, 13.5rem)), env(safe-area-inset-top, 0px))`,
-            paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+            paddingLeft: heroInset,
           }}
         >
           <Link
@@ -167,7 +169,7 @@ export function Hero() {
         <div
           className="absolute z-10 text-left"
           style={{
-            left: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+            left: heroInset,
             right: "56%",
             top: "45%",
             transform: "translateY(-50%)",
@@ -183,7 +185,7 @@ export function Hero() {
           className="absolute bottom-0 left-0 z-10 max-w-[min(620px,92%)] md:max-w-[min(620px,92vw)]"
           style={{
             paddingBottom: `max(clamp(16px, 3.5vw, ${pad.b}px), env(safe-area-inset-bottom, 0px))`,
-            paddingLeft: `max(clamp(16px, 3.8vw, ${pad.l}px), env(safe-area-inset-left, 0px))`,
+            paddingLeft: heroInset,
             paddingRight: `max(clamp(16px, 3vw, ${pad.r}px), env(safe-area-inset-right, 0px))`,
           }}
         >

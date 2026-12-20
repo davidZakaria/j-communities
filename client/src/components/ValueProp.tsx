@@ -39,10 +39,10 @@ export function ValueProp() {
           </ul>
         </GrowSection>
       </div>
-      <div className="relative min-h-[min(560px,85vw)] bg-j-offwhite lg:min-h-0 lg:h-full">
-        <LookFeelPhoto which="silhouette" alt="J Communities — why us" />
+      <div className="relative min-h-[min(560px,85vw)] bg-[#eceae6] lg:min-h-0 lg:h-full">
+        <LookFeelPhoto which="silhouette" alt="J Communities — why us" objectFit="contain" extraClass="j-img-silhouette-deck" />
         <div
-          className="absolute left-0 top-1/2 z-10 max-w-[min(340px,78%)] -translate-y-1/2 px-4 sm:max-w-[min(380px,72%)] sm:px-6 lg:max-w-[min(400px,46%)] lg:px-10"
+          className="absolute left-0 top-[46%] z-10 max-w-[min(360px,74%)] -translate-y-1/2 px-4 sm:max-w-[min(400px,68%)] sm:px-6 lg:max-w-[min(420px,42%)] lg:px-8 xl:pl-10"
           style={{
             paddingLeft: `clamp(1.25rem, 4vw, ${pad.l}px)`,
           }}
