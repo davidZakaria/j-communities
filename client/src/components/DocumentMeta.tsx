@@ -35,7 +35,7 @@ export function DocumentMeta() {
     const ogImage = absoluteUrl(site.ogImagePath);
 
     setTitle(title);
-    setMeta("name", "robots", "index, follow");
+    setMeta("name", "robots", "index, follow, max-image-preview:large");
     setMeta("name", "description", description);
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
@@ -76,6 +76,11 @@ export function DocumentMeta() {
       name: site.name,
       url: site.origin,
       logo: absoluteUrl(site.logoPath),
+      image: [
+        absoluteUrl(site.ogImagePath),
+        absoluteUrl("/assets/projects/jura/gallery-exterior/exterior-08.webp"),
+        absoluteUrl("/assets/projects/jamila/gallery-new/render-33.webp"),
+      ],
       telephone: site.telephone,
       contactPoint: [
         { "@type": "ContactPoint", telephone: site.hotline, contactType: "customer service", areaServed: "EG" },
@@ -113,8 +118,20 @@ export function DocumentMeta() {
       "@type": "ItemList",
       name: "J Communities Projects",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Jamila North Coast", url: absoluteUrl("/projects/jamila") },
-        { "@type": "ListItem", position: 2, name: "Jura Sokhna", url: absoluteUrl("/projects/jura-sokhna") },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Jamila North Coast",
+          url: absoluteUrl("/projects/jamila"),
+          image: absoluteUrl("/assets/projects/jamila/gallery-new/render-33.webp"),
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Jura Sokhna",
+          url: absoluteUrl("/projects/jura-sokhna"),
+          image: absoluteUrl("/assets/projects/jura/gallery-exterior/exterior-08.webp"),
+        },
         { "@type": "ListItem", position: 3, name: "Green Avenue", url: absoluteUrl("/#projects") },
         { "@type": "ListItem", position: 4, name: "Genesis Tower", url: absoluteUrl("/#projects") },
       ],

@@ -1,6 +1,13 @@
 import fs from "fs";
 import path from "path";
-import { NEWS_INDEX, PROJECT_SEO, SITE, absoluteUrl } from "./constants.js";
+import {
+  INDEX_ROBOTS,
+  NEWS_INDEX,
+  PROJECT_CARD_IMAGES,
+  PROJECT_SEO,
+  SITE,
+  absoluteUrl,
+} from "./constants.js";
 import { OFFICIAL_PROJECTS, PORTFOLIO_SECTION_PATH } from "./officialProjects.js";
 import { escapeHtmlAttr, safeJsonLd } from "./escape.js";
 import { LIVE_PROJECT_SLUGS, normalizePathname } from "./routes.js";
@@ -43,6 +50,11 @@ function organizationJsonLd(origin) {
     name: SITE.name,
     url: origin,
     logo: absoluteUrl(origin, SITE.logoPath),
+    image: [
+      absoluteUrl(origin, SITE.ogImagePath),
+      absoluteUrl(origin, PROJECT_CARD_IMAGES["jura-sokhna"]),
+      absoluteUrl(origin, PROJECT_CARD_IMAGES.jamila),
+    ],
     telephone: SITE.telephone,
     contactPoint: [
       {
@@ -83,12 +95,20 @@ function projectsItemListJsonLd(origin) {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "J Communities Projects",
-    itemListElement: OFFICIAL_PROJECTS.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: project.name,
-      url: absoluteUrl(origin, project.path ?? PORTFOLIO_SECTION_PATH),
-    })),
+    itemListElement: OFFICIAL_PROJECTS.map((project, index) => {
+      const item = {
+        "@type": "ListItem",
+        position: index + 1,
+        name: project.name,
+        url: absoluteUrl(origin, project.path ?? PORTFOLIO_SECTION_PATH),
+      };
+      if (project.path === "/projects/jamila") {
+        item.image = absoluteUrl(origin, PROJECT_CARD_IMAGES.jamila);
+      } else if (project.path === "/projects/jura-sokhna") {
+        item.image = absoluteUrl(origin, PROJECT_CARD_IMAGES["jura-sokhna"]);
+      }
+      return item;
+    }),
   };
 }
 
@@ -178,7 +198,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
       title: SITE.homeTitle,
       description: SITE.description,
       canonical: origin,
-      robots: "index, follow",
+      robots: INDEX_ROBOTS,
       ogType: "website",
       ogImage: absoluteUrl(origin, SITE.ogImagePath),
       ogImageWidth: "1200",
@@ -193,7 +213,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
       title: NEWS_INDEX.title,
       description: NEWS_INDEX.description,
       canonical: absoluteUrl(origin, "/news"),
-      robots: "index, follow",
+      robots: INDEX_ROBOTS,
       ogType: "website",
       ogImage: absoluteUrl(origin, SITE.ogImagePath),
       ogImageWidth: "1200",
@@ -225,7 +245,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
         title: `${article.title} | ${SITE.brandSuffix}`,
         description,
         canonical: absoluteUrl(origin, `/news/${slug}`),
-        robots: "index, follow",
+        robots: INDEX_ROBOTS,
         ogType: "article",
         ogImage,
         ogImageAlt: article.title,
@@ -255,7 +275,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
         title: project.title,
         description: project.description,
         canonical: absoluteUrl(origin, `/projects/${slug}`),
-        robots: "index, follow",
+        robots: INDEX_ROBOTS,
         ogType: "website",
         ogImage: absoluteUrl(origin, ogPath),
         ogImageWidth: ogPath === SITE.ogImagePath ? "1200" : undefined,

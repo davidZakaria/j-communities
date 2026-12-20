@@ -10,7 +10,7 @@ export const juraContent: ProjectPageContent = {
     title: JURA_SEO_TITLE,
     description:
       "An exceptional Red Sea beachfront destination with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views from every unit.",
-    ogImage: juraImages.hero,
+    ogImage: juraImages.card,
   },
   nav: [
     { label: "About", href: "#about" },

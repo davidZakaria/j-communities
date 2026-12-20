@@ -44,6 +44,14 @@ export const SITE = {
   },
 };
 
+/** Indexable HTML routes — enables large image previews in Google Search. */
+export const INDEX_ROBOTS = "index, follow, max-image-preview:large";
+
+export const PROJECT_CARD_IMAGES = {
+  "jura-sokhna": "/assets/projects/jura/gallery-exterior/exterior-08.webp",
+  jamila: "/assets/projects/jamila/gallery-new/render-33.webp",
+};
+
 export const NEWS_INDEX = {
   title: "News & Press | J Communities",
   description:
@@ -57,15 +65,36 @@ export const PROJECT_SEO = {
     title: "Jamila North Coast | J Communities",
     description:
       "Set along the Mediterranean coast, Jamila North Coast is a seaside destination where natural beauty, exceptional amenities, and refined living come together.",
-    ogImage: "/assets/projects/jamila/hero.webp",
+    ogImage: PROJECT_CARD_IMAGES.jamila,
   },
   "jura-sokhna": {
     breadcrumbName: "Jura Sokhna",
     title: "Jura Sokhna | J Communities",
     description:
       "An exceptional Red Sea beachfront destination with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views.",
-    ogImage: "/assets/projects/jura/hero.webp",
+    ogImage: PROJECT_CARD_IMAGES["jura-sokhna"],
   },
+};
+
+/** Image sitemap entries keyed by pathname (no origin). */
+export const SITEMAP_PAGE_IMAGES = {
+  "/": [
+    { path: "/og-image.jpg", title: "J Communities — Real Estate Developments in Egypt" },
+    { path: PROJECT_CARD_IMAGES["jura-sokhna"], title: "Jura Sokhna Red Sea — Ain Sokhna, Egypt" },
+    { path: PROJECT_CARD_IMAGES.jamila, title: "Jamila North Coast — North Coast, Egypt" },
+  ],
+  "/projects/jura-sokhna": [
+    { path: PROJECT_CARD_IMAGES["jura-sokhna"], title: "Jura Sokhna Red Sea — beachfront render" },
+    { path: "/assets/projects/jura/gallery-exterior/exterior-06.webp", title: "Jura Sokhna Red Sea — exterior render" },
+    { path: "/assets/projects/jura/gallery-exterior/exterior-15.webp", title: "Jura Sokhna Red Sea — coastal exterior" },
+    { path: "/assets/projects/jura/gallery-20.webp", title: "Jura Sokhna Red Sea — building render" },
+  ],
+  "/projects/jamila": [
+    { path: PROJECT_CARD_IMAGES.jamila, title: "Jamila North Coast — Mediterranean beachfront" },
+    { path: "/assets/projects/jamila/hero.webp", title: "Jamila North Coast — hero render" },
+    { path: "/assets/projects/jamila/gallery-new/render-31.webp", title: "Jamila North Coast — seaside render" },
+    { path: "/assets/projects/jamila/gallery-6.webp", title: "Jamila North Coast — development render" },
+  ],
 };
 
 /** Indexable marketing URLs with no DB-backed lastmod. */
