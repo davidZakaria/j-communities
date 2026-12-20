@@ -13,24 +13,43 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
   el.setAttribute("content", content);
 }
 
+function setTitle(title: string) {
+  document.title = title;
+}
+
 export function DocumentMeta() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const path = pathname === "/" ? "" : pathname;
-    const canonical = `${site.origin}${path}`;
+    if (pathname.startsWith("/projects/") || pathname.startsWith("/news")) {
+      return;
+    }
+    if (pathname !== "/") {
+      return;
+    }
 
-    setMeta("name", "description", site.description);
-    setMeta("property", "og:title", site.defaultTitle);
-    setMeta("property", "og:description", site.description);
+    const path = "";
+    const canonical = `${site.origin}${path}`;
+    const title = site.homeTitle;
+    const description = site.description;
+    const ogImage = absoluteUrl(site.ogImagePath);
+
+    setTitle(title);
+    setMeta("name", "robots", "index, follow");
+    setMeta("name", "description", description);
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", description);
     setMeta("property", "og:url", canonical);
     setMeta("property", "og:type", "website");
-    setMeta("property", "og:image", absoluteUrl(site.ogImagePath));
+    setMeta("property", "og:image", ogImage);
+    setMeta("property", "og:image:width", String(site.ogImageWidth));
+    setMeta("property", "og:image:height", String(site.ogImageHeight));
+    setMeta("property", "og:image:alt", site.ogImageAlt);
     setMeta("property", "og:site_name", site.name);
     setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", site.defaultTitle);
-    setMeta("name", "twitter:description", site.description);
-    setMeta("name", "twitter:image", absoluteUrl(site.ogImagePath));
+    setMeta("name", "twitter:title", title);
+    setMeta("name", "twitter:description", description);
+    setMeta("name", "twitter:image", ogImage);
 
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!link) {
@@ -42,6 +61,7 @@ export function DocumentMeta() {
   }, [pathname]);
 
   useEffect(() => {
+    if (pathname !== "/") return;
     const id = "jsonld-organization";
     let script = document.getElementById(id) as HTMLScriptElement | null;
     if (!script) {
@@ -56,9 +76,36 @@ export function DocumentMeta() {
       name: site.name,
       url: site.origin,
       logo: absoluteUrl(site.logoPath),
+      telephone: site.telephone,
+      contactPoint: [
+        { "@type": "ContactPoint", telephone: site.hotline, contactType: "customer service", areaServed: "EG" },
+        { "@type": "ContactPoint", telephone: site.telephone, contactType: "customer service", areaServed: "EG" },
+      ],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Concord Plaza Mall, 2nd Floor, Office 204, South 90th Street, 5th Settlement",
+        addressLocality: "New Cairo",
+        addressCountry: "Egypt",
+      },
       sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin, site.social.youtube],
     });
-  }, []);
+
+    const webId = "jsonld-website";
+    let web = document.getElementById(webId) as HTMLScriptElement | null;
+    if (!web) {
+      web = document.createElement("script");
+      web.id = webId;
+      web.type = "application/ld+json";
+      document.head.appendChild(web);
+    }
+    web.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: site.name,
+      url: site.origin,
+      publisher: { "@type": "Organization", name: site.name },
+    });
+  }, [pathname]);
 
   return null;
 }

@@ -2,13 +2,14 @@ import { juraBrochure, juraGalleryGroups, juraImages } from "../../config/projec
 import type { ProjectPageContent } from "./types";
 
 const JURA_DISPLAY = "Jura Sokhna Red Sea";
+const JURA_SEO_TITLE = "Jura Sokhna";
 
 export const juraContent: ProjectPageContent = {
   themeId: "jura",
   meta: {
-    title: JURA_DISPLAY,
+    title: JURA_SEO_TITLE,
     description:
-      "An exceptional beachfront destination on the Red Sea, featuring a stunning sandy beach, fully finished and furnished units, premium hotel-serviced apartments, and direct sea views from every unit, all designed to deliver an elevated coastal living experience.",
+      "An exceptional Red Sea beachfront destination with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views from every unit.",
     ogImage: juraImages.hero,
   },
   nav: [
