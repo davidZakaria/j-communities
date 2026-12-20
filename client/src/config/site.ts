@@ -17,7 +17,7 @@ export const site = {
     "J Communities is a forward-thinking real estate developer in Egypt creating vibrant, sustainable destinations — from Jamila North Coast to Jura Sokhna and New Capital.",
   newsIndexTitle: "News & Press | J Communities",
   newsIndexDescription:
-    "Press coverage and social updates on our projects, initiatives, and community milestones across Egypt — from J Communities developments.",
+    "Press coverage and social updates on our projects, initiatives, and community milestones across Egypt, including Jamila North Coast, Jura Sokhna, and New Capital.",
   hotline: "16107",
   telephone: "+20 103 003 0111",
   headOffice:
