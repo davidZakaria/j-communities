@@ -115,8 +115,8 @@ export function DocumentMeta() {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Jamila North Coast", url: absoluteUrl("/projects/jamila") },
         { "@type": "ListItem", position: 2, name: "Jura Sokhna", url: absoluteUrl("/projects/jura-sokhna") },
-        { "@type": "ListItem", position: 3, name: "Green Avenue", url: absoluteUrl("/projects/green-avenue") },
-        { "@type": "ListItem", position: 4, name: "Genesis Tower", url: absoluteUrl("/projects/genesis-tower") },
+        { "@type": "ListItem", position: 3, name: "Green Avenue", url: absoluteUrl("/#projects") },
+        { "@type": "ListItem", position: 4, name: "Genesis Tower", url: absoluteUrl("/#projects") },
       ],
     });
 

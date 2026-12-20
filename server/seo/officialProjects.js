@@ -1,6 +1,6 @@
 /**
  * Portfolio entries for llms.txt and homepage ItemList JSON-LD.
- * On-site slugs/locations align with `client/src/content/projects/` and portfolio URLs.
+ * `path` is set only for live on-site project detail pages.
  */
 export const OFFICIAL_PROJECTS = [
   {
@@ -15,12 +15,13 @@ export const OFFICIAL_PROJECTS = [
   },
   {
     name: "Green Avenue",
-    path: "/projects/green-avenue",
     location: "New Administrative Capital, Egypt",
   },
   {
     name: "Genesis Tower",
-    path: "/projects/genesis-tower",
     location: "New Administrative Capital, Egypt",
   },
 ];
+
+/** Homepage projects section — used when a portfolio project has no detail page. */
+export const PORTFOLIO_SECTION_PATH = "/#projects";

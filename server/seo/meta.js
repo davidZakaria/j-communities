@@ -1,8 +1,11 @@
 import fs from "fs";
 import path from "path";
 import { NEWS_INDEX, PROJECT_SEO, SITE, absoluteUrl } from "./constants.js";
-import { OFFICIAL_PROJECTS } from "./officialProjects.js";
+import { OFFICIAL_PROJECTS, PORTFOLIO_SECTION_PATH } from "./officialProjects.js";
 import { escapeHtmlAttr, safeJsonLd } from "./escape.js";
+import { LIVE_PROJECT_SLUGS, normalizePathname } from "./routes.js";
+
+const NOT_FOUND_TITLE = "Page Not Found | J Communities";
 
 let cachedTemplate = null;
 
@@ -84,8 +87,24 @@ function projectsItemListJsonLd(origin) {
       "@type": "ListItem",
       position: index + 1,
       name: project.name,
-      url: absoluteUrl(origin, project.path),
+      url: absoluteUrl(origin, project.path ?? PORTFOLIO_SECTION_PATH),
     })),
+  };
+}
+
+function notFoundMeta(origin, pathname) {
+  return {
+    title: NOT_FOUND_TITLE,
+    description: SITE.description,
+    canonical: absoluteUrl(origin, pathname),
+    robots: "noindex, nofollow",
+    ogType: "website",
+    ogImage: absoluteUrl(origin, SITE.ogImagePath),
+    ogImageWidth: "1200",
+    ogImageHeight: "630",
+    ogImageAlt: SITE.ogImageAlt,
+    jsonLd: [],
+    statusCode: 404,
   };
 }
 
@@ -137,7 +156,7 @@ function newsArticleJsonLd(origin, article, description, imageUrl) {
  */
 export async function resolveRouteMeta(pathname, deps = {}) {
   const origin = SITE.origin;
-  const normalized = pathname === "" ? "/" : pathname;
+  const normalized = normalizePathname(pathname);
 
   if (normalized === "/admin" || normalized.startsWith("/admin/")) {
     return {
@@ -190,7 +209,10 @@ export async function resolveRouteMeta(pathname, deps = {}) {
   }
 
   const newsMatch = normalized.match(/^\/news\/([^/]+)$/);
-  if (newsMatch && deps.prisma) {
+  if (newsMatch) {
+    if (!deps.prisma) {
+      return notFoundMeta(origin, normalized);
+    }
     const slug = newsMatch[1];
     const article = await deps.prisma.newsArticle.findFirst({
       where: { slug, published: true },
@@ -217,11 +239,15 @@ export async function resolveRouteMeta(pathname, deps = {}) {
         ],
       };
     }
+    return notFoundMeta(origin, normalized);
   }
 
   const projectMatch = normalized.match(/^\/projects\/([^/]+)$/);
   if (projectMatch) {
     const slug = projectMatch[1];
+    if (!LIVE_PROJECT_SLUGS.includes(slug)) {
+      return notFoundMeta(origin, normalized);
+    }
     const project = PROJECT_SEO[slug];
     if (project) {
       const ogPath = project.ogImage || SITE.ogImagePath;
@@ -243,20 +269,14 @@ export async function resolveRouteMeta(pathname, deps = {}) {
         ],
       };
     }
+    return notFoundMeta(origin, normalized);
   }
 
-  return {
-    title: SITE.homeTitle,
-    description: SITE.description,
-    canonical: absoluteUrl(origin, normalized),
-    robots: "index, follow",
-    ogType: "website",
-    ogImage: absoluteUrl(origin, SITE.ogImagePath),
-    ogImageWidth: "1200",
-    ogImageHeight: "630",
-    ogImageAlt: SITE.ogImageAlt,
-    jsonLd: [],
-  };
+  if (normalized === "/not-found") {
+    return notFoundMeta(origin, normalized);
+  }
+
+  return notFoundMeta(origin, normalized);
 }
 
 function upsertMeta(html, attr, key, content) {
