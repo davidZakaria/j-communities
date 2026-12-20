@@ -144,7 +144,7 @@ export function Hero() {
         >
           <Link
             to="/#projects"
-            className={`inline-flex items-center gap-2 border-b border-j-slate/45 pb-px ${LF_TYPE.heroCta}`}
+            className={`inline-flex whitespace-nowrap items-center gap-2 border-b border-j-slate/45 pb-px ${LF_TYPE.heroCta}`}
           >
             {COPY.hero.ctaExplore}
             <CtaArrow />
