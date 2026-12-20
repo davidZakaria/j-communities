@@ -80,6 +80,10 @@ export function Hero() {
         </div>
 
         <div className="relative shrink-0 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-2 sm:px-6">
+          <div
+            className="j-hero-mobile-headline-mist pointer-events-none absolute inset-x-0 bottom-0 top-[38%]"
+            aria-hidden
+          />
           <div className="relative z-10 space-y-7">
             <div className="space-y-2.5 border-t border-j-charcoal/20 pt-7">
               {COPY.hero.labelsLeft.map((line) => (

@@ -416,6 +416,16 @@
   filter: blur(10px);
 }
 
+.j-hero-mobile-headline-mist {
+  background: linear-gradient(
+    165deg,
+    transparent 0%,
+    rgba(216, 220, 223, 0.22) 38%,
+    rgba(216, 220, 223, 0.58) 68%,
+    rgba(216, 220, 223, 0.76) 100%
+  );
+}
+
 @media (max-width: 1279px) {
   .j-hero-headline-block::before {
     left: -58%;
