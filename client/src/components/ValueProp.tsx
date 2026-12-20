@@ -4,8 +4,7 @@ import { GrowSection } from "./GrowSection";
 import { LookFeelPhoto } from "./LookFeelPhoto";
 import { CtaArrow } from "./CtaArrow";
 
-/** Warm paper edge from silhouette asset (PDF img-006) */
-/** Matches `section-5.webp` paper edge (extracted from Look & Feel PDF). */
+/** Matches `section-5.webp` paper edge (Look & Feel PDF img-006). */
 const SILHOUETTE_PAPER = "#f5f2ec";
 
 export function ValueProp() {
