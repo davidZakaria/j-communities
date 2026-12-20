@@ -20,6 +20,17 @@ export const SITE = {
   logoPath: "/assets/brand/j-tile.webp",
   hotline: "16107",
   telephone: "+20 103 003 0111",
+  email: "info@j-communities.com",
+  headOffice:
+    "Concord Plaza Mall, 2nd Floor, Office 204, South 90th Street, 5th Settlement, New Cairo, Egypt",
+  branchOffices: [
+    { label: "Alexandria Branch", line: "Kafr Abdo, Saint Jeanie Square, Alexandria, Egypt" },
+    { label: "Sheikh Zayed", line: "The Portal Project, Administrative Unit A-2-02, Sheikh Zayed, Giza, Egypt" },
+  ],
+  chairman: {
+    name: "Eng. Girgis Youssef",
+    jobTitle: "Chairman & CEO",
+  },
   address: {
     streetAddress: "Concord Plaza Mall, 2nd Floor, Office 204, South 90th Street, 5th Settlement",
     addressLocality: "New Cairo",
@@ -69,6 +80,8 @@ export const SITEMAP_STATIC_PATHS = [
   "/projects/jamila",
   "/projects/jamila-north-coast",
   "/projects/jura-sokhna",
+  "/projects/green-avenue",
+  "/projects/genesis-tower",
   "/news",
 ];
 

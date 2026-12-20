@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { describe, expect, it, beforeAll } from "vitest";
+import { buildLlmsTxt } from "./seo/llms.js";
 import { buildRobotsTxt, buildSitemapXml } from "./seo/sitemap.js";
 import { escapeHtmlAttr, safeJsonLd } from "./seo/escape.js";
 import { injectSeoIntoHtml, resolveRouteMeta, trimMetaDescription } from "./seo/meta.js";
@@ -73,6 +74,12 @@ describe("resolveRouteMeta", () => {
     expect(meta.title).toContain("Real Estate Developments in Egypt");
     expect(meta.jsonLd.some((b) => b["@type"] === "Organization")).toBe(true);
     expect(meta.jsonLd.some((b) => b["@type"] === "WebSite")).toBe(true);
+    expect(meta.jsonLd.some((b) => b["@type"] === "ItemList")).toBe(true);
+    const org = meta.jsonLd.find((b) => b["@type"] === "Organization");
+    expect(org?.founder?.name).toBe("Eng. Girgis Youssef");
+    expect(org?.member?.jobTitle).toBe("Chairman & CEO");
+    const list = meta.jsonLd.find((b) => b["@type"] === "ItemList");
+    expect(list?.itemListElement?.length).toBe(4);
   });
 
   it("returns project metadata for jamila", async () => {
@@ -97,6 +104,25 @@ describe("robots.txt", () => {
     expect(txt).toContain("Disallow: /admin");
     expect(txt).toContain("Disallow: /api/");
     expect(txt).toContain("Sitemap: https://www.j-communities.com/sitemap.xml");
+  });
+
+  it("allows AI crawlers sitewide but blocks admin and api", () => {
+    const txt = buildRobotsTxt("https://www.j-communities.com");
+    for (const bot of ["OAI-SearchBot", "GPTBot", "PerplexityBot", "ClaudeBot"]) {
+      expect(txt).toContain(`User-agent: ${bot}`);
+    }
+    expect(txt.match(/Allow: \//g)?.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe("llms.txt", () => {
+  it("lists leadership, projects, and contact facts", () => {
+    const txt = buildLlmsTxt("https://www.j-communities.com");
+    expect(txt).toContain("Eng. Girgis Youssef");
+    expect(txt).toContain("/projects/jamila");
+    expect(txt).toContain("/projects/green-avenue");
+    expect(txt).toContain("16107");
+    expect(txt).toContain("Concord Plaza Mall");
   });
 });
 

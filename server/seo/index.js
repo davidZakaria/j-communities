@@ -9,3 +9,5 @@ export {
   injectSeoIntoHtml,
 } from "./meta.js";
 export { buildRobotsTxt, buildSitemapXml } from "./sitemap.js";
+export { buildLlmsTxt } from "./llms.js";
+export { OFFICIAL_PROJECTS } from "./officialProjects.js";

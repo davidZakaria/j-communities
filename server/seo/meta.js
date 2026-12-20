@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { NEWS_INDEX, PROJECT_SEO, SITE, absoluteUrl } from "./constants.js";
+import { OFFICIAL_PROJECTS } from "./officialProjects.js";
 import { escapeHtmlAttr, safeJsonLd } from "./escape.js";
 
 let cachedTemplate = null;
@@ -61,6 +62,30 @@ function organizationJsonLd(origin) {
       addressCountry: SITE.address.addressCountry,
     },
     sameAs: Object.values(SITE.social),
+    founder: {
+      "@type": "Person",
+      name: SITE.chairman.name,
+      jobTitle: SITE.chairman.jobTitle,
+    },
+    member: {
+      "@type": "Person",
+      name: SITE.chairman.name,
+      jobTitle: SITE.chairman.jobTitle,
+    },
+  };
+}
+
+function projectsItemListJsonLd(origin) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "J Communities Projects",
+    itemListElement: OFFICIAL_PROJECTS.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: project.name,
+      url: absoluteUrl(origin, project.path),
+    })),
   };
 }
 
@@ -140,7 +165,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
       ogImageWidth: "1200",
       ogImageHeight: "630",
       ogImageAlt: SITE.ogImageAlt,
-      jsonLd: [organizationJsonLd(origin), websiteJsonLd(origin)],
+      jsonLd: [organizationJsonLd(origin), websiteJsonLd(origin), projectsItemListJsonLd(origin)],
     };
   }
 

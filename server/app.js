@@ -11,6 +11,7 @@ import { leadsRouter } from "./routes/leads.js";
 import { newsRouter } from "./routes/news.js";
 import { apiSecurityHeaders, noStoreApi } from "./middleware/security.js";
 import {
+  buildLlmsTxt,
   buildRobotsTxt,
   buildSitemapXml,
   injectSeoIntoHtml,
@@ -60,6 +61,11 @@ export function createApp() {
   app.get("/robots.txt", (_req, res) => {
     res.type("text/plain; charset=utf-8");
     res.send(buildRobotsTxt());
+  });
+
+  app.get("/llms.txt", (_req, res) => {
+    res.type("text/plain; charset=utf-8");
+    res.send(buildLlmsTxt());
   });
 
   app.get("/sitemap.xml", async (_req, res, next) => {

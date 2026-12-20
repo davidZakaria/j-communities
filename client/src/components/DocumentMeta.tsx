@@ -87,7 +87,37 @@ export function DocumentMeta() {
         addressLocality: "New Cairo",
         addressCountry: "Egypt",
       },
+      founder: {
+        "@type": "Person",
+        name: "Eng. Girgis Youssef",
+        jobTitle: "Chairman & CEO",
+      },
+      member: {
+        "@type": "Person",
+        name: "Eng. Girgis Youssef",
+        jobTitle: "Chairman & CEO",
+      },
       sameAs: [site.social.facebook, site.social.instagram, site.social.linkedin, site.social.youtube],
+    });
+
+    const listId = "jsonld-projects";
+    let list = document.getElementById(listId) as HTMLScriptElement | null;
+    if (!list) {
+      list = document.createElement("script");
+      list.id = listId;
+      list.type = "application/ld+json";
+      document.head.appendChild(list);
+    }
+    list.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "J Communities Projects",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Jamila North Coast", url: absoluteUrl("/projects/jamila") },
+        { "@type": "ListItem", position: 2, name: "Jura Sokhna", url: absoluteUrl("/projects/jura-sokhna") },
+        { "@type": "ListItem", position: 3, name: "Green Avenue", url: absoluteUrl("/projects/green-avenue") },
+        { "@type": "ListItem", position: 4, name: "Genesis Tower", url: absoluteUrl("/projects/genesis-tower") },
+      ],
     });
 
     const webId = "jsonld-website";

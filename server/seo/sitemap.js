@@ -8,15 +8,34 @@ function escapeXml(value) {
     .replace(/"/g, "&quot;");
 }
 
-export function buildRobotsTxt(origin = SITE.origin) {
+function aiBotBlock(userAgent) {
   return [
+    `User-agent: ${userAgent}`,
+    "Allow: /",
+    "Disallow: /admin",
+    "Disallow: /api/",
+  ];
+}
+
+export function buildRobotsTxt(origin = SITE.origin) {
+  const lines = [
     "User-agent: *",
     "Allow: /",
     "Disallow: /admin",
     "Disallow: /api/",
+    "",
+    ...aiBotBlock("OAI-SearchBot"),
+    "",
+    ...aiBotBlock("GPTBot"),
+    "",
+    ...aiBotBlock("PerplexityBot"),
+    "",
+    ...aiBotBlock("ClaudeBot"),
+    "",
     `Sitemap: ${absoluteUrl(origin, "/sitemap.xml")}`,
     "",
-  ].join("\n");
+  ];
+  return lines.join("\n");
 }
 
 /**
