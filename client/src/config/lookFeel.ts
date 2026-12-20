@@ -63,7 +63,7 @@ export const imageObjectPosition: Record<keyof typeof lookFeelImages, string> = 
  * crops differently than the 1920×1080 comp; these keep the subject in frame.
  */
 export const imageObjectPositionNarrow: Partial<Record<keyof typeof lookFeelImages, string>> = {
-  hero: "48% 56%",
+  hero: "62% 56%",
 };
 
 export const LF_TYPE = {
