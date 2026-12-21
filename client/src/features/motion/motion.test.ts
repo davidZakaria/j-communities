@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { heroParallaxMaxShiftPx } from "./heroParallax";
 import { resolveExperienceTier } from "./useMotionPreference";
+
+describe("heroParallaxMaxShiftPx", () => {
+  it("caps shift to 9% of measured hero height", () => {
+    expect(heroParallaxMaxShiftPx(720)).toBe(64);
+    expect(heroParallaxMaxShiftPx(1080)).toBe(97);
+    expect(heroParallaxMaxShiftPx(0)).toBe(0);
+  });
+});
 
 describe("resolveExperienceTier", () => {
   it("returns static when reduced motion is preferred", () => {

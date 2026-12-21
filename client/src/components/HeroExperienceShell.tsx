@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useExperienceTier } from "../features/motion/ExperienceTierContext";
+import { heroParallaxMaxShiftPx } from "../features/motion/heroParallax";
 import { ParallaxLayer } from "../features/motion/ParallaxLayer";
 import { useScrollProgress } from "../features/motion/ScrollProgressContext";
 import { HeroWebGLBackground } from "../features/three/HeroWebGLBackground";
@@ -35,6 +36,9 @@ export function HeroExperienceShell({
   const [webglReady, setWebglReady] = useState(false);
   const [initialLoadComplete, setInitialLoadComplete] = useState(false);
   const [mediaReady, setMediaReady] = useState(false);
+  const [heroParallaxCapPx, setHeroParallaxCapPx] = useState(() =>
+    typeof window !== "undefined" ? heroParallaxMaxShiftPx(window.innerHeight) : 160,
+  );
 
   const handleWebGLReady = useCallback(() => {
     setWebglReady(true);
@@ -45,6 +49,30 @@ export function HeroExperienceShell({
     registerHero(sectionRef.current);
     return () => registerHero(null);
   }, [registerHero]);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const updateCap = () => {
+      const height = el.getBoundingClientRect().height;
+      setHeroParallaxCapPx(heroParallaxMaxShiftPx(height));
+    };
+
+    updateCap();
+    window.addEventListener("resize", updateCap);
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(updateCap);
+      ro.observe(el);
+      return () => {
+        ro.disconnect();
+        window.removeEventListener("resize", updateCap);
+      };
+    }
+
+    return () => window.removeEventListener("resize", updateCap);
+  }, []);
 
   useEffect(() => {
     if (!enableScene3D) {
@@ -82,6 +110,7 @@ export function HeroExperienceShell({
       <ParallaxLayer
         className={`absolute inset-0 z-0 h-[118%] -top-[9%] j-hero-media ${mediaReady ? "j-hero-media--ready" : ""}`}
         speed={0.52}
+        maxShiftPx={heroParallaxCapPx}
       >
         {poster}
       </ParallaxLayer>
