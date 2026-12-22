@@ -307,6 +307,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
           title: article.title,
           excerpt: stripHtml(article.excerpt),
           slug,
+          coverImageUrl: article.coverImageUrl?.trim() || undefined,
         }),
       };
     }

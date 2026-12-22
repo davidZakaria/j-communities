@@ -19,6 +19,13 @@ import {
   resolveRouteMeta,
 } from "./seo/index.js";
 import { resolveProjectRedirect } from "./seo/routes.js";
+import {
+  isCrossOriginPublicImage,
+  isDownloadAsset,
+  isDownloadRequest,
+  setCrossOriginImagePolicy,
+  setDownloadNoindexHeaders,
+} from "./staticHeaders.js";
 
 export function createApp() {
   const app = express();
@@ -83,11 +90,21 @@ export function createApp() {
     config.uploadsNewsPublicPath,
     express.static(config.uploadsNewsDir, {
       maxAge: config.isProd ? "7d" : 0,
-      setHeaders(res) {
+      setHeaders(res, filePath) {
         res.setHeader("Cache-Control", config.isProd ? "public, max-age=604800" : "no-store");
+        if (isCrossOriginPublicImage(filePath)) {
+          setCrossOriginImagePolicy(res);
+        }
       },
     }),
   );
+
+  app.use((req, res, next) => {
+    if (isDownloadRequest(req.path)) {
+      setDownloadNoindexHeaders(res);
+    }
+    next();
+  });
 
   app.use(
     express.static(config.distDir, {
@@ -95,6 +112,12 @@ export function createApp() {
       setHeaders(res, filePath) {
         if (filePath.endsWith(".html")) {
           res.setHeader("Cache-Control", "no-store");
+        }
+        if (isDownloadAsset(filePath)) {
+          setDownloadNoindexHeaders(res);
+        }
+        if (isCrossOriginPublicImage(filePath)) {
+          setCrossOriginImagePolicy(res);
         }
       },
     }),

@@ -1,3 +1,4 @@
+import { PROJECT_CARD_IMAGES, SITE } from "./constants.js";
 import { escapeHtmlAttr } from "./escape.js";
 import { HOME, JAMILA, JURA, NAV, PORTFOLIO } from "./ssrCopy.js";
 
@@ -6,6 +7,10 @@ export function escapeHtmlText(value) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
+}
+
+function ssrImg(src, alt) {
+  return `<img src="${escapeHtmlAttr(src)}" alt="${escapeHtmlText(alt)}" />`;
 }
 
 function primaryNav() {
@@ -19,8 +24,12 @@ function primaryNav() {
 function portfolioBlock() {
   const cards = PORTFOLIO.map((p) => {
     const href = `/projects/${p.slug}`;
+    const imagePath = PROJECT_CARD_IMAGES[p.slug];
+    const img = imagePath
+      ? `${ssrImg(imagePath, p.name)} `
+      : "";
     return `<li>
-      <h3><a href="${escapeHtmlAttr(href)}">${escapeHtmlText(p.name)}</a></h3>
+      ${img}<h3><a href="${escapeHtmlAttr(href)}">${escapeHtmlText(p.name)}</a></h3>
       <p>${escapeHtmlText(p.location)}</p>
       <p>${escapeHtmlText(p.summary)}</p>
     </li>`;
@@ -36,6 +45,7 @@ export function buildHomeSsrBody() {
   const headline = HOME.headline.replace("\n", " ");
   return `<main id="main-content">
 ${primaryNav()}
+${ssrImg(SITE.ogImagePath, SITE.ogImageAlt)}
 <h1>${escapeHtmlText(headline)}</h1>
 <p>${escapeHtmlText(HOME.center)}</p>
 <p>${escapeHtmlText(HOME.introBody)}</p>
@@ -59,6 +69,7 @@ export function buildJamilaSsrBody() {
   return `<main id="main-content">
 <p><a href="/">J Communities</a></p>
 <p>${escapeHtmlText("Jamila North Coast")}</p>
+${ssrImg(PROJECT_CARD_IMAGES.jamila, "Jamila North Coast")}
 <h1>${escapeHtmlText(JAMILA.heroTitle)}</h1>
 <p>${escapeHtmlText(JAMILA.heroBody)}</p>
 <h2>${escapeHtmlText(JAMILA.locationTitle)}</h2>
@@ -72,6 +83,7 @@ export function buildJuraSsrBody() {
   return `<main id="main-content">
 <p><a href="/">J Communities</a></p>
 <p>${escapeHtmlText(JURA.displayName)}</p>
+${ssrImg(PROJECT_CARD_IMAGES["jura-sokhna"], JURA.displayName)}
 <h1>${escapeHtmlText(JURA.heroTitle)}</h1>
 <p>${escapeHtmlText(JURA.heroBody)}</p>
 <h2>${escapeHtmlText(JURA.aboutTitle)}</h2>
@@ -82,7 +94,7 @@ export function buildJuraSsrBody() {
 
 /**
  * @param {string} pathname - Normalized pathname
- * @param {{ title?: string; excerpt?: string; slug?: string } | null} article
+ * @param {{ title?: string; excerpt?: string; slug?: string; coverImageUrl?: string } | null} article
  */
 export function buildSsrBody(pathname, article = null) {
   if (pathname === "/") return buildHomeSsrBody();
@@ -90,9 +102,11 @@ export function buildSsrBody(pathname, article = null) {
   if (pathname === "/projects/jamila") return buildJamilaSsrBody();
   if (pathname === "/projects/jura-sokhna") return buildJuraSsrBody();
   if (article?.title && article?.slug) {
+    const cover = article.coverImageUrl?.trim();
+    const coverImg = cover ? `${ssrImg(cover, article.title)}\n` : "";
     return `<main id="main-content">
 ${primaryNav()}
-<h1>${escapeHtmlText(article.title)}</h1>
+${coverImg}<h1>${escapeHtmlText(article.title)}</h1>
 <p>${escapeHtmlText(article.excerpt ?? "")}</p>
 <p><a href="/news">News &amp; Press</a> · <a href="/">J Communities</a></p>
 <p><a href="/projects/jamila">Jamila North Coast</a> · <a href="/projects/jura-sokhna">Jura Sokhna Red Sea</a></p>
