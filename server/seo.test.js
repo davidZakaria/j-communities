@@ -42,6 +42,15 @@ function rootInnerHtml(html) {
   return m?.[1] ?? "";
 }
 
+function parseImgTags(html) {
+  return [...html.matchAll(/<img\s+([^>]+)>/gi)].map((m) => {
+    const attrs = m[1];
+    const src = attrs.match(/\bsrc="([^"]*)"/i)?.[1];
+    const alt = attrs.match(/\balt="([^"]*)"/i)?.[1];
+    return { src, alt };
+  });
+}
+
 function expectNoindex404Html(html) {
   expect(html).toContain("<title>Page Not Found | J Communities</title>");
   expect(html).toContain('name="robots" content="noindex, nofollow"');
@@ -224,6 +233,13 @@ describe("SSR HTML body in #root", () => {
     expect(rootInnerHtml(home)).toContain('href="/projects/jamila"');
     expect(rootInnerHtml(home)).toContain('href="/projects/jura-sokhna"');
     expect(rootInnerHtml(home).match(/<a\b[^>]*\baria-label=/i)).toBeNull();
+    const homeImgs = parseImgTags(rootInnerHtml(home));
+    expect(homeImgs.some((img) => img.src === "/og-image.jpg" && img.alt)).toBe(true);
+    expect(
+      homeImgs.some(
+        (img) => img.src === "/assets/projects/jamila/gallery-new/render-33.webp" && img.alt,
+      ),
+    ).toBe(true);
 
     const jamila = await renderRouteHtml("/projects/jamila");
     expect(jamila).toContain(
@@ -232,10 +248,53 @@ describe("SSR HTML body in #root", () => {
     expect(rootInnerHtml(jamila)).toContain("<h1>");
     expect(rootInnerHtml(jamila)).toContain("Where Beauty Finds Its Destination");
     expect(rootInnerHtml(jamila)).toContain("Jamila North Coast");
+    expect(parseImgTags(rootInnerHtml(jamila))).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          src: "/assets/projects/jamila/gallery-new/render-33.webp",
+          alt: "Jamila North Coast",
+        }),
+      ]),
+    );
 
     const jura = await renderRouteHtml("/projects/jura-sokhna");
     expect(jura).toContain("<title>Jura Sokhna — Official Developer | J Communities</title>");
     expect(rootInnerHtml(jura)).toContain("LIVE WHERE THE SEA IS YOUR HORIZON");
+    expect(parseImgTags(rootInnerHtml(jura))).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          src: "/assets/projects/jura/gallery-exterior/exterior-08.webp",
+          alt: "Jura Sokhna Red Sea",
+        }),
+      ]),
+    );
+  });
+
+  it("includes cover image in news article SSR when prisma provides coverImageUrl", async () => {
+    const prisma = {
+      newsArticle: {
+        findFirst: async () => ({
+          slug: "sample-press",
+          title: "Coastal milestone announcement",
+          excerpt: "Update from Jamila North Coast.",
+          coverImageUrl: "/assets/projects/jamila/gallery-6.webp",
+          published: true,
+          publishedAt: new Date("2026-06-01T12:00:00.000Z"),
+          updatedAt: new Date("2026-06-02T12:00:00.000Z"),
+        }),
+      },
+    };
+    const html = await renderRouteHtml("/news/sample-press", { prisma });
+    const imgs = parseImgTags(rootInnerHtml(html));
+    expect(imgs).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          src: "/assets/projects/jamila/gallery-6.webp",
+          alt: "Coastal milestone announcement",
+        }),
+      ]),
+    );
+    expect(html.toLowerCase()).not.toContain("new jersey");
   });
 
   it("includes Organization sameAs on homepage and Residence JSON-LD on project pages", async () => {
@@ -269,6 +328,12 @@ describe("SSR HTML body in #root", () => {
       expect(rootInnerHtml(html).trim()).toBe("");
     }
   });
+
+  it("keeps admin routes without SSR fallback in #root", async () => {
+    const html = await renderRouteHtml("/admin/news");
+    expect(rootInnerHtml(html).trim()).toBe("");
+    expect(html).toContain('name="robots" content="noindex, nofollow"');
+  });
 });
 
 describe("trimMetaDescription", () => {
@@ -285,6 +350,7 @@ describe("robots.txt", () => {
     const txt = buildRobotsTxt("https://www.j-communities.com");
     expect(txt).toContain("Disallow: /admin");
     expect(txt).toContain("Disallow: /api/");
+    expect(txt).not.toMatch(/Disallow:\s*\/downloads/i);
     expect(txt).toContain("Sitemap: https://www.j-communities.com/sitemap.xml");
   });
 
