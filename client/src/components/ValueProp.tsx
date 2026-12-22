@@ -58,7 +58,7 @@ export function ValueProp() {
               href={COPY.value.photoCtaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={`mt-8 inline-flex items-center gap-2 border-b border-j-charcoal/45 pb-px text-left !text-j-black ${LF_TYPE.valuePhotoCta}`}
+              className={`pointer-events-auto mt-8 inline-flex items-center gap-2 border-b border-j-charcoal/45 pb-px text-left !text-j-black ${LF_TYPE.valuePhotoCta}`}
             >
               {COPY.value.photoCta}
               <CtaArrow />

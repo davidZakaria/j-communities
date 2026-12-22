@@ -7,6 +7,8 @@ interface ParallaxLayerProps {
   className?: string;
   /** Scroll multiplier — higher = more movement */
   speed?: number;
+  /** Optional cap (px) below tier default — e.g. hero bleed budget */
+  maxShiftPx?: number;
   style?: CSSProperties;
 }
 
@@ -14,6 +16,7 @@ export function ParallaxLayer({
   children,
   className = "",
   speed = 0.48,
+  maxShiftPx,
   style,
 }: ParallaxLayerProps) {
   const scrollY = useMotionScrollY();
@@ -21,10 +24,12 @@ export function ParallaxLayer({
 
   const translateY = useMemo(() => {
     if (tier === "static" || parallaxMaxPx === 0) return 0;
+    const tierCap =
+      maxShiftPx !== undefined ? Math.min(parallaxMaxPx, maxShiftPx) : parallaxMaxPx;
     const factor = tier === "full" ? speed * 0.55 : speed * 0.45;
     const offset = scrollY * factor;
-    return -Math.min(offset, parallaxMaxPx);
-  }, [scrollY, parallaxMaxPx, speed, tier]);
+    return -Math.min(offset, tierCap);
+  }, [scrollY, parallaxMaxPx, maxShiftPx, speed, tier]);
 
   if (tier === "static") {
     return (
