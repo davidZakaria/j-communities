@@ -15,7 +15,10 @@ PUBLIC = ROOT / "client" / "public"
 BRAND_DIR = PUBLIC / "assets" / "brand"
 MARK_PATH = BRAND_DIR / "j-mark-white.webp"
 SLATE = (0x4A, 0x56, 0x62, 255)
+WHITE = (0xFF, 0xFF, 0xFF, 255)
 CHARCOAL = (0x2F, 0x35, 0x39, 255)
+# Mark height as a share of the square canvas (Apple-style margin inside Google’s round mask).
+FAVICON_MARK_RATIO = 0.60
 
 
 def trim_alpha(im: Image.Image) -> Image.Image:
@@ -33,14 +36,27 @@ def load_j_mark() -> Image.Image:
     return trim_alpha(Image.open(MARK_PATH).convert("RGBA"))
 
 
+def load_favicon_mark() -> Image.Image:
+    """White knock-out mark recolored to slate for crisp favicons on #FFFFFF."""
+    mark = load_j_mark()
+    px = mark.load()
+    for y in range(mark.height):
+        for x in range(mark.width):
+            _r, _g, _b, a = px[x, y]
+            if a > 10:
+                px[x, y] = (*SLATE[:3], a)
+    return mark
+
+
 def favicon_canvas(size: int, mark: Image.Image) -> Image.Image:
-    canvas = Image.new("RGBA", (size, size), SLATE)
-    mark_h = int(size * 0.60)
+    canvas = Image.new("RGBA", (size, size), WHITE)
+    mark_h = int(size * FAVICON_MARK_RATIO)
     scale = mark_h / mark.height
     mark_w = max(1, int(mark.width * scale))
     resized = mark.resize((mark_w, mark_h), Image.Resampling.LANCZOS)
     x = (size - mark_w) // 2
-    y = (size - mark_h) // 2
+    # Slight upward nudge so the serif reads centered in circular crops.
+    y = (size - mark_h) // 2 - max(1, int(size * 0.013))
     canvas.paste(resized, (x, y), resized)
     return canvas
 
@@ -74,7 +90,7 @@ def write_favicon_svg(path: Path, png_path: Path) -> None:
     data = base64.b64encode(png_path.read_bytes()).decode("ascii")
     path.write_text(
         f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="J Communities">
-  <rect width="512" height="512" fill="#4A5662"/>
+  <rect width="512" height="512" fill="#FFFFFF"/>
   <image href="data:image/png;base64,{data}" width="512" height="512"/>
 </svg>
 """,
@@ -167,13 +183,14 @@ def composite_og(hero_path: Path, out_jpg: Path, out_webp: Path, out_png: Path, 
 
 def main() -> None:
     mark = load_j_mark()
+    favicon_mark = load_favicon_mark()
     hero = PUBLIC / "assets" / "look-feel" / "hero.webp"
 
     for size, name in [(192, "favicon-192.png"), (512, "favicon-512.png"), (180, "apple-touch-icon.png")]:
-        favicon_canvas(size, mark).save(PUBLIC / name, "PNG", optimize=True)
+        favicon_canvas(size, favicon_mark).save(PUBLIC / name, "PNG", optimize=True)
 
     fav512 = PUBLIC / "favicon-512.png"
-    write_ico(PUBLIC / "favicon.ico", [16, 32, 48], lambda s: favicon_canvas(s, mark))
+    write_ico(PUBLIC / "favicon.ico", [16, 32, 48], lambda s: favicon_canvas(s, favicon_mark))
     write_favicon_svg(PUBLIC / "favicon.svg", fav512)
 
     composite_og(

@@ -11,6 +11,7 @@ export const SITE = {
     return getSiteOrigin();
   },
   name: "J Communities",
+  websiteAlternateNames: ["J Communities Developments", "j-communities.com"],
   homeTitle: "J Communities | Real Estate Developments in Egypt",
   brandSuffix: "J Communities",
   description:

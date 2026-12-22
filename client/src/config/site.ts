@@ -8,6 +8,7 @@ export const siteOrigin = (raw?.replace(/\/$/, "") || "https://www.j-communities
 export const site = {
   origin: siteOrigin,
   name: "J Communities",
+  websiteAlternateNames: ["J Communities Developments", "j-communities.com"] as const,
   /** Homepage & fallback document title */
   homeTitle: "J Communities | Real Estate Developments in Egypt",
   /** Suffix for inner pages: `${pageTitle} | ${brandSuffix}` */
