@@ -49,7 +49,7 @@ export function ValueProp() {
         style={{ backgroundColor: SILHOUETTE_PAPER }}
       >
         <div
-          className="shrink-0 px-5 pb-6 pt-8 sm:px-8 lg:pointer-events-none lg:absolute lg:left-0 lg:top-[46%] lg:z-10 lg:max-w-[min(420px,42%)] lg:-translate-y-1/2 lg:px-8 lg:pb-0 lg:pt-0 xl:pl-10"
+          className="shrink-0 px-5 pb-6 pt-8 sm:px-8 lg:pointer-events-none lg:absolute lg:left-0 lg:top-[18%] xl:top-[27%] lg:z-10 lg:max-w-[min(420px,42%)] lg:px-8 lg:pb-0 lg:pt-0 xl:pl-10"
           style={{ paddingLeft: padX }}
         >
           <GrowSection>
@@ -66,7 +66,7 @@ export function ValueProp() {
           </GrowSection>
         </div>
 
-        <div className="relative min-h-[min(52vw,420px)] w-full flex-1 sm:min-h-[min(48vw,480px)] lg:absolute lg:inset-0 lg:min-h-0">
+        <div className="relative aspect-[1920/2000] w-full lg:absolute lg:inset-0 lg:aspect-auto">
           <LookFeelPhoto
             which="silhouette"
             alt="J Communities — why us"
