@@ -399,7 +399,7 @@
 }
 
 .j-img-silhouette-deck {
-  @apply contrast-[1.04] brightness-[1.01] saturate-[0.92];
+  filter: none;
 }
 
 /* Leadership cutout: hard asset edges sit on the panel frame */
