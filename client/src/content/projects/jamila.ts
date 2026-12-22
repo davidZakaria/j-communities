@@ -9,9 +9,9 @@ import type { ProjectPageContent } from "./types";
 export const jamilaContent: ProjectPageContent = {
   themeId: "jamila",
   meta: {
-    title: "Jamila North Coast",
+    title: "Jamila North Coast — Official Developer",
     description:
-      "Set along the Mediterranean coast, Jamila North Coast is a seaside destination where natural beauty, exceptional amenities, and refined living come together.",
+      "Official J Communities developer page for Jamila North Coast — a Mediterranean seaside destination where natural beauty, exceptional amenities, and refined living come together.",
     ogImage: jamilaImages.card,
   },
   nav: [

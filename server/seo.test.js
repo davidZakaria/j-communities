@@ -6,8 +6,10 @@ import { INDEX_ROBOTS } from "./seo/constants.js";
 import { buildLlmsTxt } from "./seo/llms.js";
 import { buildRobotsTxt, buildSitemapXml } from "./seo/sitemap.js";
 import { escapeHtmlAttr, safeJsonLd } from "./seo/escape.js";
-import { injectSeoIntoHtml, resolveRouteMeta, trimMetaDescription } from "./seo/meta.js";
+import { loadHtmlTemplate, injectSeoIntoHtml, resolveRouteMeta, trimMetaDescription } from "./seo/meta.js";
 import { resolveProjectRedirect } from "./seo/routes.js";
+import { getVerifiedSameAs } from "./seo/social.js";
+import { SITE } from "./seo/constants.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const fixtureHtml = `<!DOCTYPE html><html><head>
@@ -16,7 +18,29 @@ const fixtureHtml = `<!DOCTYPE html><html><head>
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta property="og:title" content="old" />
 <script type="application/ld+json">{"@type":"Organization"}</script>
-</head><body></body></html>`;
+</head><body><div id="root"></div></body></html>`;
+
+const VERIFIED_SOCIAL = [
+  "https://www.facebook.com/jcommunitiesofficial/",
+  "https://www.instagram.com/jcommunities_/",
+  "https://www.linkedin.com/company/jcommunities/",
+  "https://www.youtube.com/@jcommunities",
+];
+
+async function renderRouteHtml(pathname, deps = {}) {
+  const meta = await resolveRouteMeta(pathname, deps);
+  return injectSeoIntoHtml(fixtureHtml, meta);
+}
+
+function jsonLdBlocks(html) {
+  const matches = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  return matches.map((m) => JSON.parse(m[1]));
+}
+
+function rootInnerHtml(html) {
+  const m = html.match(/<div id="root">([\s\S]*?)<\/div>/i);
+  return m?.[1] ?? "";
+}
 
 function expectNoindex404Html(html) {
   expect(html).toContain("<title>Page Not Found | J Communities</title>");
@@ -48,7 +72,7 @@ describe("seo escape", () => {
 describe("injectSeoIntoHtml", () => {
   it("injects title, canonical, and robots", () => {
     const html = injectSeoIntoHtml(fixtureHtml, {
-      title: `Jamila North Coast | J Communities`,
+      title: `Jamila North Coast — Official Developer | J Communities`,
       description: "Coastal destination on the Mediterranean.",
       canonical: "https://www.j-communities.com/projects/jamila",
       robots: INDEX_ROBOTS,
@@ -59,7 +83,7 @@ describe("injectSeoIntoHtml", () => {
       ogImageAlt: "Jamila",
       jsonLd: [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [] }],
     });
-    expect(html).toContain("<title>Jamila North Coast | J Communities</title>");
+    expect(html).toContain("<title>Jamila North Coast — Official Developer | J Communities</title>");
     expect(html).toContain('rel="canonical" href="https://www.j-communities.com/projects/jamila"');
     expect(html).toContain('name="robots" content="index, follow, max-image-preview:large"');
     expect(html).toContain('id="jsonld-ssr-0"');
@@ -96,6 +120,7 @@ describe("resolveRouteMeta", () => {
     expect(meta.jsonLd.some((b) => b["@type"] === "WebSite")).toBe(true);
     expect(meta.jsonLd.some((b) => b["@type"] === "ItemList")).toBe(true);
     const org = meta.jsonLd.find((b) => b["@type"] === "Organization");
+    expect(org?.sameAs).toEqual(VERIFIED_SOCIAL);
     expect(org?.founder?.name).toBe("Eng. Girgis Youssef");
     expect(org?.member?.jobTitle).toBe("Chairman & CEO");
     expect(org?.image).toEqual(
@@ -118,7 +143,10 @@ describe("resolveRouteMeta", () => {
 
   it("returns project metadata for jamila with beachfront og image", async () => {
     const meta = await resolveRouteMeta("/projects/jamila");
-    expect(meta.title).toBe("Jamila North Coast | J Communities");
+    expect(meta.title).toBe("Jamila North Coast — Official Developer | J Communities");
+    expect(meta.description).toContain("Jamila North Coast");
+    expect(meta.description).toContain("J Communities");
+    expect(meta.jsonLd.some((b) => b["@type"] === "Residence")).toBe(true);
     expect(meta.robots).toBe(INDEX_ROBOTS);
     expect(meta.ogImage).toContain("/assets/projects/jamila/gallery-new/render-33.webp");
     expect(meta.ogImage).not.toContain("/hero.webp");
@@ -126,8 +154,16 @@ describe("resolveRouteMeta", () => {
 
   it("returns project metadata for jura-sokhna with beachfront og image", async () => {
     const meta = await resolveRouteMeta("/projects/jura-sokhna");
+    expect(meta.title).toBe("Jura Sokhna — Official Developer | J Communities");
+    expect(meta.description).toContain("Jura Sokhna");
+    expect(meta.description).toContain("J Communities");
     expect(meta.ogImage).toContain("/assets/projects/jura/gallery-exterior/exterior-08.webp");
     expect(meta.ogImage).not.toContain("/hero.webp");
+    const residence = meta.jsonLd.find((b) => b["@type"] === "Residence");
+    expect(residence?.name).toBe("Jura Sokhna");
+    expect(residence?.alternateName).toEqual(["Jura Sokhna Red Sea"]);
+    expect(residence?.containedInPlace?.name).toBe("Ain Sokhna, Egypt");
+    expect(residence?.developer?.name).toBe("J Communities");
   });
 
   it("returns 404 meta for missing projects and unknown routes", async () => {
@@ -165,6 +201,73 @@ describe("project legacy redirects", () => {
   it("maps jamila-north-coast to canonical jamila URL", () => {
     expect(resolveProjectRedirect("/projects/jamila-north-coast")).toBe("/projects/jamila");
     expect(resolveProjectRedirect("/projects/jamila")).toBeNull();
+  });
+
+  it("maps jura to canonical jura-sokhna URL", () => {
+    expect(resolveProjectRedirect("/projects/jura")).toBe("/projects/jura-sokhna");
+  });
+});
+
+describe("verified social profiles", () => {
+  it("lists only real footer URLs for Organization sameAs", () => {
+    expect(getVerifiedSameAs()).toEqual(VERIFIED_SOCIAL);
+    expect(getVerifiedSameAs().every((url) => Object.values(SITE.social).includes(url))).toBe(true);
+  });
+});
+
+describe("SSR HTML body in #root", () => {
+  it("injects semantic h1 and internal links on marketing routes", async () => {
+    const home = await renderRouteHtml("/");
+    expect(home).toContain("<title>J Communities | Real Estate Developments in Egypt</title>");
+    expect(rootInnerHtml(home)).toContain("<h1>");
+    expect(rootInnerHtml(home)).toContain("CREATING LIVING EXPERIENCES");
+    expect(rootInnerHtml(home)).toContain('href="/projects/jamila"');
+    expect(rootInnerHtml(home)).toContain('href="/projects/jura-sokhna"');
+    expect(rootInnerHtml(home).match(/<a\b[^>]*\baria-label=/i)).toBeNull();
+
+    const jamila = await renderRouteHtml("/projects/jamila");
+    expect(jamila).toContain(
+      "<title>Jamila North Coast — Official Developer | J Communities</title>",
+    );
+    expect(rootInnerHtml(jamila)).toContain("<h1>");
+    expect(rootInnerHtml(jamila)).toContain("Where Beauty Finds Its Destination");
+    expect(rootInnerHtml(jamila)).toContain("Jamila North Coast");
+
+    const jura = await renderRouteHtml("/projects/jura-sokhna");
+    expect(jura).toContain("<title>Jura Sokhna — Official Developer | J Communities</title>");
+    expect(rootInnerHtml(jura)).toContain("LIVE WHERE THE SEA IS YOUR HORIZON");
+  });
+
+  it("includes Organization sameAs on homepage and Residence JSON-LD on project pages", async () => {
+    const home = await renderRouteHtml("/");
+    const homeOrg = jsonLdBlocks(home).find((b) => b["@type"] === "Organization");
+    expect(homeOrg?.sameAs).toEqual(VERIFIED_SOCIAL);
+
+    const jamila = await renderRouteHtml("/projects/jamila");
+    const jamilaBlocks = jsonLdBlocks(jamila);
+    expect(jamilaBlocks.some((b) => b["@type"] === "Residence" && b.name === "Jamila North Coast")).toBe(
+      true,
+    );
+    const residence = jamilaBlocks.find((b) => b["@type"] === "Residence");
+    expect(residence?.developer?.name).toBe("J Communities");
+
+    const jura = await renderRouteHtml("/projects/jura-sokhna");
+    expect(jsonLdBlocks(jura).some((b) => b["@type"] === "Residence")).toBe(true);
+  });
+
+  it("never emits New Jersey in public SEO HTML output", async () => {
+    for (const path of ["/", "/projects/jamila", "/projects/jura-sokhna", "/news"]) {
+      const html = await renderRouteHtml(path);
+      expect(html.toLowerCase(), path).not.toContain("new jersey");
+    }
+  });
+
+  it("keeps 404 routes without SSR fallback in #root", async () => {
+    for (const path of ["/not-found", "/totally-unknown"]) {
+      const html = await renderRouteHtml(path);
+      expectNoindex404Html(html);
+      expect(rootInnerHtml(html).trim()).toBe("");
+    }
   });
 });
 
@@ -282,21 +385,13 @@ describe("built index.html SSR hook", () => {
     }
   });
 
-  it("can inject into production index.html", () => {
+  it("can inject into production index.html", async () => {
     const dist = path.join(__dirname, "..", "client", "dist", "index.html");
-    const template = fs.readFileSync(dist, "utf8");
-    const html = injectSeoIntoHtml(template, {
-      title: "J Communities | Real Estate Developments in Egypt",
-      description: "Egypt developer",
-      canonical: "https://www.j-communities.com/",
-      robots: INDEX_ROBOTS,
-      ogType: "website",
-      ogImage: "https://www.j-communities.com/og-image.jpg",
-      ogImageWidth: "1200",
-      ogImageHeight: "630",
-      jsonLd: [],
-    });
+    const template = loadHtmlTemplate(path.join(__dirname, "..", "client", "dist"));
+    const meta = await resolveRouteMeta("/");
+    const html = injectSeoIntoHtml(template, meta);
     expect(html).toContain("og-image.jpg");
     expect(html).toContain("max-image-preview:large");
+    expect(rootInnerHtml(html)).toContain("<main id=\"main-content\">");
   });
 });
