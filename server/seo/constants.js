@@ -71,12 +71,12 @@ export const PROJECT_SEO = {
     ogImage: PROJECT_CARD_IMAGES.jamila,
   },
   "jura-sokhna": {
-    breadcrumbName: "Jura El Sokhna",
-    title: "Jura El Sokhna — Official Developer | J Communities",
-    residenceName: "Jura Sokhna Red Sea",
-    alternateNames: ["Jura El Sokhna", "Jura Sokhna"],
+    breadcrumbName: "Jura Sokhna",
+    title: "Jura Sokhna — Official Developer | J Communities",
+    residenceName: "Jura Sokhna",
+    alternateNames: ["Jura Sokhna Red Sea"],
     description:
-      "Official J Communities developer page for Jura El Sokhna — an exceptional Red Sea beachfront destination in Ain Sokhna with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views.",
+      "Official J Communities developer page for Jura Sokhna — an exceptional Red Sea beachfront destination in Ain Sokhna with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views.",
     locationLabel: "Ain Sokhna, Egypt",
     addressLocality: "Ain Sokhna",
     ogImage: PROJECT_CARD_IMAGES["jura-sokhna"],

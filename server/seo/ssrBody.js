@@ -20,7 +20,7 @@ function portfolioBlock() {
   const cards = PORTFOLIO.map((p) => {
     const href = `/projects/${p.slug}`;
     return `<li>
-      <h3><a href="${escapeHtmlAttr(href)}" aria-label="${escapeHtmlAttr(`${p.seoLabel} — official developer page by J Communities`)}">${escapeHtmlText(p.name)}</a></h3>
+      <h3><a href="${escapeHtmlAttr(href)}">${escapeHtmlText(p.name)}</a></h3>
       <p>${escapeHtmlText(p.location)}</p>
       <p>${escapeHtmlText(p.summary)}</p>
     </li>`;
@@ -63,7 +63,7 @@ export function buildJamilaSsrBody() {
 <p>${escapeHtmlText(JAMILA.heroBody)}</p>
 <h2>${escapeHtmlText(JAMILA.locationTitle)}</h2>
 <p>${escapeHtmlText(JAMILA.locationBody)}</p>
-<p>Official developer: <a href="/">J Communities</a>. Related project: <a href="/projects/jura-sokhna" aria-label="${escapeHtmlAttr(`${sibling?.seoLabel ?? "Jura El Sokhna"} — official developer page`)}">${escapeHtmlText(sibling?.name ?? "Jura Sokhna Red Sea")}</a>.</p>
+<p>Official developer: <a href="/">J Communities</a>. Related project: <a href="/projects/jura-sokhna">${escapeHtmlText(sibling?.name ?? "Jura Sokhna Red Sea")}</a>.</p>
 </main>`;
 }
 
@@ -76,7 +76,7 @@ export function buildJuraSsrBody() {
 <p>${escapeHtmlText(JURA.heroBody)}</p>
 <h2>${escapeHtmlText(JURA.aboutTitle)}</h2>
 <p>${escapeHtmlText(JURA.aboutBody)}</p>
-<p>Official developer: <a href="/">J Communities</a>. Related project: <a href="/projects/jamila" aria-label="${escapeHtmlAttr(`${sibling?.seoLabel ?? "Jamila North Coast"} — official developer page`)}">${escapeHtmlText(sibling?.name ?? "Jamila North Coast")}</a>.</p>
+<p>Official developer: <a href="/">J Communities</a>. Related project: <a href="/projects/jamila">${escapeHtmlText(sibling?.name ?? "Jamila North Coast")}</a>.</p>
 </main>`;
 }
 
@@ -95,7 +95,7 @@ ${primaryNav()}
 <h1>${escapeHtmlText(article.title)}</h1>
 <p>${escapeHtmlText(article.excerpt ?? "")}</p>
 <p><a href="/news">News &amp; Press</a> · <a href="/">J Communities</a></p>
-<p><a href="/projects/jamila" aria-label="Jamila North Coast — official developer page">Jamila North Coast</a> · <a href="/projects/jura-sokhna" aria-label="Jura El Sokhna — official developer page">Jura Sokhna Red Sea</a></p>
+<p><a href="/projects/jamila">Jamila North Coast</a> · <a href="/projects/jura-sokhna">Jura Sokhna Red Sea</a></p>
 </main>`;
   }
   return null;

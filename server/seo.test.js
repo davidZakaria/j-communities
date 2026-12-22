@@ -154,13 +154,14 @@ describe("resolveRouteMeta", () => {
 
   it("returns project metadata for jura-sokhna with beachfront og image", async () => {
     const meta = await resolveRouteMeta("/projects/jura-sokhna");
-    expect(meta.title).toBe("Jura El Sokhna — Official Developer | J Communities");
-    expect(meta.description).toContain("Jura El Sokhna");
+    expect(meta.title).toBe("Jura Sokhna — Official Developer | J Communities");
+    expect(meta.description).toContain("Jura Sokhna");
     expect(meta.description).toContain("J Communities");
     expect(meta.ogImage).toContain("/assets/projects/jura/gallery-exterior/exterior-08.webp");
     expect(meta.ogImage).not.toContain("/hero.webp");
     const residence = meta.jsonLd.find((b) => b["@type"] === "Residence");
-    expect(residence?.name).toBe("Jura Sokhna Red Sea");
+    expect(residence?.name).toBe("Jura Sokhna");
+    expect(residence?.alternateName).toEqual(["Jura Sokhna Red Sea"]);
     expect(residence?.containedInPlace?.name).toBe("Ain Sokhna, Egypt");
     expect(residence?.developer?.name).toBe("J Communities");
   });
@@ -221,9 +222,8 @@ describe("SSR HTML body in #root", () => {
     expect(rootInnerHtml(home)).toContain("<h1>");
     expect(rootInnerHtml(home)).toContain("CREATING LIVING EXPERIENCES");
     expect(rootInnerHtml(home)).toContain('href="/projects/jamila"');
-    expect(rootInnerHtml(home)).toContain('aria-label="Jamila North Coast');
     expect(rootInnerHtml(home)).toContain('href="/projects/jura-sokhna"');
-    expect(rootInnerHtml(home)).toContain('aria-label="Jura El Sokhna');
+    expect(rootInnerHtml(home).match(/<a\b[^>]*\baria-label=/i)).toBeNull();
 
     const jamila = await renderRouteHtml("/projects/jamila");
     expect(jamila).toContain(
@@ -234,7 +234,7 @@ describe("SSR HTML body in #root", () => {
     expect(rootInnerHtml(jamila)).toContain("Jamila North Coast");
 
     const jura = await renderRouteHtml("/projects/jura-sokhna");
-    expect(jura).toContain("<title>Jura El Sokhna — Official Developer | J Communities</title>");
+    expect(jura).toContain("<title>Jura Sokhna — Official Developer | J Communities</title>");
     expect(rootInnerHtml(jura)).toContain("LIVE WHERE THE SEA IS YOUR HORIZON");
   });
 

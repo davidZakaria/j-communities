@@ -29,7 +29,7 @@ export const PORTFOLIO = [
   {
     slug: "jura-sokhna",
     name: "Jura Sokhna Red Sea",
-    seoLabel: "Jura El Sokhna",
+    seoLabel: "Jura Sokhna",
     location: "Ain Sokhna, Egypt",
     summary:
       "An exceptional beachfront destination on the Red Sea, featuring a stunning sandy beach, fully finished and furnished units, premium hotel-serviced apartments, and direct sea views from every unit, all designed to deliver an elevated coastal living experience.",
@@ -55,7 +55,7 @@ export const JAMILA = {
 
 export const JURA = {
   displayName: "Jura Sokhna Red Sea",
-  seoLabel: "Jura El Sokhna",
+  seoLabel: "Jura Sokhna",
   heroTitle: "LIVE WHERE THE SEA IS YOUR HORIZON",
   heroBody:
     "An exceptional beachfront destination on the Red Sea, featuring a stunning sandy beach, fully finished and furnished units, premium hotel-serviced apartments, and direct sea views from every unit, all designed to deliver an elevated coastal living experience.",
