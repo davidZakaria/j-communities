@@ -6,13 +6,23 @@ interface ProjectLinkProps {
   children: ReactNode;
 }
 
+const PROJECT_LINK_ARIA: Record<string, string> = {
+  jamila: "Jamila North Coast — official developer page",
+  "jura-sokhna": "Jura El Sokhna — official developer page",
+};
+
 /**
  * Full document navigation — guarantees scroll at top (SPA client routing kept
  * the homepage scroll depth, which landed on #gallery / #amenities etc.).
  */
 export function ProjectLink({ slug, className, children }: ProjectLinkProps) {
+  const ariaLabel = PROJECT_LINK_ARIA[slug];
   return (
-    <a href={`/projects/${slug}`} className={className}>
+    <a
+      href={`/projects/${slug}`}
+      className={className}
+      {...(ariaLabel ? { "aria-label": ariaLabel } : {})}
+    >
       {children}
     </a>
   );

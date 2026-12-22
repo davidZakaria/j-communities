@@ -4,6 +4,7 @@ export const LIVE_PROJECT_SLUGS = ["jamila", "jura-sokhna"];
 /** Legacy paths that should 301 to the canonical project URL. */
 export const PROJECT_PATH_REDIRECTS = {
   "jamila-north-coast": "/projects/jamila",
+  jura: "/projects/jura-sokhna",
 };
 
 export function normalizePathname(pathname) {

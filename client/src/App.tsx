@@ -43,6 +43,7 @@ function MarketingApp() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/projects/jamila-north-coast" element={<Navigate to="/projects/jamila" replace />} />
+                <Route path="/projects/jura" element={<Navigate to="/projects/jura-sokhna" replace />} />
                 <Route path="/projects/:slug" element={<ProjectPageRoute />} />
                 <Route path="/news" element={<NewsListPage />} />
                 <Route path="/news/:slug" element={<NewsDetailPageRoute />} />

@@ -11,6 +11,8 @@ import {
 import { OFFICIAL_PROJECTS, PORTFOLIO_SECTION_PATH } from "./officialProjects.js";
 import { escapeHtmlAttr, safeJsonLd } from "./escape.js";
 import { LIVE_PROJECT_SLUGS, normalizePathname } from "./routes.js";
+import { buildSsrBody } from "./ssrBody.js";
+import { getVerifiedSameAs } from "./social.js";
 
 const NOT_FOUND_TITLE = "Page Not Found | J Communities";
 
@@ -76,7 +78,7 @@ function organizationJsonLd(origin) {
       addressLocality: SITE.address.addressLocality,
       addressCountry: SITE.address.addressCountry,
     },
-    sameAs: Object.values(SITE.social),
+    sameAs: getVerifiedSameAs(),
     founder: {
       "@type": "Person",
       name: SITE.chairman.name,
@@ -151,6 +153,48 @@ function breadcrumbJsonLd(origin, items) {
   };
 }
 
+function residenceJsonLd(origin, slug, projectSeo) {
+  const path = `/projects/${slug}`;
+  const image = absoluteUrl(origin, projectSeo.ogImage || SITE.ogImagePath);
+  const placeName = projectSeo.locationLabel;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Residence",
+    name: projectSeo.residenceName || projectSeo.breadcrumbName,
+    description: projectSeo.description,
+    url: absoluteUrl(origin, path),
+    image,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: projectSeo.addressLocality,
+      addressCountry: "Egypt",
+    },
+    containedInPlace: {
+      "@type": "Place",
+      name: placeName,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: projectSeo.addressLocality,
+        addressCountry: "Egypt",
+      },
+    },
+    developer: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: origin,
+    },
+    brand: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: origin,
+    },
+  };
+  if (projectSeo.alternateNames?.length) {
+    data.alternateName = projectSeo.alternateNames;
+  }
+  return data;
+}
+
 function newsArticleJsonLd(origin, article, description, imageUrl) {
   return {
     "@context": "https://schema.org",
@@ -205,6 +249,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
       ogImageHeight: "630",
       ogImageAlt: SITE.ogImageAlt,
       jsonLd: [organizationJsonLd(origin), websiteJsonLd(origin), projectsItemListJsonLd(origin)],
+      ssrBody: buildSsrBody("/"),
     };
   }
 
@@ -225,6 +270,7 @@ export async function resolveRouteMeta(pathname, deps = {}) {
           { name: "News & Press", path: "/news" },
         ]),
       ],
+      ssrBody: buildSsrBody("/news"),
     };
   }
 
@@ -257,6 +303,11 @@ export async function resolveRouteMeta(pathname, deps = {}) {
             { name: article.title, path: `/news/${slug}` },
           ]),
         ],
+        ssrBody: buildSsrBody(normalized, {
+          title: article.title,
+          excerpt: stripHtml(article.excerpt),
+          slug,
+        }),
       };
     }
     return notFoundMeta(origin, normalized);
@@ -286,7 +337,9 @@ export async function resolveRouteMeta(pathname, deps = {}) {
             { name: "Home", path: "/" },
             { name: project.breadcrumbName, path: `/projects/${slug}` },
           ]),
+          residenceJsonLd(origin, slug, project),
         ],
+        ssrBody: buildSsrBody(normalized),
       };
     }
     return notFoundMeta(origin, normalized);
@@ -351,6 +404,12 @@ export function injectSeoIntoHtml(html, meta) {
     .join("\n");
   if (blocks) {
     out = out.replace("</head>", `${blocks}\n  </head>`);
+  }
+
+  if (meta.ssrBody) {
+    out = out.replace(/<div id="root">\s*<\/div>/i, `<div id="root">${meta.ssrBody}</div>`);
+  } else {
+    out = out.replace(/<div id="root">[\s\S]*?<\/div>/i, "<div id=\"root\"></div>");
   }
 
   return out;

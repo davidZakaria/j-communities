@@ -21,3 +21,5 @@ export {
 export { buildRobotsTxt, buildSitemapXml } from "./sitemap.js";
 export { buildLlmsTxt } from "./llms.js";
 export { OFFICIAL_PROJECTS } from "./officialProjects.js";
+export { buildSsrBody, escapeHtmlText } from "./ssrBody.js";
+export { getVerifiedSameAs } from "./social.js";

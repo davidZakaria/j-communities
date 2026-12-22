@@ -2,14 +2,14 @@ import { juraBrochure, juraGalleryGroups, juraImages } from "../../config/projec
 import type { ProjectPageContent } from "./types";
 
 const JURA_DISPLAY = "Jura Sokhna Red Sea";
-const JURA_SEO_TITLE = "Jura Sokhna";
+const JURA_SEO_TITLE = "Jura El Sokhna — Official Developer";
 
 export const juraContent: ProjectPageContent = {
   themeId: "jura",
   meta: {
     title: JURA_SEO_TITLE,
     description:
-      "An exceptional Red Sea beachfront destination with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views from every unit.",
+      "Official J Communities developer page for Jura El Sokhna — an exceptional Red Sea beachfront destination in Ain Sokhna with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views.",
     ogImage: juraImages.card,
   },
   nav: [

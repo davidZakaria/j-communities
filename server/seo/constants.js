@@ -62,16 +62,23 @@ export const NEWS_INDEX = {
 export const PROJECT_SEO = {
   jamila: {
     breadcrumbName: "Jamila North Coast",
-    title: "Jamila North Coast | J Communities",
+    title: "Jamila North Coast — Official Developer | J Communities",
+    residenceName: "Jamila North Coast",
     description:
-      "Set along the Mediterranean coast, Jamila North Coast is a seaside destination where natural beauty, exceptional amenities, and refined living come together.",
+      "Official J Communities developer page for Jamila North Coast — a Mediterranean seaside destination where natural beauty, exceptional amenities, and refined living come together.",
+    locationLabel: "North Coast, Egypt",
+    addressLocality: "North Coast",
     ogImage: PROJECT_CARD_IMAGES.jamila,
   },
   "jura-sokhna": {
-    breadcrumbName: "Jura Sokhna",
-    title: "Jura Sokhna | J Communities",
+    breadcrumbName: "Jura El Sokhna",
+    title: "Jura El Sokhna — Official Developer | J Communities",
+    residenceName: "Jura Sokhna Red Sea",
+    alternateNames: ["Jura El Sokhna", "Jura Sokhna"],
     description:
-      "An exceptional Red Sea beachfront destination with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views.",
+      "Official J Communities developer page for Jura El Sokhna — an exceptional Red Sea beachfront destination in Ain Sokhna with a stunning sandy beach, fully finished furnished units, hotel-serviced apartments, and direct sea views.",
+    locationLabel: "Ain Sokhna, Egypt",
+    addressLocality: "Ain Sokhna",
     ogImage: PROJECT_CARD_IMAGES["jura-sokhna"],
   },
 };
