@@ -135,7 +135,8 @@ function websiteJsonLd(origin) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE.name,
-    url: origin,
+    alternateName: SITE.websiteAlternateNames,
+    url: absoluteUrl(origin, "/"),
     publisher: { "@type": "Organization", name: SITE.name },
   };
 }

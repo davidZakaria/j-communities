@@ -149,7 +149,8 @@ export function DocumentMeta() {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: site.name,
-      url: site.origin,
+      alternateName: site.websiteAlternateNames,
+      url: absoluteUrl("/"),
       publisher: { "@type": "Organization", name: site.name },
     });
   }, [pathname]);

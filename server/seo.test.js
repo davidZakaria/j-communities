@@ -127,6 +127,10 @@ describe("resolveRouteMeta", () => {
     expect(meta.robots).toBe(INDEX_ROBOTS);
     expect(meta.jsonLd.some((b) => b["@type"] === "Organization")).toBe(true);
     expect(meta.jsonLd.some((b) => b["@type"] === "WebSite")).toBe(true);
+    const website = meta.jsonLd.find((b) => b["@type"] === "WebSite");
+    expect(website?.name).toBe("J Communities");
+    expect(website?.alternateName).toEqual(["J Communities Developments", "j-communities.com"]);
+    expect(website?.url).toBe("https://www.j-communities.com/");
     expect(meta.jsonLd.some((b) => b["@type"] === "ItemList")).toBe(true);
     const org = meta.jsonLd.find((b) => b["@type"] === "Organization");
     expect(org?.sameAs).toEqual(VERIFIED_SOCIAL);
