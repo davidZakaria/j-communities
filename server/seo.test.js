@@ -42,6 +42,19 @@ function rootInnerHtml(html) {
   return m?.[1] ?? "";
 }
 
+function expectNoscriptWrappedRoot(html) {
+  const inner = rootInnerHtml(html).trim();
+  expect(inner.startsWith("<noscript>"), "root inner should start with <noscript>").toBe(true);
+  expect(inner.endsWith("</noscript>"), "root inner should end with </noscript>").toBe(true);
+  expect(inner).toMatch(/^<noscript>[\s\S]*<\/noscript>$/);
+}
+
+function ssrContentInsideNoscript(html) {
+  const inner = rootInnerHtml(html).trim();
+  const m = inner.match(/^<noscript>([\s\S]*)<\/noscript>$/);
+  return m?.[1] ?? "";
+}
+
 function parseImgTags(html) {
   return [...html.matchAll(/<img\s+([^>]+)>/gi)].map((m) => {
     const attrs = m[1];
@@ -229,15 +242,46 @@ describe("verified social profiles", () => {
 });
 
 describe("SSR HTML body in #root", () => {
+  it("wraps SSR fallback in noscript on public marketing routes", async () => {
+    const newsArticlePrisma = {
+      newsArticle: {
+        findFirst: async () => ({
+          slug: "sample-press",
+          title: "Coastal milestone announcement",
+          excerpt: "Update from Jamila North Coast.",
+          coverImageUrl: "/assets/projects/jamila/gallery-6.webp",
+          published: true,
+          publishedAt: new Date("2026-06-01T12:00:00.000Z"),
+          updatedAt: new Date("2026-06-02T12:00:00.000Z"),
+        }),
+      },
+    };
+    for (const [path, deps] of [
+      ["/", {}],
+      ["/news", {}],
+      ["/projects/jamila", {}],
+      ["/projects/jura-sokhna", {}],
+      ["/news/sample-press", { prisma: newsArticlePrisma }],
+    ]) {
+      const html = await renderRouteHtml(path, deps);
+      expectNoscriptWrappedRoot(html);
+      const body = ssrContentInsideNoscript(html);
+      expect(body).toContain("<main id=\"main-content\">");
+      expect(body.toLowerCase()).not.toContain("new jersey");
+    }
+  });
+
   it("injects semantic h1 and internal links on marketing routes", async () => {
     const home = await renderRouteHtml("/");
     expect(home).toContain("<title>J Communities | Real Estate Developments in Egypt</title>");
-    expect(rootInnerHtml(home)).toContain("<h1>");
-    expect(rootInnerHtml(home)).toContain("CREATING LIVING EXPERIENCES");
-    expect(rootInnerHtml(home)).toContain('href="/projects/jamila"');
-    expect(rootInnerHtml(home)).toContain('href="/projects/jura-sokhna"');
-    expect(rootInnerHtml(home).match(/<a\b[^>]*\baria-label=/i)).toBeNull();
-    const homeImgs = parseImgTags(rootInnerHtml(home));
+    expectNoscriptWrappedRoot(home);
+    const homeBody = ssrContentInsideNoscript(home);
+    expect(homeBody).toContain("<h1>");
+    expect(homeBody).toContain("CREATING LIVING EXPERIENCES");
+    expect(homeBody).toContain('href="/projects/jamila"');
+    expect(homeBody).toContain('href="/projects/jura-sokhna"');
+    expect(homeBody.match(/<a\b[^>]*\baria-label=/i)).toBeNull();
+    const homeImgs = parseImgTags(homeBody);
     expect(homeImgs.some((img) => img.src === "/og-image.jpg" && img.alt)).toBe(true);
     expect(
       homeImgs.some(
@@ -249,10 +293,11 @@ describe("SSR HTML body in #root", () => {
     expect(jamila).toContain(
       "<title>Jamila North Coast — Official Developer | J Communities</title>",
     );
-    expect(rootInnerHtml(jamila)).toContain("<h1>");
-    expect(rootInnerHtml(jamila)).toContain("Where Beauty Finds Its Destination");
-    expect(rootInnerHtml(jamila)).toContain("Jamila North Coast");
-    expect(parseImgTags(rootInnerHtml(jamila))).toEqual(
+    const jamilaBody = ssrContentInsideNoscript(jamila);
+    expect(jamilaBody).toContain("<h1>");
+    expect(jamilaBody).toContain("Where Beauty Finds Its Destination");
+    expect(jamilaBody).toContain("Jamila North Coast");
+    expect(parseImgTags(jamilaBody)).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
           src: "/assets/projects/jamila/gallery-new/render-33.webp",
@@ -263,8 +308,9 @@ describe("SSR HTML body in #root", () => {
 
     const jura = await renderRouteHtml("/projects/jura-sokhna");
     expect(jura).toContain("<title>Jura Sokhna — Official Developer | J Communities</title>");
-    expect(rootInnerHtml(jura)).toContain("LIVE WHERE THE SEA IS YOUR HORIZON");
-    expect(parseImgTags(rootInnerHtml(jura))).toEqual(
+    const juraBody = ssrContentInsideNoscript(jura);
+    expect(juraBody).toContain("LIVE WHERE THE SEA IS YOUR HORIZON");
+    expect(parseImgTags(juraBody)).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
           src: "/assets/projects/jura/gallery-exterior/exterior-08.webp",
@@ -289,7 +335,8 @@ describe("SSR HTML body in #root", () => {
       },
     };
     const html = await renderRouteHtml("/news/sample-press", { prisma });
-    const imgs = parseImgTags(rootInnerHtml(html));
+    expectNoscriptWrappedRoot(html);
+    const imgs = parseImgTags(ssrContentInsideNoscript(html));
     expect(imgs).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
