@@ -11,6 +11,15 @@ export interface ChairmanInterview {
 
 export const chairmanInterviews: ChairmanInterview[] = [
   {
+    id: "yt-qwjt",
+    url: "https://www.youtube.com/watch?v=Qwjt5XJykkY",
+    platform: "youtube",
+    title:
+      "Want to make a lot of money? Learn the right way | Eng. Girgis Youssef with Dr. Hatem Settin (60 Show)",
+    thumbnail: "/assets/interviews/interview-07.jpg",
+    youtubeId: "Qwjt5XJykkY",
+  },
+  {
     id: "ig-de63",
     url: "https://www.instagram.com/reel/De63M80iNeD/",
     platform: "instagram",
