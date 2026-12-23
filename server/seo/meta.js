@@ -409,7 +409,10 @@ export function injectSeoIntoHtml(html, meta) {
   }
 
   if (meta.ssrBody) {
-    out = out.replace(/<div id="root">\s*<\/div>/i, `<div id="root">${meta.ssrBody}</div>`);
+    out = out.replace(
+      /<div id="root">\s*<\/div>/i,
+      `<div id="root"><noscript>${meta.ssrBody}</noscript></div>`,
+    );
   } else {
     out = out.replace(/<div id="root">[\s\S]*?<\/div>/i, "<div id=\"root\"></div>");
   }
